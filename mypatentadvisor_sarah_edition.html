@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="warm-paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyPatentAdvisor — Sarah Edition</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Calm Editorial Fonts: Lora (Serif Headings) + Inter (Clean Sans Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: 4 CURATED CALM COLOR SCHEMES x LIGHT & DARK MODES
+       ========================================================================= */
+    :root {
+      --font-serif: 'Lora', Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Shared Semantic Tones (Light Defaults) */
+      --ok-bg: #EAF5EE;
+      --ok-text: #22643E;
+      --ok-border: #C3E3CE;
+      --warn-bg: #FDF4E6;
+      --warn-text: #8C5613;
+      --warn-border: #F2D8AE;
+      --err-bg: #FDECEC;
+      --err-text: #992B2B;
+      --err-border: #F4C7C7;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 6px 20px rgba(28, 25, 23, 0.07);
+      --shadow-lg: 0 16px 40px rgba(28, 25, 23, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --ok-bg: #1A2E23;
+      --ok-text: #8AD1A8;
+      --ok-border: #2B4C3A;
+      --warn-bg: #332717;
+      --warn-text: #E9BC7B;
+      --warn-border: #523E23;
+      --err-bg: #351D1D;
+      --err-text: #F09B9B;
+      --err-border: #572D2D;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 1. Warm Paper (Default) */
+    [data-palette="warm-paper"][data-theme="light"] {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3EFE9;
+      --text: #2C2925;
+      --text-muted: #6B655D;
+      --border: #E6DFD5;
+      --accent: #8C5E3C;
+      --accent-hover: #754D30;
+      --accent-soft: #F5EBE3;
+      --accent-text: #FFFFFF;
+    }
+    [data-palette="warm-paper"][data-theme="dark"] {
+      --bg: #1C1A17;
+      --surface: #26231F;
+      --surface-subtle: #2F2B26;
+      --text: #EDE8E0;
+      --text-muted: #A69E93;
+      --border: #3B352E;
+      --accent: #D49B6A;
+      --accent-hover: #E0AE82;
+      --accent-soft: #362A20;
+      --accent-text: #1C1A17;
+    }
+
+    /* 2. Sage Study */
+    [data-palette="sage-study"][data-theme="light"] {
+      --bg: #F4F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #EAF0EA;
+      --text: #223026;
+      --text-muted: #5B6D60;
+      --border: #D9E4DB;
+      --accent: #3E6B52;
+      --accent-hover: #325843;
+      --accent-soft: #E3EFE8;
+      --accent-text: #FFFFFF;
+    }
+    [data-palette="sage-study"][data-theme="dark"] {
+      --bg: #161E19;
+      --surface: #1F2A23;
+      --surface-subtle: #27352C;
+      --text: #E5EDE7;
+      --text-muted: #97AA9D;
+      --border: #324238;
+      --accent: #7BB392;
+      --accent-hover: #90C3A5;
+      --accent-soft: #23352B;
+      --accent-text: #161E19;
+    }
+
+    /* 3. Ocean Slate */
+    [data-palette="ocean-slate"][data-theme="light"] {
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EAEFF5;
+      --text: #1E293B;
+      --text-muted: #5A6A82;
+      --border: #D8E2EE;
+      --accent: #336699;
+      --accent-hover: #28527D;
+      --accent-soft: #E3EDF7;
+      --accent-text: #FFFFFF;
+    }
+    [data-palette="ocean-slate"][data-theme="dark"] {
+      --bg: #131A24;
+      --surface: #1C2634;
+      --surface-subtle: #243142;
+      --text: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border: #2F3E52;
+      --accent: #7AA7D6;
+      --accent-hover: #91B8E0;
+      --accent-soft: #1F3044;
+      --accent-text: #131A24;
+    }
+
+    /* 4. Lavender Dusk */
+    [data-palette="lavender-dusk"][data-theme="light"] {
+      --bg: #F8F6FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFEBF4;
+      --text: #2A2433;
+      --text-muted: #695F78;
+      --border: #E2DBE9;
+      --accent: #6E598C;
+      --accent-hover: #5A4875;
+      --accent-soft: #EDE7F5;
+      --accent-text: #FFFFFF;
+    }
+    [data-palette="lavender-dusk"][data-theme="dark"] {
+      --bg: #1A1721;
+      --surface: #24202E;
+      --surface-subtle: #2E293A;
+      --text: #EAE6F2;
+      --text-muted: #A39AB3;
+      --border: #3B344A;
+      --accent: #B39CD0;
+      --accent-hover: #C4B0DC;
+      --accent-soft: #2E253D;
+      --accent-text: #1A1721;
+    }
+
+    /* =========================================================================
+       BASE & EDITORIAL STYLING
+       ========================================================================= */
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .card-subtle {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: 12px;
+      font-weight: 500;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 500;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-secondary:hover { background-color: var(--surface-subtle); }
+
+    .btn-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 12px;
+      font-weight: 500;
+      transition: opacity 0.18s ease;
+    }
+    .btn-soft:hover { opacity: 0.9; }
+
+    /* Inline Click-to-Unblock Glossary Terms */
+    .glossary-term {
+      border-bottom: 1.5px dotted var(--accent);
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+      font-weight: 500;
+    }
+    .glossary-term:hover, .glossary-term:focus {
+      background-color: var(--accent-soft);
+      outline: none;
+    }
+
+    /* Highlighted suspect phrases in Red-Pen Clinic */
+    .redpen-mark {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 2px solid var(--warn-border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Custom Scrollbar (Quiet) */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Subtle Fade Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out; }
+
+    /* Flip Card Effect */
+    .flashcard-shell {
+      min-height: 290px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Drawer transition */
+    .drawer-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Focus ring */
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Optional Larger Reading Text Mode */
+    html.text-large { font-size: 17.5px; }
+
+    /* Purposeful Track Color Coding (Light & Dark Adaptive) */
+    .track-a { --track-bg: #E6F4F1; --track-text: #0F5E54; --track-border: #B8DFD8; }
+    .track-b { --track-bg: #EAEFFD; --track-text: #2D438E; --track-border: #C5D2F8; }
+    .track-c { --track-bg: #FDF2E2; --track-text: #8C4E12; --track-border: #F3D5A8; }
+    .track-d { --track-bg: #F2EBFA; --track-text: #5B348A; --track-border: #D9C6F0; }
+
+    [data-theme="dark"] .track-a { --track-bg: #172E2B; --track-text: #7AD6C7; --track-border: #254B46; }
+    [data-theme="dark"] .track-b { --track-bg: #1D253D; --track-text: #9DB4F5; --track-border: #2E3B61; }
+    [data-theme="dark"] .track-c { --track-bg: #332515; --track-text: #EBB973; --track-border: #523B21; }
+    [data-theme="dark"] .track-d { --track-bg: #291E38; --track-text: #C9AEEC; --track-border: #423059; }
+
+    .track-pill {
+      background-color: var(--track-bg);
+      color: var(--track-text);
+      border: 1px solid var(--track-border);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       MOBILE SIDEBAR BACKDROP
+       ========================================================================= -->
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+  <div class="flex flex-1 min-h-screen">
+    <!-- =======================================================================
+         LEFT SIDEBAR: SUBJECT PICKER (7 EXAM TRACKS)
+         ======================================================================= -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 flex flex-col border-r transition-transform duration-200 -translate-x-full lg:translate-x-0" style="background-color: var(--surface); border-color: var(--border);">
+      <!-- Brand Header -->
+      <div class="px-5 pt-6 pb-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-semibold" style="color: var(--accent);">Sarah Edition · MyIPO</p>
+          <h1 class="text-xl font-semibold mt-0.5 leading-tight">MyPatentAdvisor</h1>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg" style="color: var(--text-muted);" aria-label="Close sidebar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Subject Tracks List -->
+      <div class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
+        <div class="px-3 pb-1.5 flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Exam Papers</p>
+          <span class="text-[10px]" style="color: var(--text-muted);">Color-coded</span>
+        </div>
+        <div id="subject-list" class="space-y-1"></div>
+      </div>
+
+      <!-- Bottom Mini Readiness Summary -->
+      <div class="p-4 border-t" style="border-color: var(--border); background-color: var(--surface-subtle);">
+        <div class="mb-3 pb-2.5 border-b flex items-center justify-between text-xs" style="border-color: var(--border);">
+          <span class="font-medium" style="color: var(--text-muted);">Target Date</span>
+          <span id="sidebar-exam-date" class="font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">Exam: 14 Dec</span>
+        </div>
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span style="color: var(--text-muted);">Exam Readiness</span>
+          <span id="sidebar-readiness-pct" class="font-semibold" style="color: var(--accent);">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--border);">
+          <div id="sidebar-readiness-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--accent);"></div>
+        </div>
+        <p id="sidebar-tier-name" class="text-xs font-medium mt-2" style="color: var(--text);">Level 1 · Pupil in Chambers</p>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         MAIN CONTENT COLUMN
+         ======================================================================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-20 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 92%, transparent); border-color: var(--border);">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <!-- Left: Mobile Hamburger + Active Subject -->
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl border" style="border-color: var(--border); background-color: var(--surface);" aria-label="Open subjects menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="topbar-subject-title" class="text-lg sm:text-xl font-semibold truncate">A – Technology</h2>
+                <span id="topbar-source-badge" class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">Sample Loaded</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quiet Saved Pill + Controls -->
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Quiet Saved Indicator -->
+            <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-full transition-opacity" style="background-color: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border);" title="Your progress saves automatically in this browser">
+              <span>✓</span> <span id="save-indicator-text">Saved</span>
+            </span>
+
+            <!-- Quick Light/Dark Toggle -->
+            <button onclick="toggleTheme()" id="theme-quick-btn" class="btn-secondary p-2.5 text-sm flex items-center gap-1.5" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode">
+              <span id="theme-icon">🌙</span>
+            </button>
+
+            <!-- Guided Tour Button -->
+            <button onclick="openWelcomeTour(0)" class="btn-secondary px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" title="How to use MyPatentAdvisor">
+              <span id="icon-guide-btn"></span><span class="hidden md:inline">Guide</span>
+            </button>
+
+            <!-- Appearance Popover Button -->
+            <div id="appearance-menu-wrap" class="relative">
+              <button onclick="toggleMenuPopover('appearance-popover')" class="btn-secondary px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+                <span id="icon-palette-btn"></span><span class="hidden md:inline">Appearance</span>
+              </button>
+              <div id="appearance-popover" class="hidden absolute right-0 mt-2 w-72 card p-4 z-50 animate-fade" style="box-shadow: var(--shadow-lg);">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm font-semibold">Reading Appearance</span>
+                  <button onclick="closeAllPopovers()" class="text-xs px-2 py-1 rounded-lg" style="color: var(--text-muted);">Close</button>
+                </div>
+                <!-- Light / Dark Switch -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl mb-3" style="background-color: var(--surface-subtle);">
+                  <button onclick="setTheme('light')" id="mode-btn-light" class="py-2 text-xs font-medium rounded-lg transition-all">☀️ Light</button>
+                  <button onclick="setTheme('dark')" id="mode-btn-dark" class="py-2 text-xs font-medium rounded-lg transition-all">🌙 Dark</button>
+                </div>
+                <!-- Text Size Switch -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl mb-4" style="background-color: var(--surface-subtle);">
+                  <button onclick="setFontSize('normal')" id="font-btn-normal" class="py-1.5 text-xs font-medium rounded-lg transition-all">Standard Text</button>
+                  <button onclick="setFontSize('large')" id="font-btn-large" class="py-1.5 text-xs font-medium rounded-lg transition-all">Large Text</button>
+                </div>
+                <!-- 4 Calm Color Schemes -->
+                <p class="text-xs font-medium mb-2" style="color: var(--text-muted);">Color Theme</p>
+                <div class="space-y-2" id="palette-options"></div>
+              </div>
+            </div>
+
+            <!-- Handbook & Forms Drawer Button -->
+            <button onclick="openHandbookDrawer()" class="btn-soft px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+              <span id="icon-handbook-btn"></span><span class="hidden sm:inline">Handbook</span>
+            </button>
+
+            <!-- Backup Modal Button -->
+            <button onclick="openBackupModal()" class="btn-secondary px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" title="Save & Backup">
+              <span id="icon-backup-btn"></span><span class="hidden md:inline">Backup</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODULE NAVIGATION TABS -->
+        <nav class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto pb-0" id="module-tabs" aria-label="Study Modes"></nav>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="workspace" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Dynamically rendered per active tab -->
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       INLINE CLICK-TO-UNBLOCK GLOSSARY POPOVER
+       ========================================================================= -->
+  <div id="glossary-popover" class="hidden fixed z-50 max-w-xs sm:max-w-sm card p-4 animate-fade" style="box-shadow: var(--shadow-lg);">
+    <div class="flex items-start justify-between gap-3 mb-1.5">
+      <div>
+        <span class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent);">Quick Meaning</span>
+        <h4 id="gp-term" class="text-base font-semibold font-editorial"></h4>
+      </div>
+      <button onclick="closeGlossaryPopover()" class="p-1 rounded-lg text-xs" style="color: var(--text-muted);" aria-label="Close definition">✕</button>
+    </div>
+    <p id="gp-def" class="text-sm leading-relaxed mb-2.5"></p>
+    <div id="gp-example-wrap" class="p-2.5 rounded-xl text-xs leading-relaxed" style="background-color: var(--surface-subtle); color: var(--text-muted);">
+      <strong style="color: var(--text);">Example:</strong> <span id="gp-example"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HANDBOOK & FORMS SLIDE-OUT DRAWER (NEVER INTERRUPTS TIMERS OR DRAFTS)
+       ========================================================================= -->
+  <div id="handbook-backdrop" onclick="closeHandbookDrawer()" class="fixed inset-0 bg-black/35 z-40 hidden"></div>
+  <aside id="handbook-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg border-l flex flex-col drawer-panel translate-x-full" style="background-color: var(--surface); border-color: var(--border); box-shadow: var(--shadow-lg);">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+      <div>
+        <h3 class="text-lg font-semibold">Handbook &amp; MyIPO Forms</h3>
+        <p class="text-xs" style="color: var(--text-muted);">Open-book lookup — your active draft &amp; timer stay safe.</p>
+      </div>
+      <button onclick="closeHandbookDrawer()" class="btn-secondary px-3 py-1.5 text-xs">Close</button>
+    </div>
+
+    <!-- Search + Sub-tabs -->
+    <div class="p-4 border-b space-y-3" style="border-color: var(--border); background-color: var(--surface-subtle);">
+      <input id="handbook-search" type="text" oninput="renderHandbookContent()" placeholder="Search sections, forms, deadlines, or terms..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex gap-1.5">
+          <button onclick="setHandbookTab('references')" id="hb-tab-references" class="px-3 py-1.5 text-xs font-medium rounded-lg">References</button>
+          <button onclick="setHandbookTab('forms')" id="hb-tab-forms" class="px-3 py-1.5 text-xs font-medium rounded-lg">Forms &amp; Deadlines</button>
+          <button onclick="setHandbookTab('glossary')" id="hb-tab-glossary" class="px-3 py-1.5 text-xs font-medium rounded-lg">Glossary</button>
+        </div>
+        <button onclick="toggleHandbookLang()" id="hb-lang-toggle" class="text-xs px-2.5 py-1.5 rounded-lg border font-medium" style="background-color: var(--surface); border-color: var(--border); color: var(--accent);">
+          View: Plain English
+        </button>
+      </div>
+    </div>
+
+    <div id="handbook-body" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  </aside>
+
+  <!-- =========================================================================
+       BACKUP & CARTRIDGE MODAL
+       ========================================================================= -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
+    <div class="card w-full max-w-lg p-6 animate-fade max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="text-xl font-semibold">Progress Backup &amp; Files</h3>
+          <p class="text-xs mt-1" style="color: var(--text-muted);">Your study progress saves automatically in this browser. Use this if you switch devices.</p>
+        </div>
+        <button onclick="closeBackupModal()" class="btn-secondary px-2.5 py-1 text-xs">Close</button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Download / Restore JSON -->
+        <div class="card-subtle p-4 space-y-3">
+          <p class="text-sm font-semibold">1. Save File (.json)</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadBackupFile()" class="btn-primary px-4 py-2 text-sm">Download Backup</button>
+            <label class="btn-secondary px-4 py-2 text-sm cursor-pointer">
+              Restore Backup
+              <input type="file" accept=".json" onchange="restoreBackupFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Copy / Paste Progress Code -->
+        <div class="card-subtle p-4 space-y-3">
+          <p class="text-sm font-semibold">2. Quick Progress Code (for moving between Laptop &amp; iPad)</p>
+          <div class="flex gap-2">
+            <button onclick="copyProgressCode()" class="btn-soft px-3.5 py-2 text-xs font-medium">Copy Progress Code</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="progress-code-input" type="text" placeholder="Paste a Progress Code here to restore..." class="flex-1 px-3 py-2 text-xs rounded-xl border" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+            <button onclick="applyProgressCode()" class="btn-secondary px-3 py-2 text-xs">Restore</button>
+          </div>
+        </div>
+
+        <!-- Discreet Cartridge Loader -->
+        <div class="card-subtle p-4 space-y-2">
+          <p class="text-sm font-semibold">3. Load a Local Subject File (.json)</p>
+          <p class="text-xs" style="color: var(--text-muted);">If you have a new subject file on your device, load it here directly.</p>
+          <label class="inline-block btn-secondary px-4 py-2 text-xs cursor-pointer mt-1">
+            Choose Subject .json File
+            <input type="file" accept=".json" onchange="loadLocalCartridgeFile(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       WELCOME SCREEN & GUIDED TOUR MODAL
+       ========================================================================= -->
+  <div id="welcome-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="card w-full max-w-xl p-6 sm:p-8 animate-fade space-y-6" style="box-shadow: var(--shadow-lg);">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+          MyPatentAdvisor · Sarah Edition
+        </span>
+        <button onclick="closeWelcomeTour()" class="text-xs px-2.5 py-1 rounded-lg hover:underline" style="color: var(--text-muted);">
+          Skip Tour
+        </button>
+      </div>
+
+      <!-- Dynamic Tour Step Body -->
+      <div id="welcome-step-body" class="space-y-4"></div>
+
+      <!-- Step Dots & Controls -->
+      <div class="pt-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-color: var(--border);">
+        <div class="flex items-center gap-3">
+          <div id="welcome-dots" class="flex items-center gap-1.5"></div>
+          <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none" style="color: var(--text-muted);">
+            <input id="welcome-show-next" type="checkbox" onchange="toggleWelcomeOnStart(this.checked)" class="rounded" />
+            <span>Show on startup</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button id="welcome-prev-btn" onclick="stepWelcomeTour(-1)" class="btn-secondary px-4 py-2 text-xs sm:text-sm">Back</button>
+          <button id="welcome-next-btn" onclick="stepWelcomeTour(1)" class="btn-primary px-5 py-2 text-xs sm:text-sm">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CALM TOAST NOTIFICATION
+       ========================================================================= -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl text-sm font-medium animate-fade" style="background-color: var(--text); color: var(--bg); box-shadow: var(--shadow-lg);"></div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, ICONS, PALETTES, TIERS & SUBJECT CATALOG
+       ========================================================================= */
+    const STORAGE_KEY = 'mypatentadvisor_sarah_final_v1';
+
+    function getIcon(name, cls = 'w-4 h-4') {
+      const paths = {
+        overview: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>',
+        refresher: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+        flashcards: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>',
+        redpen: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>',
+        sandbox: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        timer: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        guide: '<path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        palette: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>',
+        handbook: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+        backup: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>',
+        gear: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        scale: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>',
+        tag: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>',
+        globe: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>',
+        flame: '<path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>'
+      };
+      return `<svg class="${cls} inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">${paths[name] || ''}</svg>`;
+    }
+
+    const PALETTES = [
+      { id: 'warm-paper', name: 'Warm Paper', desc: 'Soft cream & terracotta', swatchLight: '#FAF8F5', swatchAccent: '#8C5E3C' },
+      { id: 'sage-study', name: 'Sage Study', desc: 'Calm botanical mist', swatchLight: '#F4F7F4', swatchAccent: '#3E6B52' },
+      { id: 'ocean-slate', name: 'Ocean Slate', desc: 'Crisp slate blue', swatchLight: '#F4F7FA', swatchAccent: '#336699' },
+      { id: 'lavender-dusk', name: 'Lavender Dusk', desc: 'Quiet warm plum', swatchLight: '#F8F6FA', swatchAccent: '#6E598C' }
+    ];
+
+    const TIERS = [
+      { num: 1, min: 0, max: 29, title: 'Pupil in Chambers', desc: 'Building familiarity with core principles, devices, and statutory rules.' },
+      { num: 2, min: 30, max: 49, title: 'Formalities Officer', desc: 'Comfortable with foundational concepts and deadlines; building written speed.' },
+      { num: 3, min: 50, max: 69, title: 'Junior Patent Associate', desc: 'In the passing zone — spotting core issues consistently and drafting clearer answers.' },
+      { num: 4, min: 70, max: 84, title: 'Senior Prosecution Counsel', desc: 'Strong accuracy across written explanations, compliance rules, and exam pacing.' },
+      { num: 5, min: 85, max: 100, title: 'MyIPO Exam-Ready Agent', desc: 'High mastery across papers with steady rhythm and minimal hesitation stalls.' }
+    ];
+
+    const SUBJECTS = [
+      { id: 'A_Technology', code: 'Paper A', name: 'Technology', short: 'A – Technology', trackClass: 'track-a', icon: 'gear', categoryLabel: 'Technology Case Study · Device Breakdown', hasSample: true },
+      { id: 'B1_Patent_Law', code: 'Paper B1', name: 'Patent Law', short: 'B1 – Patent Law', trackClass: 'track-b', icon: 'scale', categoryLabel: 'Malaysian Patent Law · Statutory Topic', hasSample: true },
+      { id: 'B2_Patent_Drafting', code: 'Paper B2', name: 'Patent Drafting', short: 'B2 – Patent Drafting', trackClass: 'track-b', icon: 'redpen', categoryLabel: 'Specification & Claim Drafting · Rule Guide', hasSample: true },
+      { id: 'C1_Trademark', code: 'Paper C1', name: 'Trademark', short: 'C1 – Trademark', trackClass: 'track-c', icon: 'tag', categoryLabel: 'Trademarks Act 2019 · Study Topic', hasSample: false },
+      { id: 'C2_Industrial_Design', code: 'Paper C2', name: 'Industrial Design', short: 'C2 – Industrial Design', trackClass: 'track-c', icon: 'tag', categoryLabel: 'Industrial Designs Act 1996 · Study Topic', hasSample: false },
+      { id: 'C3_Geographical_Indication', code: 'Paper C3', name: 'Geographical Indication', short: 'C3 – Geographical Indication', trackClass: 'track-c', icon: 'tag', categoryLabel: 'Geographical Indications Act 2022 · Study Topic', hasSample: false },
+      { id: 'D_Foreign_IP', code: 'Paper D', name: 'Foreign IP', short: 'D – Foreign IP', trackClass: 'track-d', icon: 'globe', categoryLabel: 'International Treaties & Foreign Regimes', hasSample: false }
+    ];
+
+    const TABS = [
+      { id: 'overview', label: 'Overview', icon: 'overview' },
+      { id: 'refresher', label: 'Refresher', icon: 'refresher' },
+      { id: 'flashcards', label: 'Flashcards', icon: 'flashcards' },
+      { id: 'redpen', label: 'Red-Pen Clinic', icon: 'redpen' },
+      { id: 'sandbox', label: 'Written Sandbox', icon: 'sandbox' },
+      { id: 'timer', label: 'Exam Timer', icon: 'timer' }
+    ];
+
+    const WELCOME_SLIDES = [
+      {
+        badge: 'Welcome, Sarah',
+        title: 'A calm, step-by-step workspace built for your Patent Agent Exam.',
+        body: 'No clutter, no complicated setup, and no rushing through walls of dense text. Everything here is designed so you can understand each concept clearly before moving on to the next.',
+        bullets: [
+          'Color-coded by exam paper (Papers A, B, C & D) in the left menu.',
+          'Saves your progress quietly in this browser — nothing gets lost when you close the tab.',
+          'You can re-open this short guide anytime by clicking "Guide" in the top bar.'
+        ]
+      },
+      {
+        badge: 'Step 1 · Understand First',
+        title: 'Refresher Mode breaks every topic into one clear idea at a time.',
+        body: 'Start with the Exam Answer or Lawbook phrasing in short, bite-sized steps. The moment a sentence feels dense, switch to Plain English or Analogy, or tap any dotted word for an instant 3-second definition.',
+        bullets: [
+          'Switch freely between Exam Answer / Lawbook, Plain English, and Everyday Analogy.',
+          'Click "Still unclear — Show me an example" for a concrete walkthrough right on the spot.',
+          'Need a quick rule mid-practice? Open the "Handbook" drawer anytime without losing your place.'
+        ]
+      },
+      {
+        badge: 'Step 2 · Retain & Practice',
+        title: 'Smart Flashcards, Red-Pen Drills & Written Sandbox.',
+        body: 'Once a topic makes sense, lock it into memory with spaced-repetition flashcards and timed written practice.',
+        bullets: [
+          'Flashcards automatically resurface "Shaky" cards tomorrow and push "Locked In" cards further out.',
+          'Red-Pen Clinic trains you to spot MyIPO claim & abstract traps — and checks your own drafts.',
+          'Written Sandbox tracks your natural writing flow and checks which key exam concepts you covered.'
+        ]
+      }
+    ];
+
+    const MYIPO_FORMS = [
+      { form: 'Form 1', title: 'Request for Grant of Patent', deadline: 'At Filing (12 months from Paris priority)' },
+      { form: 'PCT National Phase', title: 'Entry into Malaysia', deadline: '30 months from earliest priority date' },
+      { form: 'Form 5', title: 'Request for Substantive Examination (SE)', deadline: '18 months from filing (Direct) / 4 years from filing (PCT)' },
+      { form: 'Form 5A', title: 'Request for Modified Substantive Examination (MSE)', deadline: '18 months (can defer up to 5 years from filing)' },
+      { form: 'Adverse Report Reply', title: 'Response to SEAR Objections', deadline: '2 months (extendable by 3 months)' },
+      { form: 'Patent ↔ UI Conversion', title: 'Section 17B Conversion Request', deadline: '3 months from exam report (strict — NO extension)' },
+      { form: 'Divisional Application', title: 'Section 26B Divisional Filing', deadline: 'While parent is pending; within 3 months of first SE report' },
+      { form: 'Reinstatement', title: 'Restore Lapsed Patent', deadline: 'Within 12 months from date of notice of lapsing' }
+    ];
+
+    const GLOBAL_GLOSSARY = {
+      'capillary action': {
+        term: 'Capillary Action',
+        def: 'The ability of a liquid to flow inside very narrow spaces without needing external pumping, driven by surface tension and attraction to the tube walls.',
+        example: 'Ink stays suspended inside a narrow ballpoint pen tube instead of dripping straight out.'
+      },
+      'rolling friction': {
+        term: 'Rolling Friction',
+        def: 'The resistive force created when a round object rolls across a surface, providing enough grip to make the ball spin rather than slide.',
+        example: 'As you drag a ballpoint pen across paper, rolling friction turns the tiny metal ball so it picks up fresh ink.'
+      },
+      'viscous ink': {
+        term: 'Viscous Oil-Based Ink',
+        def: 'Thick, paste-like ink formulated with oil solvents so it flows slowly, resists leaking, and dries almost instantly on paper.',
+        example: 'Unlike watery fountain pen ink, viscous ballpoint ink does not soak through thin paper or smudge easily.'
+      },
+      'ball-and-socket': {
+        term: 'Ball-and-Socket Seat',
+        def: 'A precision-machined metal housing that holds a tiny sphere loosely enough to rotate freely, yet tightly enough to stop ink from leaking around the sides.',
+        example: 'The brass or stainless-steel tip cone at the front of a ballpoint pen.'
+      },
+      'tungsten carbide': {
+        term: 'Tungsten Carbide',
+        def: 'An extremely hard, wear-resistant metal alloy used for precision balls and cutting tips so they keep their round shape under heavy pressure.',
+        example: 'Modern ballpoint spheres are made of tungsten carbide so they do not flatten or scratch even on rough paper.'
+      },
+      'near-seal': {
+        term: 'Near-Seal',
+        def: 'A microscopic clearance fit between the ball and its socket that blocks air from drying the ink inside while still letting a thin film pass when rolling.',
+        example: 'A ballpoint pen can sit uncapped on a desk for weeks and still write immediately.'
+      },
+      'prior art': {
+        term: 'Prior Art (Section 14(2))',
+        def: 'Everything made available to the public anywhere in the world — by written publication, oral talk, public use, or any other way — before the priority date.',
+        example: 'A YouTube demo, conference poster, or foreign patent published one day before your filing date counts as prior art.'
+      },
+      'filing date': {
+        term: 'Malaysian Filing Date',
+        def: 'The official date MyIPO receives a patent application meeting minimum formal requirements (applicant identity, description, and request for grant).',
+        example: 'Malaysia\'s 12-month novelty grace period under Section 14(3) is counted backward from the Malaysian filing date.'
+      },
+      'regulation 12': {
+        term: 'Regulation 12 (Title & Description Rules)',
+        def: 'Sets formal rules for the title and description — including banning fanciful or commercial trademark names in the patent title.',
+        example: 'Replace "SuperBreeze™ Fan" with a neutral technical title like "Brushless Ceiling Fan Assembly".'
+      },
+      'regulation 13': {
+        term: 'Regulation 13 (Claim Clarity & Support)',
+        def: 'Requires claims to be clear, concise, and fully supported by the description, avoiding vague relative words that blur the scope of protection.',
+        example: 'Avoid words like "essentially fast" or "thin" in claims; specify measurable structural or operational features instead.'
+      },
+      'regulation 16': {
+        term: 'Regulation 16 (Abstract Rules)',
+        def: 'Requires a concise technical summary of the invention, preferably not exceeding 150 words, free of promotional praise or alleged merits.',
+        example: 'State what the device is and how it works in 90–130 neutral words without calling it "revolutionary" or "best".'
+      },
+      'antecedent basis': {
+        term: 'Antecedent Basis',
+        def: 'A claim-drafting rule requiring every component to be introduced with "a" or "an" first before later referring to it with "the" or "said".',
+        example: 'Write "comprising a lid... wherein the lid seals..." rather than jumping straight to "wherein the lid seals...".'
+      }
+    };
+
+    const HANDBOOK_REFERENCES = [
+      {
+        category: 'Patents Act 1983 · Section 14',
+        title: 'Novelty & 12-Month Grace Period',
+        lawbook: 'Section 14(1)–(2): An invention is new if it is not anticipated by prior art disclosed to the public anywhere in the world before the priority date. Section 14(3): Disclosures within 1 year preceding the Malaysian filing date due to acts of the applicant or abuse of rights are disregarded.',
+        plain: 'Malaysia requires strict worldwide novelty, but gives a 12-month safety net if the inventor accidentally disclosed their own idea (or someone leaked it unfairly) before filing in Malaysia.'
+      },
+      {
+        category: 'Patents Act 1983 · Section 15',
+        title: 'Inventive Step (Non-Obviousness)',
+        lawbook: 'Section 15: An invention involves an inventive step if, having regard to any matter forming part of the prior art, such inventive step would not have been obvious to a person having ordinary skill in the art (PHOSITA).',
+        plain: 'Even if an invention is brand new, MyIPO will reject it if an average practitioner in that technical field could have easily pieced it together as a routine improvement.'
+      },
+      {
+        category: 'Patents Act 1983 · Section 13',
+        title: 'Non-Patentable Subject Matter',
+        lawbook: 'Section 13(1) excludes: (a) discoveries, scientific theories, and mathematical methods; (b) plant or animal varieties or essentially biological processes; (c) schemes, rules, or methods for doing business, mental acts, or playing games; and (d) methods for treatment of the human or animal body by surgery or therapy, and diagnostic methods.',
+        plain: 'Abstract ideas, pure math, business rules, games, plant/animal breeds, and medical surgery/therapy methods on humans or animals cannot be patented (though medical devices and drugs can).'
+      },
+      {
+        category: 'Patents (Amendment) Act 2022',
+        title: 'Key 2022 Procedural Updates',
+        lawbook: 'Deferment of normal Substantive Examination (Form 5) is abolished (only Modified SE on Form 5A may be deferred up to 5 years). Patent ↔ Utility Innovation conversion must be filed within 3 months of the exam report (non-extendable). Excess claim fees apply from claim 11 onward.',
+        plain: 'Watch out for old pre-2022 notes: you can no longer defer normal examination, Patent-to-UI conversion has a strict 3-month cap with zero extensions, and claims above 10 incur extra fees.'
+      },
+      {
+        category: 'Patents Regulations 1986 · Reg. 12, 13 & 16',
+        title: 'Specification & Claim Formalities',
+        lawbook: 'Reg. 12 prohibits fanciful/trademark names in titles. Reg. 13 requires clear, concise claims supported by the description (single-sentence convention, proper antecedent basis, no ambiguous relative terms). Reg. 16 limits abstracts to 150 words without promotional merits.',
+        plain: 'Keep titles purely technical (no brand names), write each claim as one clear sentence without vague words like "fast" or "thin", and keep the abstract under 150 neutral words.'
+      }
+    ];
+
+    /* =========================================================================
+       3. BUILT-IN SAMPLE CARTRIDGES (A_Technology, B1_Patent_Law, B2_Patent_Drafting)
+       ========================================================================= */
+    const BUILTIN_CARTRIDGES = {
+      A_Technology: {
+        id: 'A_Technology',
+        title: 'A – Technology',
+        viewLabels: { exam: 'Exam Answer', plain: 'Plain English', analogy: 'Everyday Analogy' },
+        topics: [
+          {
+            id: 'tech_ballpoint_pen',
+            title: 'Ballpoint Pen',
+            frequency: 'High Yield · 4/7 yrs',
+            subtitle: 'Fluid control, rolling friction, and viscous oil-based ink delivery.',
+            prerequisites: ['capillary action', 'rolling friction'],
+            steps: [
+              {
+                label: 'Function & Problem Solved',
+                exam: 'A ballpoint pen is a writing instrument designed to dispense a controlled, uniform layer of quick-drying [[viscous ink]] onto paper. It resolves the leakage, blotting, and nib-drying problems common to older water-based fountain pens.',
+                plain: 'Its job is to lay down a clean, instant-dry line of ink only when you press it to paper — without leaking in your pocket or drying out between uses.',
+                analogy: 'Think of how a roll-on deodorant applies liquid smoothly onto skin without pouring out of the bottle when turned upside down.',
+                example: 'In an exam question asking "Why did the ballpoint pen replace the fountain pen for everyday use?", state both problems solved: fountain pens used watery ink that smudged and leaked under cabin pressure changes, whereas ballpoint pens use thick oil-based ink held back by a rolling ball.'
+              },
+              {
+                label: 'Main Components',
+                exam: 'A standard ballpoint pen comprises: (1) an open-ended narrow ink reservoir tube holding [[viscous ink]]; (2) a precision-machined metal tip housing (brass or steel) forming a [[ball-and-socket]] seat; (3) a tiny rotating sphere (0.5–1.2 mm) made of brass, steel, or [[tungsten carbide]]; and (4) an outer protective barrel with an optional retractable spring mechanism.',
+                plain: 'Only four essentials matter: a thin plastic ink tube filled with thick paste-like ink, a metal cone tip, a microscopic hard metal ball trapped loosely in that tip, and the outer casing you hold.',
+                analogy: 'Picture a narrow straw filled with thick honey, capped at the bottom by a tiny marble sitting snugly inside a cone.',
+                example: 'If asked to sketch and label a ballpoint pen in Paper A, draw a clean cross-section of the tip showing: Ink Reservoir → Metal Socket → Rotating Ball (with a tiny clearance gap) → Paper Surface.'
+              },
+              {
+                label: 'Operation Principle',
+                exam: 'Gravity draws [[viscous ink]] down the narrow reservoir toward the tip, aided by [[capillary action]] inside the fine tube. As the pen moves across paper, [[rolling friction]] causes the ball inside the [[ball-and-socket]] to rotate. The upper hemisphere of the spinning ball coats itself with ink from the reservoir and transfers a thin film onto the paper. When lifted, the ball forms a [[near-seal]] against the socket, preventing air entry (drying) and ink leakage.',
+                plain: 'Gravity brings the thick ink down to the top of the ball. When you move the pen across paper, friction spins the ball. The wet top half rolls down to touch the paper and leaves ink behind. When you stop writing, the ball plugs the tip tightly enough to keep air out and ink in.',
+                analogy: 'Like painting a wall with a paint roller — the roller only transfers paint when friction against the wall makes it spin.',
+                example: 'Exam tip: Explain why a ballpoint pen stops writing upside down — because gravity can no longer pull the viscous ink downward onto the top of the ball (unless it is a pressurized space pen).'
+              },
+              {
+                label: 'Economic & Practical Advantages',
+                exam: 'Oil-based [[viscous ink]] dries almost instantly by absorption and evaporation, preventing smudging. The [[near-seal]] extends shelf life, the [[tungsten carbide]] ball resists wear even on rough paper or carbon copies, and simple components allow low-cost mass production.',
+                plain: 'It is cheap to manufacture, lasts a long time without drying up, writes cleanly without smudging, and has a tough metal tip that handles heavy writing pressure.',
+                analogy: 'Compared to a delicate calligraphy brush that needs constant care, it is a sealed, grab-and-go tool that works reliably every time.',
+                example: 'In a 10-mark question, adding 2 concise sentences on instant drying + low manufacturing cost easily secures the final 2 advantage marks.'
+              }
+            ]
+          }
+        ],
+        flashcards: [
+          { id: 'fc_tech_1', front: 'What physical force causes the tiny ball of a ballpoint pen to spin when writing?', back: 'Rolling friction between the ball and the paper surface.', cite: 'Paper A · Ballpoint Pen', frequency: '4/7 yrs' },
+          { id: 'fc_tech_2', front: 'Why does ballpoint pen ink not leak out or dry inside the tube when idle?', back: 'The ink is thick (viscous oil-based) and the ball sits in a precision near-seal inside the socket, blocking air entry and ink leakage.', cite: 'Paper A · Ballpoint Pen', frequency: '4/7 yrs' },
+          { id: 'fc_tech_3', front: 'What hard material is commonly used for the rotating ball to resist wear?', back: 'Tungsten carbide (or hardened steel / brass).', cite: 'Paper A · Ballpoint Pen', frequency: '4/7 yrs' },
+          { id: 'fc_tech_4', front: 'What two forces feed ink from the reservoir down to the top of the ball?', back: 'Gravity and capillary action inside the narrow ink tube.', cite: 'Paper A · Ballpoint Pen', frequency: '4/7 yrs' }
+        ],
+        redpen: [],
+        sandbox: [
+          {
+            id: 'sb_tech_ballpoint',
+            title: 'Ballpoint Pen — Full Mechanism Explanation',
+            frequency: 'High Yield · 4/7 yrs',
+            targetMinutes: 12,
+            prompt: 'Explain the main components and operation principle of a ballpoint pen. In your answer, describe how ink is transferred onto paper and how the design prevents ink leakage and drying.',
+            anchors: [
+              { label: 'Ink reservoir / tube', keywords: ['reservoir', 'tube', 'cartridge'] },
+              { label: 'Viscous / oil-based ink', keywords: ['viscous', 'oil-based', 'oil based', 'thick ink'] },
+              { label: 'Ball-and-socket / tungsten carbide', keywords: ['socket', 'tungsten', 'metal ball', 'rotating ball', 'sphere'] },
+              { label: 'Gravity', keywords: ['gravity'] },
+              { label: 'Capillary action', keywords: ['capillary'] },
+              { label: 'Rolling friction', keywords: ['friction', 'rotat', 'spin'] },
+              { label: 'Near-seal (prevents drying/leaking)', keywords: ['seal', 'air', 'leak', 'dry'] }
+            ],
+            rubric: [
+              'Identifies the core components: narrow ink reservoir, viscous oil-based ink, metal tip housing (socket), and tiny hard rotating ball (e.g. tungsten carbide).',
+              'Explains how gravity (and capillary action) feeds ink downward to the upper surface of the ball.',
+              'Explains that rolling friction against paper rotates the ball, transferring a thin uniform ink film from inside the socket onto the paper.',
+              'Explains that the ball forms a near-seal against the socket when idle, blocking air to prevent drying and stopping ink leakage.',
+              'Mentions at least one key practical advantage (instant drying / smudge resistance / low-cost mass production / durability).'
+            ]
+          }
+        ]
+      },
+
+      B1_Patent_Law: {
+        id: 'B1_Patent_Law',
+        title: 'B1 – Patent Law',
+        viewLabels: { exam: 'Lawbook', plain: 'Plain English', analogy: 'Practical Analogy' },
+        topics: [
+          {
+            id: 'law_novelty_grace',
+            title: 'Novelty & Section 14(3) Grace Period',
+            frequency: 'High Yield · 4/7 yrs',
+            subtitle: 'Absolute worldwide novelty and Malaysia\'s 12-month self-disclosure safety net.',
+            prerequisites: ['prior art', 'filing date'],
+            steps: [
+              {
+                label: 'Section 14(1)–(2): Absolute Novelty',
+                exam: 'Under Section 14(1) of the Patents Act 1983, an invention is new if it is not anticipated by [[prior art]]. Section 14(2) defines [[prior art]] as everything disclosed to the public, anywhere in the world, by written publication, oral disclosure, use, or in any other way, prior to the priority date of the patent application.',
+                plain: 'Malaysia applies strict worldwide novelty. If anyone — including the inventor — publicly showed, sold, or spoke about the invention anywhere on Earth before filing, it is no longer "new".',
+                analogy: 'Once a secret recipe is posted on a public noticeboard in any country, you can no longer claim exclusive rights to it as a secret — even if nobody in your town saw the board.',
+                example: 'If an inventor in Johor demonstrates their new machine publicly at a trade exhibition in Germany two months before filing, that demo counts as prior art in Malaysia unless an exception applies.'
+              },
+              {
+                label: 'Section 14(3): The 12-Month Grace Period',
+                exam: 'Under Section 14(3), a disclosure is disregarded for novelty purposes if it occurred within one (1) year preceding the [[filing date]] of the patent application and was due to: (a) acts committed by the applicant or their predecessor in title; or (b) any abuse of the rights of the applicant or their predecessor in title.',
+                plain: 'Malaysia gives a forgiving 12-month safety net. If the inventor accidentally disclosed their own invention (or someone stole and leaked it in breach of confidence), MyIPO ignores that disclosure — as long as they file in Malaysia within 12 months.',
+                analogy: 'Like a 12-month "undo window" strictly for your own slip-up or a breach of trust — but it does not erase someone else independently inventing the same thing.',
+                example: 'Dr. Lim presented her prototype at a Penang conference on 10 March 2026. She has until 10 March 2027 to file her Malaysian patent application and invoke Section 14(3) so her own conference talk does not destroy novelty.'
+              },
+              {
+                label: 'Key Exam Traps (Filing Date vs Priority Date)',
+                exam: 'Crucial statutory distinction: the 1-year grace period in Section 14(3) is calculated backward from the Malaysian [[filing date]] (not a foreign convention priority date). Further, Section 14(3) does not protect against independent third-party disclosures, and filing in Malaysia does not save novelty in strict jurisdictions like the EPO or China.',
+                plain: 'Two classic exam traps: (1) Always count the 12 months from the Malaysian filing date, not a foreign priority date. (2) Warn the client that foreign patent offices (like Europe) may still reject their invention because they do not offer this broad grace period.',
+                analogy: 'A local late-submission pass works at your own university, but another university overseas will still enforce its own strict deadline.',
+                example: 'After filing on Form 1, remember to advise the client on Form 5 (Substantive Examination) due within 18 months from the filing date — and note that under the 2022 amendments, normal SE can no longer be deferred.'
+              }
+            ]
+          }
+        ],
+        flashcards: [
+          { id: 'fc_law_1', front: 'Under Section 14(3) Patents Act 1983, how long is Malaysia\'s novelty grace period and from what date is it counted?', back: '1 year (12 months) preceding the Malaysian filing date (not the foreign priority date).', cite: 'Patents Act 1983, s. 14(3)', frequency: '4/7 yrs' },
+          { id: 'fc_law_2', front: 'Under the 2022 amendments, can an applicant still defer normal Substantive Examination (Form 5)?', back: 'No. Deferment of normal SE was abolished. Only Modified Substantive Examination (Form 5A) can be deferred (up to 5 years).', cite: 'Patents (Amendment) Act 2022', frequency: 'High Yield' },
+          { id: 'fc_law_3', front: 'What is the deadline to convert a Patent application into a Utility Innovation (or vice versa) after an examination report?', back: '3 months from the date of the examination report — strictly non-extendable.', cite: 'Patents Act 1983, s. 17B (2022)', frequency: 'High Yield' }
+        ],
+        redpen: [],
+        sandbox: [
+          {
+            id: 'sb_law_grace',
+            title: 'Client Advice — Trade Show Disclosure & Filing Strategy',
+            frequency: 'High Yield · 4/7 yrs',
+            targetMinutes: 15,
+            prompt: 'Your client, a Malaysian startup founder, publicly demonstrated their new water-filtration device at an exhibition in Penang 8 months ago. They now ask whether they can still obtain a valid Malaysian patent, what risks exist if they also want protection in Europe, and when they must request examination.',
+            anchors: [
+              { label: 'Section 14 / Absolute Novelty', keywords: ['section 14', 's. 14', 's.14', 'absolute novelty', 'prior art'] },
+              { label: '12-month Grace Period (s. 14(3))', keywords: ['12 month', '12-month', 'one year', '1 year', 'grace period', '14(3)'] },
+              { label: 'Malaysian Filing Date', keywords: ['filing date', 'file immediately', '4 months'] },
+              { label: 'Foreign / EPO Risk', keywords: ['europe', 'epo', 'foreign', 'overseas', 'strict'] },
+              { label: 'Form 5 / 18-month SE', keywords: ['form 5', '18 month', 'substantive examination'] }
+            ],
+            rubric: [
+              'States the general rule of absolute worldwide novelty under Section 14(1)–(2) Patents Act 1983.',
+              'Correctly applies the Section 14(3) 12-month grace period for disclosures made by the applicant (8 months ago leaves 4 months remaining).',
+              'Clarifies that the 12-month window is counted from the Malaysian filing date and does not protect against independent third-party disclosures.',
+              'Warns the client that strict jurisdictions (e.g., Europe/EPO) lack a general self-disclosure grace period, so foreign novelty is likely lost.',
+              'Advises on next procedural step: filing Form 1 urgently and requesting Substantive Examination (Form 5) within 18 months of filing.'
+            ]
+          }
+        ]
+      },
+
+      B2_Patent_Drafting: {
+        id: 'B2_Patent_Drafting',
+        title: 'B2 – Patent Drafting',
+        viewLabels: { exam: 'Lawbook', plain: 'Plain English', analogy: 'Practical Analogy' },
+        topics: [
+          {
+            id: 'draft_formalities',
+            title: 'Core Claim & Abstract Formalities (Reg. 12, 13 & 16)',
+            frequency: 'High Yield · 5/7 yrs',
+            subtitle: 'Avoiding instant clarity, support, and word-count objections from MyIPO examiners.',
+            prerequisites: ['Regulation 12', 'Regulation 13', 'antecedent basis'],
+            steps: [
+              {
+                label: 'Single-Sentence Claims & Antecedent Basis',
+                exam: 'Under [[Regulation 13]], each claim must be clear, concise, and fully supported by the description. By convention, each claim is drafted as a single continuous sentence ending with one full stop, and every referenced component must have proper [[antecedent basis]].',
+                plain: 'Write every claim as one single sentence (only one period at the very end). Introduce every part with "a" or "an" the first time you mention it, and only use "the" or "said" after that.',
+                analogy: 'Just like introducing a character in a story — you say "a key" first before referring to "the key", otherwise the reader asks "which key?"',
+                example: 'Incorrect: "A kettle comprising a spout, wherein the lid seals the spout." (Where did "the lid" come from?) Correct: "A kettle comprising a spout and a lid, wherein the lid seals the spout."'
+              },
+              {
+                label: 'Banning Ambiguous Relative Words & Trademarks',
+                exam: 'Under [[Regulation 12]] and [[Regulation 13]], titles must not contain fanciful or commercial trademark names, and claims must avoid vague relative terms (such as "fast", "thin", "essentially", "approximately", or "high quality") that leave the scope of protection uncertain.',
+                plain: 'Never put brand names in the title, and never use subjective adjectives like "fast" or "thin" in claims. Use measurable technical relationships or exact ranges instead.',
+                analogy: 'A property boundary fence cannot say "roughly near the big tree" — it needs exact coordinates so neighbors know where your land ends.',
+                example: 'Instead of "an essentially fast motor", draft "a motor configured to rotate at between 1,500 and 3,000 RPM".'
+              },
+              {
+                label: 'The 150-Word Abstract Cap (Regulation 16)',
+                exam: 'Under [[Regulation 16]], the abstract shall consist of a concise summary of the disclosure, preferably not exceeding 150 words, and must not contain statements on the alleged merits or speculative value of the invention.',
+                plain: 'Keep your abstract under 150 words and write it like a neutral encyclopedia blurb — never like a sales pitch.',
+                analogy: 'Think of the short back-cover synopsis of a technical manual, not an advertisement.',
+                example: 'Head straight to the Red-Pen Clinic tab above to practice spotting these exact errors and testing your own drafts with the live offline linter.'
+              }
+            ]
+          }
+        ],
+        flashcards: [
+          { id: 'fc_draft_1', front: 'What is the maximum recommended word count for a patent abstract under Regulation 16?', back: '150 words, written purely as concise technical information without promotional claims.', cite: 'Patents Regulations 1986, Reg. 16', frequency: '5/7 yrs' },
+          { id: 'fc_draft_2', front: 'Why are terms like "essentially fast", "thin", or "superior" rejected in patent claims?', back: 'They are relative and ambiguous, making the scope of monopoly unclear under Regulation 13.', cite: 'Patents Regulations 1986, Reg. 13', frequency: '5/7 yrs' },
+          { id: 'fc_draft_3', front: 'How many claims can a Malaysian patent application contain before excess claim fees apply (post-2022)?', back: 'Up to 10 claims. Excess claim fees apply from the 11th claim onward.', cite: 'Patents (Amendment) Regs 2022', frequency: 'High Yield' }
+        ],
+        redpen: [
+          {
+            id: 'rp_harvester',
+            title: 'Claim 1 — Ergonomic Palm Oil Harvester',
+            citation: 'Patents Regulations 1986, Reg. 13',
+            excerptHtml: '1. A mechanized palm oil fruit harvester comprising:<br/>&nbsp;&nbsp;a telescopic carbon-fiber pole;<br/>&nbsp;&nbsp;a cutting blade mounted at a distal end of the pole; and<br/>&nbsp;&nbsp;a motor unit configured to drive the cutting blade <span class="redpen-mark">essentially fast</span> so as to sever fruit bunches with <span class="redpen-mark">superior ease</span>.',
+            question: 'Identify the primary drafting defect in this claim under MyIPO examination standards:',
+            options: [
+              'Missing industrial applicability under Section 16',
+              'Ambiguous relative terms ("essentially fast", "superior ease") creating unclear claim scope under Regulation 13',
+              'Exceeding the maximum number of independent claims',
+              'Improper inclusion of reference numerals'
+            ],
+            correctIndex: 1,
+            explanation: 'Words like "essentially fast" and "superior ease" are subjective and undefined. Under Regulation 13, claims must define the invention clearly in terms of technical features (e.g., an operating oscillation speed range in RPM or strokes per minute).',
+            flashcardFront: 'Why does "configured to drive the blade essentially fast" fail MyIPO claim drafting rules?',
+            flashcardBack: 'Under Regulation 13, relative/vague terms ("essentially fast", "superior") make the scope of protection uncertain and must be replaced with objective technical parameters.'
+          },
+          {
+            id: 'rp_title_abstract',
+            title: 'Title & Abstract — Cooling Fan Assembly',
+            citation: 'Patents Regulations 1986, Reg. 12 & Reg. 16',
+            excerptHtml: '<strong>Title:</strong> <span class="redpen-mark">SuperBreeze™ Ultra-Quiet</span> Ceiling Fan<br/><br/><strong>Abstract:</strong> The present invention is the <span class="redpen-mark">world\'s best and most affordable</span> ceiling fan. It utilizes a brushless DC motor coupled to three curved blades to circulate air within an enclosed room while reducing noise and energy consumption across residential and commercial environments, offering unmatched comfort to modern homeowners everywhere...',
+            question: 'Which two MyIPO formality rules are directly breached in this specification header?',
+            options: [
+              'Regulation 12 (fanciful/trademark name in Title) and Regulation 16 (promotional/merit statements in Abstract)',
+              'Section 13 (mathematical method exclusion) and Section 17 (single claim limit)',
+              'Regulation 13 (multiple dependent claims) and Section 14 (novelty grace period)',
+              'Section 26B (divisional filing) and Form 5A (modified examination)'
+            ],
+            correctIndex: 0,
+            explanation: 'Regulation 12 prohibits fancy or commercial trademark names ("SuperBreeze™") in the title — use a concise technical title like "Brushless Ceiling Fan Assembly". Regulation 16 prohibits promotional claims ("world\'s best and most affordable") in the abstract and caps it at 150 words.',
+            flashcardFront: 'What two rules govern the Title and Abstract against brand names and sales language?',
+            flashcardBack: 'Regulation 12 bans fanciful/trademark names in the Title; Regulation 16 bans promotional/merit statements in the Abstract and caps it at 150 words.'
+          }
+        ],
+        sandbox: [
+          {
+            id: 'sb_draft_abstract',
+            title: 'Draft a Compliant MyIPO Abstract (Under 150 Words)',
+            frequency: 'High Yield · 5/7 yrs',
+            targetMinutes: 10,
+            prompt: 'Draft a concise, Regulation 16-compliant patent abstract (strictly under 150 words, neutral technical tone, no promotional adjectives) for a reusable smart water bottle that tracks daily hydration using an optical level sensor in the cap and alerts the user via an LED ring.',
+            anchors: [
+              { label: 'Technical field / device', keywords: ['water bottle', 'container', 'vessel', 'beverage'] },
+              { label: 'Optical sensor in cap', keywords: ['optical', 'sensor', 'cap', 'lid'] },
+              { label: 'Tracks / measures fluid level', keywords: ['level', 'volume', 'hydration', 'measure', 'detect'] },
+              { label: 'LED ring indicator', keywords: ['led', 'light', 'ring', 'indicator', 'alert'] }
+            ],
+            rubric: [
+              'Word count is strictly 150 words or fewer (Regulation 16).',
+              'Clearly states the technical field and core components (bottle, optical level sensor in cap, LED indicator ring).',
+              'Explains the principal technical operation neutrally.',
+              'Contains zero promotional or subjective terms (no "best", "revolutionary", "amazing", or trademark names).'
+            ]
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       4. APPLICATION STATE & DEBOUNCED LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      palette: 'warm-paper',
+      fontSize: 'normal',
+      showWelcomeOnStart: true,
+      activeSubject: 'A_Technology',
+      activeTab: 'overview',
+      lastVisited: { subject: 'A_Technology', tab: 'refresher', topicId: 'tech_ballpoint_pen' },
+      refresherStatus: {},      // { topicId: 'locked' | 'review' }
+      refresherStep: {},        // { topicId: number }
+      refresherView: 'exam',    // 'exam' | 'plain' | 'analogy'
+      flashcardProgress: {},    // { cardId: { box: 0..3, due: timestamp, status: 'new'|'shaky'|'locked' } }
+      customCards: {},          // { subjectId: [ { id, front, back, cite, frequency } ] }
+      redpenResults: {},        // { exerciseId: boolean }
+      sandboxDrafts: {},        // { promptId: string } - preserves essay text across timer/tab changes
+      sandboxScores: {},        // { promptId: { pct, latencySec, activeSec, pauseCount, longestFreezeSec, date } }
+      customCartridges: {}      // { subjectId: cartridgeJson }
+    };
+
+    let state = loadState();
+    let loadedCartridges = {};    // In-memory cache of fetched / built-in / uploaded cartridges
+    let cartridgeSources = {};    // { subjectId: 'Cartridge Active' | 'Sample Loaded' | 'Uploaded Cartridge' | 'Coming Soon' }
+
+    // UI Transient State
+    let welcomeSlideIndex = 0;
+    let handbookTab = 'references';
+    let handbookPlain = true;
+    let activeFlashcardQueue = [];
+    let currentCardFlipped = false;
+    let redpenSubTab = 'spot'; // 'spot' | 'linter'
+    let activeRedpenIndex = 0;
+    let redpenSelectedOption = null;
+    let linterMode = 'claim'; // 'claim' | 'abstract'
+    let activeTopicId = null;
+    let activePrereqTerm = null;
+    let showStepExample = false;
+
+    // Sandbox + Typing Telemetry State
+    let activeSandboxId = null;
+    let sandboxCustomMinutes = null; // null = use prompt default
+    let sandboxBufferEnabled = true;
+    let sandboxSecondsLeft = 0;
+    let sandboxTimerRunning = false;
+    let sandboxInterval = null;
+    let sandboxSubmitted = false;
+    let sandboxCheckedRubric = {};
+    let telemetry = resetTelemetryObj();
+
+    // Standalone Exam Timer State
+    let examPresetMinutes = 30;
+    let examBufferEnabled = false;
+    let examSecondsTotal = 30 * 60;
+    let examSecondsLeft = 30 * 60;
+    let examTimerRunning = false;
+    let examInterval = null;
+    let examLaps = [];
+    let lastLapElapsed = 0;
+
+    function resetTelemetryObj() {
+      return {
+        promptOpenedAt: Date.now(),
+        firstKeystrokeAt: null,
+        lastKeystrokeAt: null,
+        activeSeconds: 0,
+        pauseSeconds: 0,
+        pauseCount: 0,
+        currentPauseLength: 0,
+        longestFreezeSeconds: 0,
+        hasStartedTyping: false,
+        isCurrentlyPaused: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return Object.assign(structuredClone(DEFAULT_STATE), parsed);
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let saveDebounceTimer = null;
+    let saveDirty = false;
+
+    function flushSaveState() {
+      if (!saveDirty) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        saveDirty = false;
+        const badgeText = document.getElementById('save-indicator-text');
+        if (badgeText) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          badgeText.textContent = `Saved ${hh}:${mm}`;
+        }
+      } catch (e) {
+        showToast('Could not save locally (storage may be full). Try downloading a backup.');
+      }
+    }
+
+    function saveState() {
+      saveDirty = true;
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(flushSaveState, 800);
+    }
+
+    /* =========================================================================
+       5. THEME & APPEARANCE ENGINE
+       ========================================================================= */
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-palette', state.palette);
+      document.documentElement.classList.toggle('text-large', state.fontSize === 'large');
+
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+
+      const lightBtn = document.getElementById('mode-btn-light');
+      const darkBtn = document.getElementById('mode-btn-dark');
+      if (lightBtn && darkBtn) {
+        lightBtn.style.backgroundColor = state.theme === 'light' ? 'var(--surface)' : 'transparent';
+        lightBtn.style.color = state.theme === 'light' ? 'var(--text)' : 'var(--text-muted)';
+        darkBtn.style.backgroundColor = state.theme === 'dark' ? 'var(--surface)' : 'transparent';
+        darkBtn.style.color = state.theme === 'dark' ? 'var(--text)' : 'var(--text-muted)';
+      }
+
+      const normFontBtn = document.getElementById('font-btn-normal');
+      const largeFontBtn = document.getElementById('font-btn-large');
+      if (normFontBtn && largeFontBtn) {
+        normFontBtn.style.backgroundColor = state.fontSize === 'normal' ? 'var(--surface)' : 'transparent';
+        normFontBtn.style.color = state.fontSize === 'normal' ? 'var(--text)' : 'var(--text-muted)';
+        largeFontBtn.style.backgroundColor = state.fontSize === 'large' ? 'var(--surface)' : 'transparent';
+        largeFontBtn.style.color = state.fontSize === 'large' ? 'var(--text)' : 'var(--text-muted)';
+      }
+
+      const container = document.getElementById('palette-options');
+      if (container) {
+        container.innerHTML = PALETTES.map(p => {
+          const active = state.palette === p.id;
+          return `
+            <button onclick="setPalette('${p.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all"
+              style="border-color: ${active ? 'var(--accent)' : 'var(--border)'}; background-color: ${active ? 'var(--accent-soft)' : 'var(--surface)'};">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0" style="background-color: ${p.swatchLight}; border-color: ${p.swatchAccent};">
+                  <span class="w-3 h-3 rounded-full" style="background-color: ${p.swatchAccent};"></span>
+                </span>
+                <div>
+                  <div class="text-xs font-semibold" style="color: var(--text);">${p.name}</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">${p.desc}</div>
+                </div>
+              </div>
+              ${active ? '<span class="text-xs font-bold" style="color: var(--accent);">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyAppearance();
+      saveState();
+    }
+
+    function setTheme(mode) {
+      state.theme = mode;
+      applyAppearance();
+      saveState();
+    }
+
+    function setPalette(paletteId) {
+      state.palette = paletteId;
+      applyAppearance();
+      saveState();
+    }
+
+    function setFontSize(size) {
+      state.fontSize = size;
+      applyAppearance();
+      saveState();
+    }
+
+    /* =========================================================================
+       6. CARTRIDGE LOADER (EXTERNAL FETCH -> UPLOADED -> BUILT-IN SAMPLE)
+       ========================================================================= */
+    async function loadCartridge(subjectId) {
+      if (loadedCartridges[subjectId]) return loadedCartridges[subjectId];
+
+      // 1. Try external GitHub Pages cartridge: ./cartridges/<id>.json
+      try {
+        const res = await fetch(`./cartridges/${subjectId}.json`, { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          loadedCartridges[subjectId] = data;
+          cartridgeSources[subjectId] = 'Cartridge Active';
+          return data;
+        }
+      } catch (_) {
+        // Silent fallback when opened via file:// or before cartridge is uploaded
+      }
+
+      // 2. Check user-uploaded cartridge in localStorage
+      if (state.customCartridges && state.customCartridges[subjectId]) {
+        loadedCartridges[subjectId] = state.customCartridges[subjectId];
+        cartridgeSources[subjectId] = 'Uploaded Cartridge';
+        return loadedCartridges[subjectId];
+      }
+
+      // 3. Fall back to built-in sample cartridge
+      if (BUILTIN_CARTRIDGES[subjectId]) {
+        loadedCartridges[subjectId] = BUILTIN_CARTRIDGES[subjectId];
+        cartridgeSources[subjectId] = 'Sample Loaded';
+        return BUILTIN_CARTRIDGES[subjectId];
+      }
+
+      cartridgeSources[subjectId] = 'Coming Soon';
+      return null;
+    }
+
+    function getCurrentCartridge() {
+      return loadedCartridges[state.activeSubject] || null;
+    }
+
+    function getMergedGlossary(includeAllLoaded = false) {
+      const merged = {};
+      for (const [k, v] of Object.entries(GLOBAL_GLOSSARY)) {
+        merged[k.toLowerCase()] = v;
+      }
+      const cartsToMerge = includeAllLoaded
+        ? Object.values(loadedCartridges)
+        : [getCurrentCartridge()].filter(Boolean);
+      cartsToMerge.forEach(cart => {
+        if (cart && cart.glossary) {
+          for (const [k, v] of Object.entries(cart.glossary)) {
+            merged[k.toLowerCase()] = v;
+          }
+        }
+      });
+      return merged;
+    }
+
+    function getExamCountdownText() {
+      const today = new Date();
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const examDate = new Date(2026, 11, 14);
+      const diffDays = Math.round((examDate - startOfToday) / (1000 * 60 * 60 * 24));
+      if (diffDays > 1) return `14 Dec · ${diffDays}d left`;
+      if (diffDays === 1) return `14 Dec · Tomorrow`;
+      if (diffDays === 0) return `Exam Day · 14 Dec`;
+      return `Exam: 14 Dec`;
+    }
+
+    /* =========================================================================
+       7. WEIGHTED READINESS ENGINE (EXAM READINESS INDEX)
+       ========================================================================= */
+    function computeSubjectMetrics(subjectId) {
+      const cart = loadedCartridges[subjectId] || state.customCartridges[subjectId] || BUILTIN_CARTRIDGES[subjectId];
+      if (!cart) {
+        return { total: 0, refresherFlash: 0, redpen: 0, sandbox: 0, timeDisc: 0, hasContent: false };
+      }
+
+      // 1. Concept Mastery & Flashcards (20%)
+      const topics = cart.topics || [];
+      let topicScore = 0;
+      topics.forEach(t => {
+        if (state.refresherStatus[t.id] === 'locked') topicScore += 1;
+        else if (state.refresherStatus[t.id] === 'review') topicScore += 0.4;
+      });
+      const topicRatio = topics.length ? topicScore / topics.length : 0;
+
+      const cards = getSubjectCards(subjectId, cart);
+      let cardScore = 0;
+      cards.forEach(c => {
+        const p = state.flashcardProgress[c.id];
+        if (p?.status === 'locked') cardScore += 1;
+        else if (p?.status === 'shaky') cardScore += 0.4;
+      });
+      const cardRatio = cards.length ? cardScore / cards.length : 0;
+
+      const refParts = [];
+      if (topics.length) refParts.push(topicRatio);
+      if (cards.length) refParts.push(cardRatio);
+      const refresherFlashPct = refParts.length
+        ? Math.round((refParts.reduce((a, b) => a + b, 0) / refParts.length) * 100)
+        : 0;
+
+      // 2. Red-Pen Drafting Accuracy (35%)
+      const rp = cart.redpen || [];
+      const rpPassed = rp.filter(ex => state.redpenResults[ex.id]).length;
+      const redpenPct = rp.length ? Math.round((rpPassed / rp.length) * 100) : null;
+
+      // 3. Written Exam Answers (35%) & Pacing / Composure (10%)
+      const sb = cart.sandbox || [];
+      let sbSum = 0;
+      const timeScores = [];
+      sb.forEach(p => {
+        const rec = state.sandboxScores[p.id];
+        if (rec) {
+          sbSum += rec.pct;
+          const freezePenalty = Math.min(40, (rec.pauseCount || 0) * 8);
+          timeScores.push(Math.max(40, 100 - freezePenalty));
+        }
+      });
+      const sandboxPct = sb.length ? Math.round(sbSum / sb.length) : null;
+      const timeDiscPct = timeScores.length ? Math.round(timeScores.reduce((a, b) => a + b, 0) / timeScores.length) : 0;
+
+      // Normalize weights gracefully for subjects that don't have Red-Pen exercises (e.g. Technology)
+      let weighted = 0;
+      let weightTotal = 0;
+      weighted += refresherFlashPct * 20; weightTotal += 20;
+      if (redpenPct !== null) { weighted += redpenPct * 35; weightTotal += 35; }
+      if (sandboxPct !== null) { weighted += sandboxPct * 35; weightTotal += 35; }
+      weighted += timeDiscPct * 10; weightTotal += 10;
+
+      const total = weightTotal ? Math.round(weighted / weightTotal) : 0;
+      return {
+        total,
+        refresherFlash: refresherFlashPct,
+        redpen: redpenPct === null ? 0 : redpenPct,
+        sandbox: sandboxPct === null ? 0 : sandboxPct,
+        timeDisc: timeDiscPct,
+        hasContent: true
+      };
+    }
+
+    function computeOverallReadiness() {
+      const activeIds = SUBJECTS.map(s => s.id).filter(id => loadedCartridges[id] || state.customCartridges[id] || BUILTIN_CARTRIDGES[id]);
+      if (!activeIds.length) return { total: 0, refresherFlash: 0, redpen: 0, sandbox: 0, timeDisc: 0 };
+
+      let sumRef = 0, sumRp = 0, countRp = 0, sumSb = 0, countSb = 0, sumTime = 0;
+      activeIds.forEach(id => {
+        const m = computeSubjectMetrics(id);
+        sumRef += m.refresherFlash;
+        const cart = loadedCartridges[id] || state.customCartridges[id] || BUILTIN_CARTRIDGES[id];
+        if (cart?.redpen?.length) { sumRp += m.redpen; countRp++; }
+        if (cart?.sandbox?.length) { sumSb += m.sandbox; countSb++; }
+        sumTime += m.timeDisc;
+      });
+
+      const refAvg = Math.round(sumRef / activeIds.length);
+      const rpAvg = countRp ? Math.round(sumRp / countRp) : 0;
+      const sbAvg = countSb ? Math.round(sumSb / countSb) : 0;
+      const timeAvg = Math.round(sumTime / activeIds.length);
+
+      const total = Math.round(refAvg * 0.20 + rpAvg * 0.35 + sbAvg * 0.35 + timeAvg * 0.10);
+      return { total, refresherFlash: refAvg, redpen: rpAvg, sandbox: sbAvg, timeDisc: timeAvg };
+    }
+
+    function getTierForScore(score) {
+      return TIERS.find(t => score >= t.min && score <= t.max) || TIERS[0];
+    }
+
+    /* =========================================================================
+       8. RENDER SHELL: SIDEBAR, TOPBAR & MODULE TABS
+       ========================================================================= */
+    function renderShell() {
+      // Static topbar button icons
+      const iconMap = {
+        'icon-guide-btn': 'guide',
+        'icon-palette-btn': 'palette',
+        'icon-handbook-btn': 'handbook',
+        'icon-backup-btn': 'backup'
+      };
+      Object.entries(iconMap).forEach(([elId, iconName]) => {
+        const el = document.getElementById(elId);
+        if (el) el.innerHTML = getIcon(iconName, 'w-4 h-4');
+      });
+
+      // Sidebar Subjects with Purposeful Track Color Coding
+      const list = document.getElementById('subject-list');
+      list.innerHTML = SUBJECTS.map(s => {
+        const isActive = state.activeSubject === s.id;
+        const hasData = !!(loadedCartridges[s.id] || state.customCartridges[s.id] || s.hasSample);
+        const m = computeSubjectMetrics(s.id);
+        return `
+          <button onclick="selectSubject('${s.id}')" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all border"
+            style="border-color: ${isActive ? 'var(--accent)' : 'transparent'}; background-color: ${isActive ? 'var(--accent-soft)' : 'transparent'}; color: ${isActive ? 'var(--accent)' : 'var(--text)'};">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${s.trackClass} track-pill">
+                ${getIcon(s.icon, 'w-3.5 h-3.5')}
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: ${isActive ? 'var(--accent)' : 'var(--text-muted)'};">${s.code}</div>
+                <div class="text-sm font-medium truncate">${s.name}</div>
+              </div>
+            </div>
+            ${hasData
+              ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0" style="background-color: var(--surface); color: var(--text-muted); border: 1px solid var(--border);">${m.total}%</span>`
+              : `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0" style="background-color: var(--surface-subtle); color: var(--text-muted);">Soon</span>`
+            }
+          </button>
+        `;
+      }).join('');
+
+      // Overall Sidebar Readiness
+      const overall = computeOverallReadiness();
+      const tier = getTierForScore(overall.total);
+      const examDateEl = document.getElementById('sidebar-exam-date');
+      if (examDateEl) examDateEl.textContent = getExamCountdownText();
+      document.getElementById('sidebar-readiness-pct').textContent = `${overall.total}%`;
+      document.getElementById('sidebar-readiness-bar').style.width = `${overall.total}%`;
+      document.getElementById('sidebar-tier-name').textContent = `Level ${tier.num} · ${tier.title}`;
+
+      // Topbar Subject Title
+      const subj = SUBJECTS.find(s => s.id === state.activeSubject);
+      document.getElementById('topbar-subject-title').textContent = subj ? subj.short : state.activeSubject;
+      const srcBadge = document.getElementById('topbar-source-badge');
+      if (srcBadge) srcBadge.textContent = cartridgeSources[state.activeSubject] || (subj?.hasSample ? 'Sample Loaded' : 'Coming Soon');
+
+      // Module Tabs with Icons
+      const tabsEl = document.getElementById('module-tabs');
+      tabsEl.innerHTML = TABS.map(t => {
+        const active = state.activeTab === t.id;
+        return `
+          <button onclick="selectTab('${t.id}')" class="px-3.5 py-2.5 text-sm font-medium whitespace-nowrap border-b-2 transition-colors flex items-center gap-1.5"
+            style="border-color: ${active ? 'var(--accent)' : 'transparent'}; color: ${active ? 'var(--accent)' : 'var(--text-muted)'};">
+            ${getIcon(t.icon, 'w-4 h-4')}
+            <span>${t.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function selectSubject(subjectId) {
+      state.activeSubject = subjectId;
+      toggleMobileSidebar(false);
+      await loadCartridge(subjectId);
+      activeTopicId = null;
+      activeSandboxId = null;
+      activeRedpenIndex = 0;
+      redpenSelectedOption = null;
+      stopSandboxTimer();
+      saveState();
+      renderShell();
+      renderWorkspace();
+    }
+
+    function selectTab(tabId) {
+      state.activeTab = tabId;
+      if (tabId !== 'overview' && tabId !== 'timer') {
+        state.lastVisited = { subject: state.activeSubject, tab: tabId, topicId: activeTopicId };
+      }
+      saveState();
+      renderShell();
+      renderWorkspace();
+    }
+
+    /* =========================================================================
+       9. WORKSPACE ROUTER
+       ========================================================================= */
+    function renderWorkspace() {
+      closeGlossaryPopover();
+      const ws = document.getElementById('workspace');
+      const cart = getCurrentCartridge();
+
+      if (state.activeTab === 'overview') return renderOverview(ws);
+      if (state.activeTab === 'timer') return renderStandaloneTimer(ws);
+
+      if (!cart) {
+        const subj = SUBJECTS.find(s => s.id === state.activeSubject);
+        ws.innerHTML = `
+          <div class="card p-8 sm:p-10 text-center max-w-xl mx-auto animate-fade">
+            <div class="text-3xl mb-3">🗂️</div>
+            <h2 class="text-2xl font-semibold mb-2">${subj.short} is Ready for Its Cartridge</h2>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--text-muted);">
+              This paper's study notes haven't been added to the website yet. As soon as the <code>${subj.id}.json</code> cartridge is placed in the <code>cartridges/</code> folder, it will load here automatically — or you can load a local file right now.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <label class="btn-primary px-5 py-2.5 text-sm cursor-pointer">
+                Load ${subj.id}.json File
+                <input type="file" accept=".json" onchange="loadLocalCartridgeFile(event)" class="hidden" />
+              </label>
+              <button onclick="selectSubject('A_Technology')" class="btn-secondary px-5 py-2.5 text-sm">Go to A – Technology</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeTab === 'refresher') return renderRefresher(ws, cart);
+      if (state.activeTab === 'flashcards') return renderFlashcards(ws, cart);
+      if (state.activeTab === 'redpen') return renderRedPen(ws, cart);
+      if (state.activeTab === 'sandbox') return renderSandbox(ws, cart);
+    }
+
+    /* =========================================================================
+       10. MODULE 1: OVERVIEW & TIERED READINESS
+       ========================================================================= */
+    function renderOverview(ws) {
+      const overall = computeOverallReadiness();
+      const tier = getTierForScore(overall.total);
+      const lastSubj = SUBJECTS.find(s => s.id === (state.lastVisited?.subject || 'A_Technology')) || SUBJECTS[0];
+
+      ws.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <!-- Welcome & Continue Banner -->
+          <div class="card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <p class="text-xs uppercase tracking-widest font-semibold mb-1" style="color: var(--accent);">MyPatentAdvisor · Sarah Edition</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold leading-snug">Welcome back, Sarah. One clear step at a time.</h2>
+              <p class="text-sm mt-1.5 max-w-xl" style="color: var(--text-muted);">
+                Your progress saves automatically in this browser. Pick up where you left off, or open the Guided Tour anytime you want a refresher on how the tools work.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0 self-start sm:self-center">
+              <button onclick="openWelcomeTour(0)" class="btn-secondary px-4 py-3 text-sm flex items-center gap-1.5">
+                ${getIcon('guide', 'w-4 h-4')} <span>How It Works</span>
+              </button>
+              <button onclick="continueWhereLeftOff()" class="btn-primary px-5 py-3 text-sm">
+                Continue: ${lastSubj.short} →
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Readiness Index & Level Ladder -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <!-- Current Level Card -->
+            <div class="card p-6 lg:col-span-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Exam Readiness Index</span>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">Level ${tier.num} of 5</span>
+                </div>
+                <div class="flex items-baseline gap-3 mb-2">
+                  <span class="text-4xl font-bold font-editorial" style="color: var(--accent);">${overall.total}%</span>
+                  <span class="text-lg font-semibold font-editorial">${tier.title}</span>
+                </div>
+                <p class="text-sm mb-5" style="color: var(--text-muted);">${tier.desc}</p>
+              </div>
+
+              <!-- Human-Friendly Score Breakdown -->
+              <div class="space-y-3 pt-4 border-t" style="border-color: var(--border);">
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">What Builds Your Readiness Score</p>
+                ${renderWeightRow('Concept Mastery & Flashcards', '20%', overall.refresherFlash)}
+                ${renderWeightRow('Drafting Accuracy (Red-Pen)', '35%', overall.redpen)}
+                ${renderWeightRow('Written Exam Answers', '35%', overall.sandbox)}
+                ${renderWeightRow('Pacing & Composure', '10%', overall.timeDisc)}
+              </div>
+            </div>
+
+            <!-- 5-Level Ladder -->
+            <div class="card p-6 lg:col-span-2">
+              <h3 class="text-base font-semibold mb-3">Readiness Milestones</h3>
+              <div class="space-y-2">
+                ${TIERS.slice().reverse().map(t => {
+                  const active = t.num === tier.num;
+                  return `
+                    <div class="p-2.5 rounded-xl border flex items-center justify-between text-xs"
+                      style="border-color: ${active ? 'var(--accent)' : 'var(--border)'}; background-color: ${active ? 'var(--accent-soft)' : 'transparent'};">
+                      <div>
+                        <span class="font-semibold" style="color: ${active ? 'var(--accent)' : 'var(--text)'};">Level ${t.num} · ${t.title}</span>
+                      </div>
+                      <span style="color: var(--text-muted);">${t.min}–${t.max}%</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Color-Coded Paper-by-Paper Cards -->
+          <div>
+            <h3 class="text-lg font-semibold mb-3">Progress by Exam Paper</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${SUBJECTS.map(s => {
+                const m = computeSubjectMetrics(s.id);
+                const subTier = getTierForScore(m.total);
+                return `
+                  <button onclick="selectSubject('${s.id}'); selectTab('refresher');" class="card p-4 text-left hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full ${s.trackClass} track-pill">
+                        ${getIcon(s.icon, 'w-3.5 h-3.5')} ${s.code}
+                      </span>
+                      <span class="text-xs font-semibold" style="color: var(--text-muted);">${m.hasContent ? m.total + '%' : 'Coming Soon'}</span>
+                    </div>
+                    <div class="text-base font-semibold mb-2">${s.name}</div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden mb-2" style="background-color: var(--surface-subtle);">
+                      <div class="h-full rounded-full" style="width: ${m.total}%; background-color: var(--accent);"></div>
+                    </div>
+                    <p class="text-xs" style="color: var(--text-muted);">${m.hasContent ? `Level ${subTier.num} · ${subTier.title}` : 'Subject notes coming soon'}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWeightRow(label, weight, pct) {
+      return `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span>${label} <span style="color: var(--text-muted);">(${weight})</span></span>
+            <span class="font-semibold">${pct}%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--surface-subtle);">
+            <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: var(--accent);"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function continueWhereLeftOff() {
+      const targetSubj = state.lastVisited?.subject || 'A_Technology';
+      const targetTab = state.lastVisited?.tab || 'refresher';
+      selectSubject(targetSubj).then(() => selectTab(targetTab));
+    }
+
+    /* =========================================================================
+       11. MODULE 2: REFRESHER MODE (ATOMIC STEPPER + 3-VIEW + CLICK-TO-UNBLOCK)
+       ========================================================================= */
+    function renderRefresher(ws, cart) {
+      const topics = cart.topics || [];
+      const subj = SUBJECTS.find(s => s.id === state.activeSubject) || SUBJECTS[0];
+      if (!topics.length) {
+        ws.innerHTML = `<div class="card p-8 text-center text-sm" style="color: var(--text-muted);">No refresher topics in this subject yet.</div>`;
+        return;
+      }
+
+      if (!activeTopicId || !topics.some(t => t.id === activeTopicId)) {
+        activeTopicId = topics[0].id;
+      }
+      const topic = topics.find(t => t.id === activeTopicId);
+      const stepIdx = Math.min(state.refresherStep[topic.id] || 0, topic.steps.length - 1);
+      const step = topic.steps[stepIdx];
+      const labels = cart.viewLabels || { exam: 'Lawbook', plain: 'Plain English', analogy: 'Practical Analogy' };
+      const status = state.refresherStatus[topic.id] || 'new';
+      const glossaryMap = getMergedGlossary(true);
+      const sampleGlossaryKey = (topic.prerequisites && topic.prerequisites[0]) || Object.keys(glossaryMap)[0] || 'capillary action';
+
+      const viewStyles = {
+        exam: { badge: 'Exam phrasing', dot: '#D49B6A' },
+        plain: { badge: 'Easy to grasp', dot: '#2DD4BF' },
+        analogy: { badge: 'Mental picture', dot: '#A78BFA' }
+      };
+
+      ws.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <!-- Clear Subject & Compact Multi-Topic Picker -->
+          <div class="card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${subj.trackClass} track-pill">
+                  ${getIcon(subj.icon, 'w-3.5 h-3.5')} ${subj.short}
+                </span>
+                <span class="text-xs font-medium" style="color: var(--text-muted);">
+                  ${topics.length} ${topics.length === 1 ? 'Topic' : 'Topics'} · ${subj.categoryLabel}
+                </span>
+              </div>
+              <span class="text-xs" style="color: var(--text-muted);">Start in ${labels.exam}; flip to Plain English whenever stuck.</span>
+            </div>
+
+            <!-- Compact Topic Selector Chips (Scales cleanly to 10+ topics without pushing the card down) -->
+            <div class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1">
+              ${topics.map((t, idx) => {
+                const selected = t.id === topic.id;
+                const st = state.refresherStatus[t.id];
+                const dotColor = st === 'locked' ? 'var(--ok-text)' : st === 'review' ? 'var(--warn-text)' : 'var(--text-muted)';
+                return `
+                  <button onclick="openRefresherTopic('${t.id}')" class="px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2 text-xs sm:text-sm"
+                    style="border-color: ${selected ? 'var(--accent)' : 'var(--border)'}; background-color: ${selected ? 'var(--accent-soft)' : 'var(--bg)'}; color: ${selected ? 'var(--accent)' : 'var(--text)'};">
+                    <span class="text-[11px] font-bold" style="color: ${dotColor};">${st === 'locked' ? '✓' : (idx + 1) + '.'}</span>
+                    <span class="font-medium">${t.title}</span>
+                    ${t.frequency ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background-color: var(--warn-bg); color: var(--warn-text);">${t.frequency.replace('High Yield · ', '')}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Active Atomic Study Card -->
+          <div class="card p-6 sm:p-8 space-y-6">
+            <!-- Header + Prerequisite Pills -->
+            <div class="border-b pb-5 space-y-3" style="border-color: var(--border);">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap mb-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Step ${stepIdx + 1} of ${topic.steps.length}</span>
+                    ${topic.frequency ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border);">${getIcon('flame', 'w-3 h-3')} ${topic.frequency}</span>` : ''}
+                    <span class="text-xs" style="color: var(--text-muted);">· ${topic.categoryLabel || subj.categoryLabel}</span>
+                  </div>
+                  <h2 class="text-2xl font-semibold mt-0.5">${topic.title}: ${step.label}</h2>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="setTopicStatus('${topic.id}', 'review')" class="px-3 py-1.5 text-xs font-medium rounded-xl border"
+                    style="border-color: ${status === 'review' ? 'var(--warn-border)' : 'var(--border)'}; background-color: ${status === 'review' ? 'var(--warn-bg)' : 'var(--surface)'}; color: ${status === 'review' ? 'var(--warn-text)' : 'var(--text-muted)'};">
+                    Needs Review
+                  </button>
+                  <button onclick="setTopicStatus('${topic.id}', 'locked')" class="px-3 py-1.5 text-xs font-medium rounded-xl border"
+                    style="border-color: ${status === 'locked' ? 'var(--ok-border)' : 'var(--border)'}; background-color: ${status === 'locked' ? 'var(--ok-bg)' : 'var(--surface)'}; color: ${status === 'locked' ? 'var(--ok-text)' : 'var(--text-muted)'};">
+                    ✓ Locked In
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prerequisite Pills -->
+              ${topic.prerequisites?.length ? `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="text-xs font-medium" style="color: var(--text-muted);">Quick Refresh Before Reading:</span>
+                  ${topic.prerequisites.map(term => `
+                    <button onclick="togglePrereqCard('${escapeQuotes(term)}')" class="text-xs px-3 py-1 rounded-full border font-medium transition-colors"
+                      style="border-color: ${activePrereqTerm === term ? 'var(--accent)' : 'var(--border)'}; background-color: ${activePrereqTerm === term ? 'var(--accent-soft)' : 'var(--surface-subtle)'}; color: var(--text);">
+                      Needs: ${capitalizeWords(term)}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Inline Prerequisite 15-Second Card -->
+              ${activePrereqTerm && glossaryMap[activePrereqTerm.toLowerCase()] ? `
+                <div class="card-subtle p-4 animate-fade">
+                  <div class="flex items-start justify-between gap-2 mb-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">15-Second Prerequisite Refresh · ${glossaryMap[activePrereqTerm.toLowerCase()].term}</span>
+                    <button onclick="togglePrereqCard(null)" class="text-xs" style="color: var(--text-muted);">Dismiss ✕</button>
+                  </div>
+                  <p class="text-sm mb-1.5">${glossaryMap[activePrereqTerm.toLowerCase()].def}</p>
+                  <p class="text-xs" style="color: var(--text-muted);"><strong>Example:</strong> ${glossaryMap[activePrereqTerm.toLowerCase()].example}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Color-Coded 3-View Toggle (Exam Answer / Lawbook Default First) -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex flex-wrap p-1 rounded-xl border gap-1" style="background-color: var(--surface-subtle); border-color: var(--border);">
+                ${['exam', 'plain', 'analogy'].map(v => {
+                  const active = state.refresherView === v;
+                  const vs = viewStyles[v];
+                  return `
+                    <button onclick="setRefresherView('${v}')" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all flex items-center gap-2"
+                      style="background-color: ${active ? 'var(--surface)' : 'transparent'}; color: ${active ? 'var(--text)' : 'var(--text-muted)'}; box-shadow: ${active ? 'var(--shadow-sm)' : 'none'};">
+                      <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${vs.dot};"></span>
+                      <span>${labels[v]}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <span class="text-xs" style="color: var(--text-muted);">Tip: Tap any <span class="glossary-term" onclick="openGlossaryPopover(event, '${escapeQuotes(sampleGlossaryKey)}')">dotted word</span> for an instant meaning.</span>
+            </div>
+
+            <!-- Micro-Block Content -->
+            <div class="p-5 sm:p-6 rounded-2xl border text-base sm:text-[17px] leading-relaxed" style="background-color: var(--bg); border-color: var(--border);">
+              ${formatWithGlossary(step[state.refresherView] || step.exam || step.plain)}
+            </div>
+
+            <!-- Expandable Concrete Example -->
+            ${showStepExample ? `
+              <div class="p-4 sm:p-5 rounded-2xl border animate-fade" style="background-color: var(--accent-soft); border-color: var(--border);">
+                <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--accent);">Concrete Walkthrough</p>
+                <p class="text-sm leading-relaxed">${formatWithGlossary(step.example)}</p>
+              </div>
+            ` : ''}
+
+            <!-- Atomic Stepper Controls -->
+            <div class="pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: var(--border);">
+              <!-- Step Dots -->
+              <div class="flex items-center gap-2">
+                ${topic.steps.map((_, idx) => `
+                  <button onclick="goToRefresherStep('${topic.id}', ${idx})" class="h-2.5 rounded-full transition-all"
+                    style="width: ${idx === stepIdx ? '28px' : '10px'}; background-color: ${idx <= stepIdx ? 'var(--accent)' : 'var(--border)'};"
+                    title="Step ${idx + 1}" aria-label="Go to step ${idx + 1}"></button>
+                `).join('')}
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="toggleStepExample()" class="btn-secondary px-4 py-2.5 text-sm">
+                  ${showStepExample ? 'Hide Example' : 'Still unclear — Show me an example'}
+                </button>
+                ${stepIdx < topic.steps.length - 1
+                  ? `<button onclick="goToRefresherStep('${topic.id}', ${stepIdx + 1})" class="btn-primary px-5 py-2.5 text-sm">Got it → Next</button>`
+                  : `<button onclick="finishRefresherTopic('${topic.id}')" class="btn-primary px-5 py-2.5 text-sm">✓ Mark Topic Locked In</button>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStatusPill(st) {
+      if (st === 'locked') return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--ok-bg); color: var(--ok-text);">Locked In</span>`;
+      if (st === 'review') return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--warn-bg); color: var(--warn-text);">Needs Review</span>`;
+      return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">New</span>`;
+    }
+
+    function openRefresherTopic(topicId) {
+      activeTopicId = topicId;
+      activePrereqTerm = null;
+      showStepExample = false;
+      renderWorkspace();
+    }
+
+    function setRefresherView(view) {
+      state.refresherView = view;
+      saveState();
+      renderWorkspace();
+    }
+
+    function togglePrereqCard(term) {
+      activePrereqTerm = activePrereqTerm === term ? null : term;
+      renderWorkspace();
+    }
+
+    function toggleStepExample() {
+      showStepExample = !showStepExample;
+      renderWorkspace();
+    }
+
+    function goToRefresherStep(topicId, idx) {
+      state.refresherStep[topicId] = idx;
+      showStepExample = false;
+      saveState();
+      renderWorkspace();
+    }
+
+    function setTopicStatus(topicId, status) {
+      state.refresherStatus[topicId] = status;
+      saveState();
+      renderShell();
+      renderWorkspace();
+      showToast(status === 'locked' ? 'Topic marked as Locked In.' : 'Topic flagged for review.');
+    }
+
+    function finishRefresherTopic(topicId) {
+      state.refresherStatus[topicId] = 'locked';
+      saveState();
+      renderShell();
+      renderWorkspace();
+      showToast('Well done — topic marked as Locked In.');
+    }
+
+    /* =========================================================================
+       12. MODULE 3: SMART FLASHCARDS (LEITNER SPACED REPETITION)
+       ========================================================================= */
+    function getSubjectCards(subjectId, cart) {
+      return [...(cart.flashcards || []), ...(state.customCards[subjectId] || [])];
+    }
+
+    function buildFlashcardQueue(cards) {
+      const now = Date.now();
+      const due = cards.filter(c => {
+        const p = state.flashcardProgress[c.id];
+        return !p || (p.due || 0) <= now;
+      });
+      return due.length ? due : [...cards];
+    }
+
+    function renderFlashcards(ws, cart) {
+      const cards = getSubjectCards(state.activeSubject, cart);
+      if (!activeFlashcardQueue.length || !cards.some(c => c.id === activeFlashcardQueue[0]?.id)) {
+        activeFlashcardQueue = buildFlashcardQueue(cards);
+        currentCardFlipped = false;
+      }
+
+      const now = Date.now();
+      const dueCount = cards.filter(c => !state.flashcardProgress[c.id] || state.flashcardProgress[c.id].due <= now).length;
+      const shakyCount = cards.filter(c => state.flashcardProgress[c.id]?.status === 'shaky').length;
+      const lockedCount = cards.filter(c => state.flashcardProgress[c.id]?.status === 'locked').length;
+      const current = activeFlashcardQueue[0];
+
+      ws.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6 animate-fade">
+          <!-- Deck Stats -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="card p-4 text-center">
+              <div class="text-2xl font-bold font-editorial" style="color: var(--accent);">${dueCount}</div>
+              <div class="text-xs" style="color: var(--text-muted);">Due Today</div>
+            </div>
+            <div class="card p-4 text-center">
+              <div class="text-2xl font-bold font-editorial" style="color: var(--warn-text);">${shakyCount}</div>
+              <div class="text-xs" style="color: var(--text-muted);">Shaky</div>
+            </div>
+            <div class="card p-4 text-center">
+              <div class="text-2xl font-bold font-editorial" style="color: var(--ok-text);">${lockedCount}</div>
+              <div class="text-xs" style="color: var(--text-muted);">Locked In</div>
+            </div>
+          </div>
+
+          <!-- Active Card -->
+          ${current ? `
+            <div class="card flashcard-shell p-7 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs mb-4" style="color: var(--text-muted);">
+                <span>${current.cite || cart.title}</span>
+                <span>${current.frequency ? current.frequency + ' · ' : ''}${activeFlashcardQueue.length} in queue</span>
+              </div>
+
+              <div class="my-auto py-4">
+                <p class="text-xs uppercase tracking-wider font-semibold mb-2" style="color: var(--accent);">
+                  ${currentCardFlipped ? 'Answer' : 'Prompt'}
+                </p>
+                <div class="text-xl sm:text-2xl font-editorial leading-relaxed">
+                  ${currentCardFlipped ? escapeHtml(current.back) : escapeHtml(current.front)}
+                </div>
+              </div>
+
+              <div class="pt-6 border-t mt-6" style="border-color: var(--border);">
+                ${!currentCardFlipped ? `
+                  <button onclick="flipFlashcard()" class="btn-primary w-full py-3 text-sm">Show Answer</button>
+                ` : `
+                  <p class="text-xs text-center mb-3" style="color: var(--text-muted);">How comfortably did you recall this?</p>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <button onclick="rateFlashcard('${current.id}', 'again')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border"
+                      style="background-color: var(--err-bg); color: var(--err-text); border-color: var(--err-border);">
+                      Again<br/><span class="text-[11px] opacity-80">This session</span>
+                    </button>
+                    <button onclick="rateFlashcard('${current.id}', 'shaky')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border"
+                      style="background-color: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border);">
+                      Shaky<br/><span class="text-[11px] opacity-80">Tomorrow</span>
+                    </button>
+                    <button onclick="rateFlashcard('${current.id}', 'locked')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border"
+                      style="background-color: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border);">
+                      Locked In<br/><span class="text-[11px] opacity-80">+4 days</span>
+                    </button>
+                  </div>
+                `}
+              </div>
+            </div>
+          ` : `
+            <div class="card p-8 text-center">
+              <p class="text-base font-medium mb-2">No flashcards in this deck yet.</p>
+              <p class="text-sm" style="color: var(--text-muted);">Add your own custom card below to start building this deck.</p>
+            </div>
+          `}
+
+          <!-- Add Custom Card Form -->
+          <details class="card p-5">
+            <summary class="text-sm font-semibold cursor-pointer select-none">+ Add a Custom Flashcard to ${cart.title}</summary>
+            <div class="mt-4 space-y-3">
+              <input id="custom-fc-front" type="text" placeholder="Front prompt (question or rule)..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border" style="background-color: var(--bg); border-color: var(--border); color: var(--text);" />
+              <textarea id="custom-fc-back" rows="3" placeholder="Back answer (clear explanation)..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border" style="background-color: var(--bg); border-color: var(--border); color: var(--text);"></textarea>
+              <input id="custom-fc-cite" type="text" placeholder="Reference / Section (optional, e.g., Patents Act s. 15)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border" style="background-color: var(--bg); border-color: var(--border); color: var(--text);" />
+              <button onclick="addCustomFlashcard()" class="btn-primary px-5 py-2.5 text-sm">Save to Deck</button>
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function flipFlashcard() {
+      currentCardFlipped = true;
+      renderWorkspace();
+    }
+
+    function rateFlashcard(cardId, rating) {
+      const DAY = 24 * 60 * 60 * 1000;
+      const card = activeFlashcardQueue.shift();
+      if (rating === 'again') {
+        state.flashcardProgress[cardId] = { box: 0, due: Date.now(), status: 'shaky' };
+        activeFlashcardQueue.push(card); // Re-queue in same session
+      } else if (rating === 'shaky') {
+        state.flashcardProgress[cardId] = { box: 1, due: Date.now() + DAY, status: 'shaky' };
+      } else {
+        const prevBox = state.flashcardProgress[cardId]?.box || 1;
+        state.flashcardProgress[cardId] = { box: Math.min(3, prevBox + 1), due: Date.now() + DAY * 4, status: 'locked' };
+      }
+      currentCardFlipped = false;
+      saveState();
+      renderShell();
+      if (!activeFlashcardQueue.length) {
+        showToast('Session complete! Resetting deck for extra review if needed.');
+      }
+      renderWorkspace();
+    }
+
+    function addCustomFlashcard(frontVal, backVal, citeVal) {
+      const front = (frontVal ?? document.getElementById('custom-fc-front')?.value ?? '').trim();
+      const back = (backVal ?? document.getElementById('custom-fc-back')?.value ?? '').trim();
+      const cite = (citeVal ?? document.getElementById('custom-fc-cite')?.value ?? 'My Study Note').trim();
+      if (!front || !back) {
+        showToast('Please enter both a front prompt and a back answer.');
+        return;
+      }
+      if (!state.customCards[state.activeSubject]) state.customCards[state.activeSubject] = [];
+      state.customCards[state.activeSubject].push({
+        id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        front, back, cite, frequency: 'Custom'
+      });
+      saveState();
+      activeFlashcardQueue = [];
+      showToast('Card added to your deck.');
+      if (state.activeTab === 'flashcards') renderWorkspace();
+    }
+
+    /* =========================================================================
+       13. MODULE 4: RED-PEN DRAFTING CLINIC (SPOT THE ERROR + OFFLINE LINTER)
+       ========================================================================= */
+    function renderRedPen(ws, cart) {
+      const exercises = cart.redpen || [];
+      ws.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <!-- Sub-Tab Switch -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1 rounded-xl border" style="background-color: var(--surface-subtle); border-color: var(--border);">
+              <button onclick="setRedPenSubTab('spot')" class="px-4 py-2 text-sm font-medium rounded-lg"
+                style="background-color: ${redpenSubTab === 'spot' ? 'var(--surface)' : 'transparent'}; color: ${redpenSubTab === 'spot' ? 'var(--accent)' : 'var(--text-muted)'};">
+                Spot the Error
+              </button>
+              <button onclick="setRedPenSubTab('linter')" class="px-4 py-2 text-sm font-medium rounded-lg"
+                style="background-color: ${redpenSubTab === 'linter' ? 'var(--surface)' : 'transparent'}; color: ${redpenSubTab === 'linter' ? 'var(--accent)' : 'var(--text-muted)'};">
+                Free-Text Drafting Linter
+              </button>
+            </div>
+          </div>
+
+          ${redpenSubTab === 'spot' ? renderRedPenSpot(exercises) : renderRedPenLinter()}
+        </div>
+      `;
+      if (redpenSubTab === 'linter') runDraftingLinter();
+    }
+
+    function setRedPenSubTab(sub) {
+      redpenSubTab = sub;
+      renderWorkspace();
+    }
+
+    function renderRedPenSpot(exercises) {
+      if (!exercises.length) {
+        return `
+          <div class="card p-8 text-center max-w-xl mx-auto">
+            <h3 class="text-xl font-semibold mb-2">Drafting Drills Live in Paper B2</h3>
+            <p class="text-sm mb-5" style="color: var(--text-muted);">
+              This subject doesn't have claim-drafting error drills. Switch to <strong>B2 – Patent Drafting</strong> to practice spotting Regulation 12, 13 &amp; 16 errors, or try the Free-Text Linter tab.
+            </p>
+            <button onclick="selectSubject('B2_Patent_Drafting')" class="btn-primary px-5 py-2.5 text-sm">Open B2 – Patent Drafting</button>
+          </div>
+        `;
+      }
+
+      const ex = exercises[activeRedpenIndex % exercises.length];
+      const answered = redpenSelectedOption !== null;
+      const isCorrect = answered && redpenSelectedOption === ex.correctIndex;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left Panel: Mock Specification Excerpt -->
+          <div class="card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3" style="color: var(--text-muted);">
+                <span class="font-semibold uppercase tracking-wider" style="color: var(--accent);">Exercise ${activeRedpenIndex + 1} of ${exercises.length}</span>
+                <span>${ex.citation}</span>
+              </div>
+              <h3 class="text-xl font-semibold mb-4">${ex.title}</h3>
+              <div class="p-5 rounded-2xl border text-sm sm:text-[15px] leading-relaxed font-editorial" style="background-color: var(--bg); border-color: var(--border);">
+                ${ex.excerptHtml}
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-5 mt-5 border-t" style="border-color: var(--border);">
+              <button onclick="navRedPen(-1)" class="btn-secondary px-3.5 py-2 text-xs">← Previous</button>
+              <button onclick="navRedPen(1)" class="btn-secondary px-3.5 py-2 text-xs">Next Exercise →</button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Compliance Check -->
+          <div class="card p-6 space-y-4">
+            <p class="text-sm font-semibold">${ex.question}</p>
+            <div class="space-y-2.5">
+              ${ex.options.map((opt, idx) => {
+                let borderCol = 'var(--border)';
+                let bgCol = 'var(--surface)';
+                if (answered) {
+                  if (idx === ex.correctIndex) { borderCol = 'var(--ok-border)'; bgCol = 'var(--ok-bg)'; }
+                  else if (idx === redpenSelectedOption) { borderCol = 'var(--err-border)'; bgCol = 'var(--err-bg)'; }
+                }
+                return `
+                  <button onclick="chooseRedPenOption(${idx})" class="w-full text-left p-3.5 rounded-xl border text-sm transition-all"
+                    style="border-color: ${borderCol}; background-color: ${bgCol};">
+                    <span class="font-semibold mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="p-4 rounded-xl border animate-fade space-y-3" style="background-color: ${isCorrect ? 'var(--ok-bg)' : 'var(--warn-bg)'}; border-color: ${isCorrect ? 'var(--ok-border)' : 'var(--warn-border)'};">
+                <p class="text-sm font-semibold" style="color: ${isCorrect ? 'var(--ok-text)' : 'var(--warn-text)'};">
+                  ${isCorrect ? '✓ Spot on.' : 'Not quite — here is the rule:'}
+                </p>
+                <p class="text-xs sm:text-sm leading-relaxed">${ex.explanation}</p>
+                <button onclick="sendRedPenToFlashcard()" class="btn-secondary px-3.5 py-2 text-xs">
+                  + Send Rule to Flashcards
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function chooseRedPenOption(idx) {
+      const cart = getCurrentCartridge();
+      const ex = cart.redpen[activeRedpenIndex % cart.redpen.length];
+      redpenSelectedOption = idx;
+      if (idx === ex.correctIndex) {
+        state.redpenResults[ex.id] = true;
+        saveState();
+        renderShell();
+      }
+      renderWorkspace();
+    }
+
+    function navRedPen(delta) {
+      const cart = getCurrentCartridge();
+      const len = cart.redpen.length;
+      activeRedpenIndex = (activeRedpenIndex + delta + len) % len;
+      redpenSelectedOption = null;
+      renderWorkspace();
+    }
+
+    function sendRedPenToFlashcard() {
+      const cart = getCurrentCartridge();
+      const ex = cart.redpen[activeRedpenIndex % cart.redpen.length];
+      addCustomFlashcard(ex.flashcardFront, ex.flashcardBack, ex.citation);
+    }
+
+    function renderRedPenLinter() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div class="card p-6 lg:col-span-3 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex p-1 rounded-xl border" style="background-color: var(--surface-subtle); border-color: var(--border);">
+                <button onclick="setLinterMode('claim')" class="px-3 py-1.5 text-xs font-medium rounded-lg"
+                  style="background-color: ${linterMode === 'claim' ? 'var(--surface)' : 'transparent'}; color: ${linterMode === 'claim' ? 'var(--accent)' : 'var(--text-muted)'};">
+                  Claim Mode (Reg. 13)
+                </button>
+                <button onclick="setLinterMode('abstract')" class="px-3 py-1.5 text-xs font-medium rounded-lg"
+                  style="background-color: ${linterMode === 'abstract' ? 'var(--surface)' : 'transparent'}; color: ${linterMode === 'abstract' ? 'var(--accent)' : 'var(--text-muted)'};">
+                  Abstract Mode (Reg. 16)
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="loadLinterSample('flawed')" class="btn-secondary px-2.5 py-1.5 text-xs">Load Flawed Sample</button>
+                <button onclick="loadLinterSample('clean')" class="btn-secondary px-2.5 py-1.5 text-xs">Load Clean Sample</button>
+              </div>
+            </div>
+
+            <textarea id="linter-input" rows="9" spellcheck="true" oninput="runDraftingLinter()" placeholder="Type or paste a patent claim or abstract here for instant offline MyIPO compliance checks..."
+              class="w-full p-4 rounded-2xl border text-sm leading-relaxed" style="background-color: var(--bg); border-color: var(--border); color: var(--text);"></textarea>
+          </div>
+
+          <!-- Right Panel: Live Offline Compliance Linter -->
+          <div class="card p-6 lg:col-span-2 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold">Live MyIPO Rule Check</h3>
+              <span id="linter-word-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">0 words</span>
+            </div>
+            <div id="linter-results" class="space-y-2.5">
+              <p class="text-xs" style="color: var(--text-muted);">Start typing or load a sample on the left to run instant checks.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setLinterMode(mode) {
+      linterMode = mode;
+      renderWorkspace();
+    }
+
+    function loadLinterSample(type) {
+      const ta = document.getElementById('linter-input');
+      if (!ta) return;
+      if (linterMode === 'claim') {
+        ta.value = type === 'flawed'
+          ? '1. A smart hydration bottle comprising a container body and a cap. Wherein the sensor measures fluid volume inside the bottle essentially fast and alerts the user via the LED ring.'
+          : '1. A hydration monitoring bottle comprising a liquid container, a cap removably coupled to an upper opening of the liquid container, an optical level sensor disposed within the cap to measure a fluid level inside the liquid container, and an LED indicator ring mounted on the cap and configured to illuminate when the fluid level falls below a predetermined threshold.';
+      } else {
+        ta.value = type === 'flawed'
+          ? 'The present invention is the world\'s best and most revolutionary smart water bottle. Using SuperHydrate™ technology, it keeps track of your water intake with unmatched accuracy and superior comfort for busy professionals everywhere.'
+          : 'A hydration monitoring bottle includes a liquid container and a removable cap housing an optical level sensor and a microcontroller. The optical level sensor measures a fluid level within the liquid container at predetermined intervals, and the microcontroller activates a cap-mounted LED indicator ring when measured intake falls below a target threshold.';
+      }
+      runDraftingLinter();
+    }
+
+    function runDraftingLinter() {
+      const ta = document.getElementById('linter-input');
+      const resEl = document.getElementById('linter-results');
+      const badgeEl = document.getElementById('linter-word-badge');
+      if (!ta || !resEl) return;
+
+      const text = ta.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      if (badgeEl) badgeEl.textContent = `${words} words`;
+
+      if (!text) {
+        resEl.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">Start typing or load a sample on the left to run instant checks.</p>`;
+        return;
+      }
+
+      const checks = [];
+
+      // 1. Word Count / Single-Sentence Structure Check
+      if (linterMode === 'abstract') {
+        if (words > 150) {
+          checks.push({ ok: false, title: `Abstract Too Long (${words}/150 words)`, detail: 'Regulation 16 caps patent abstracts at 150 words. Trim secondary details.' });
+        } else {
+          checks.push({ ok: true, title: `Word Count Within Cap (${words}/150 words)`, detail: 'Meets the Regulation 16 length guideline.' });
+        }
+      } else {
+        const periods = (text.match(/\./g) || []).length;
+        const bodyAfterNum = text.replace(/^\d+\.\s*/, '');
+        const innerPeriods = (bodyAfterNum.slice(0, -1).match(/\./g) || []).length;
+        if (innerPeriods > 0 || periods > 2) {
+          checks.push({ ok: false, title: 'Multiple Sentences Detected', detail: 'Each patent claim must be drafted as a single continuous sentence ending with one full stop.' });
+        } else {
+          checks.push({ ok: true, title: 'Single-Sentence Claim Format', detail: 'Properly structured as one continuous claim sentence.' });
+        }
+      }
+
+      // 2. Banned Relative / Promotional / Trademark Terms
+      const redFlagWords = ['essentially', 'approximately', 'thin', 'thick', 'fast', 'slow', 'superior', 'best', 'revolutionary', 'unmatched', 'affordable', 'high quality', '™', '®'];
+      const hitFlags = redFlagWords.filter(w => {
+        if (w === '™' || w === '®') return text.includes(w);
+        return new RegExp(`\\b${w}\\b`, 'i').test(text);
+      });
+      if (hitFlags.length) {
+        checks.push({ ok: false, title: 'Ambiguous or Promotional Terms', detail: `Avoid "${hitFlags.join('", "')}" — use objective technical features instead (Reg. 13 / Reg. 16).` });
+      } else {
+        checks.push({ ok: true, title: 'Objective Technical Tone', detail: 'No vague relative adjectives or promotional claims detected.' });
+      }
+
+      // 3. Honest Manual Self-Check Reminder (Claim Mode Antecedent Basis)
+      if (linterMode === 'claim') {
+        checks.push({
+          info: true,
+          title: 'Self-Check: Antecedent Basis (Reg. 13)',
+          detail: 'Quickly scan every "the" or "said" component in your claim and confirm it was introduced earlier using "a" or "an".'
+        });
+      }
+
+      resEl.innerHTML = checks.map(c => {
+        if (c.info) {
+          return `
+            <div class="p-3 rounded-xl border text-xs leading-relaxed"
+              style="background-color: var(--surface-subtle); border-color: var(--border); color: var(--text);">
+              <div class="font-semibold mb-0.5" style="color: var(--accent);">ℹ ${c.title}</div>
+              <div style="color: var(--text-muted);">${c.detail}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3 rounded-xl border text-xs leading-relaxed"
+            style="background-color: ${c.ok ? 'var(--ok-bg)' : 'var(--warn-bg)'}; border-color: ${c.ok ? 'var(--ok-border)' : 'var(--warn-border)'}; color: ${c.ok ? 'var(--ok-text)' : 'var(--warn-text)'};">
+            <div class="font-semibold mb-0.5">${c.ok ? '✓' : '⚠'} ${c.title}</div>
+            <div class="opacity-90">${c.detail}</div>
+          </div>
+        `;
+      }).join('') + `
+        <p class="text-[11px] pt-1" style="color: var(--text-muted);">
+          Tip: Your browser's built-in spellcheck is active inside the editor (misspelled words underline automatically).
+        </p>
+      `;
+    }
+
+    /* =========================================================================
+       14. MODULE 5: WRITTEN SANDBOX + TYPING TELEMETRY + AI GRADER EXPORT
+       ========================================================================= */
+    function renderSandbox(ws, cart) {
+      const prompts = cart.sandbox || [];
+      if (!prompts.length) {
+        ws.innerHTML = `<div class="card p-8 text-center text-sm" style="color: var(--text-muted);">No written scenarios in this subject yet.</div>`;
+        return;
+      }
+
+      if (!activeSandboxId || !prompts.some(p => p.id === activeSandboxId)) {
+        initSandboxPrompt(prompts[0]);
+      }
+      const prompt = prompts.find(p => p.id === activeSandboxId);
+      const savedDraft = (state.sandboxDrafts && state.sandboxDrafts[prompt.id]) || '';
+      const initialWords = savedDraft.trim() ? savedDraft.trim().split(/\s+/).length : 0;
+      const baseMins = sandboxCustomMinutes || prompt.targetMinutes;
+      const effectiveMins = sandboxBufferEnabled ? Math.max(3, Math.round(baseMins * 0.65)) : baseMins;
+      const timerChoices = [
+        { label: `Default (${prompt.targetMinutes}m)`, val: null },
+        { label: '15m', val: 15 },
+        { label: '30m', val: 30 },
+        { label: '45m', val: 45 }
+      ];
+
+      ws.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          ${prompts.length > 1 ? `
+            <!-- Multi-Question Prompt Switcher -->
+            <div class="card p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Choose a Practice Question (${prompts.length})</span>
+                <span style="color: var(--text-muted);">Drafts save automatically per question</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${prompts.map((p, idx) => {
+                  const selected = p.id === prompt.id;
+                  const rec = state.sandboxScores[p.id];
+                  return `
+                    <button onclick="selectSandboxPrompt('${p.id}')" class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all flex items-center gap-2"
+                      style="border-color: ${selected ? 'var(--accent)' : 'var(--border)'}; background-color: ${selected ? 'var(--accent-soft)' : 'var(--bg)'}; color: ${selected ? 'var(--accent)' : 'var(--text)'};">
+                      <span>Q${idx + 1}: ${p.title}</span>
+                      ${rec ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background-color: var(--ok-bg); color: var(--ok-text);">${rec.pct}%</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Prompt Card + Customizable Sprint Timer -->
+          <div class="card p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">${prompt.frequency || 'Exam Scenario'}</span>
+                <h2 class="text-xl sm:text-2xl font-semibold mt-0.5">${prompt.title}</h2>
+              </div>
+
+              <!-- Embedded Sprint Timer -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl border" style="background-color: var(--surface-subtle); border-color: var(--border);">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider font-semibold" style="color: var(--text-muted);">Session Timer</div>
+                  <div id="sb-timer-display" class="text-xl font-bold font-editorial tabular-nums">${formatMMSS(sandboxSecondsLeft)}</div>
+                </div>
+                <button onclick="toggleSandboxTimer()" id="sb-timer-btn" class="btn-secondary px-3 py-1.5 text-xs">
+                  ${sandboxTimerRunning ? 'Pause' : 'Start'}
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base leading-relaxed p-4 rounded-xl border" style="background-color: var(--bg); border-color: var(--border);">
+              ${prompt.prompt}
+            </p>
+
+            <!-- Customizable Timer Presets + Handwriting Buffer Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-medium mr-1" style="color: var(--text-muted);">Timer Length:</span>
+                ${timerChoices.map(c => {
+                  const active = sandboxCustomMinutes === c.val;
+                  return `
+                    <button onclick="setSandboxDuration(${c.val})" class="px-2.5 py-1 rounded-lg border font-medium"
+                      style="border-color: ${active ? 'var(--accent)' : 'var(--border)'}; background-color: ${active ? 'var(--accent-soft)' : 'var(--surface)'}; color: ${active ? 'var(--accent)' : 'var(--text)'};">
+                      ${c.label}
+                    </button>
+                  `;
+                }).join('')}
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border" style="border-color: var(--border); background-color: var(--surface);">
+                  <input id="sb-custom-min-input" type="number" min="1" max="180" placeholder="Min" class="w-11 py-0.5 text-xs bg-transparent border-0" style="color: var(--text);" />
+                  <button onclick="applyCustomSandboxMin()" class="font-semibold" style="color: var(--accent);">Set</button>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none" style="color: var(--text-muted);">
+                <input type="checkbox" ${sandboxBufferEnabled ? 'checked' : ''} onchange="toggleSandboxBuffer(this.checked)" class="rounded" />
+                <span><strong>Handwriting Buffer (-35%):</strong> ${effectiveMins} min active</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Writing Area -->
+          <div class="card p-6 space-y-4">
+            <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+              <span>Your Written Answer</span>
+              <span id="sb-word-counter">${initialWords} words</span>
+            </div>
+            <textarea id="sb-textarea" rows="10" spellcheck="true" oninput="onSandboxInput()" onkeydown="onSandboxKeydown()" placeholder="Begin typing your structured response here..."
+              class="w-full p-4 rounded-2xl border text-sm sm:text-base leading-relaxed" style="background-color: var(--bg); border-color: var(--border); color: var(--text);">${escapeHtml(savedDraft)}</textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="resetSandboxAttempt()" class="btn-secondary px-4 py-2.5 text-sm">Reset Draft</button>
+              <button onclick="submitSandboxAnswer()" class="btn-primary px-6 py-2.5 text-sm">Submit &amp; Analyze</button>
+            </div>
+          </div>
+
+          <!-- Analysis Panel (Visible After Submit) -->
+          <div id="sb-analysis-panel" class="${sandboxSubmitted ? '' : 'hidden'} space-y-6 animate-fade"></div>
+        </div>
+      `;
+
+      if (sandboxSubmitted) renderSandboxAnalysis(prompt);
+    }
+
+    function selectSandboxPrompt(promptId) {
+      const cart = getCurrentCartridge();
+      const prompt = (cart?.sandbox || []).find(p => p.id === promptId);
+      if (!prompt) return;
+      sandboxCustomMinutes = null;
+      initSandboxPrompt(prompt);
+      renderWorkspace();
+    }
+
+    function initSandboxPrompt(prompt) {
+      stopSandboxTimer();
+      activeSandboxId = prompt.id;
+      const baseMins = sandboxCustomMinutes || prompt.targetMinutes || 12;
+      const mins = sandboxBufferEnabled ? Math.max(3, Math.round(baseMins * 0.65)) : baseMins;
+      sandboxSecondsLeft = mins * 60;
+      sandboxSubmitted = false;
+      sandboxCheckedRubric = {};
+      telemetry = resetTelemetryObj();
+    }
+
+    function setSandboxDuration(mins) {
+      sandboxCustomMinutes = mins;
+      const cart = getCurrentCartridge();
+      const prompt = (cart?.sandbox || []).find(p => p.id === activeSandboxId);
+      if (prompt) {
+        stopSandboxTimer();
+        const baseMins = sandboxCustomMinutes || prompt.targetMinutes || 12;
+        const eff = sandboxBufferEnabled ? Math.max(3, Math.round(baseMins * 0.65)) : baseMins;
+        sandboxSecondsLeft = eff * 60;
+      }
+      renderWorkspace();
+    }
+
+    function applyCustomSandboxMin() {
+      const val = parseInt(document.getElementById('sb-custom-min-input')?.value, 10);
+      if (val && val >= 1 && val <= 180) setSandboxDuration(val);
+    }
+
+    function toggleSandboxBuffer(checked) {
+      sandboxBufferEnabled = checked;
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      if (prompt && !sandboxTimerRunning) {
+        const baseMins = sandboxCustomMinutes || prompt.targetMinutes;
+        const mins = sandboxBufferEnabled ? Math.max(3, Math.round(baseMins * 0.65)) : baseMins;
+        sandboxSecondsLeft = mins * 60;
+      }
+      renderWorkspace();
+    }
+
+    function toggleSandboxTimer() {
+      if (sandboxTimerRunning) {
+        stopSandboxTimer();
+      } else {
+        sandboxTimerRunning = true;
+        sandboxInterval = setInterval(sandboxTick, 1000);
+      }
+      const btn = document.getElementById('sb-timer-btn');
+      if (btn) btn.textContent = sandboxTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function stopSandboxTimer() {
+      sandboxTimerRunning = false;
+      if (sandboxInterval) { clearInterval(sandboxInterval); sandboxInterval = null; }
+    }
+
+    function sandboxTick() {
+      if (sandboxSecondsLeft > 0) {
+        sandboxSecondsLeft--;
+        const disp = document.getElementById('sb-timer-display');
+        if (disp) disp.textContent = formatMMSS(sandboxSecondsLeft);
+      }
+      // Silent Typing Telemetry State Machine (idle > 4s = Paused/Thinking)
+      if (telemetry.hasStartedTyping && !sandboxSubmitted) {
+        const idleSec = (Date.now() - telemetry.lastKeystrokeAt) / 1000;
+        if (idleSec > 4) {
+          if (!telemetry.isCurrentlyPaused) {
+            telemetry.isCurrentlyPaused = true;
+            telemetry.pauseCount++;
+            telemetry.currentPauseLength = 4;
+          } else {
+            telemetry.currentPauseLength++;
+          }
+          telemetry.pauseSeconds++;
+          if (telemetry.currentPauseLength > telemetry.longestFreezeSeconds) {
+            telemetry.longestFreezeSeconds = telemetry.currentPauseLength;
+          }
+        } else {
+          telemetry.activeSeconds++;
+        }
+      }
+    }
+
+    function onSandboxKeydown() {
+      const now = Date.now();
+      if (!telemetry.hasStartedTyping) {
+        telemetry.hasStartedTyping = true;
+        telemetry.firstKeystrokeAt = now;
+        if (!sandboxTimerRunning) toggleSandboxTimer();
+      }
+      telemetry.lastKeystrokeAt = now;
+      telemetry.isCurrentlyPaused = false;
+      telemetry.currentPauseLength = 0;
+    }
+
+    function onSandboxInput() {
+      const ta = document.getElementById('sb-textarea');
+      const wc = document.getElementById('sb-word-counter');
+      if (ta) {
+        if (!state.sandboxDrafts) state.sandboxDrafts = {};
+        state.sandboxDrafts[activeSandboxId] = ta.value;
+        saveState();
+        if (wc) {
+          const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+          wc.textContent = `${words} words`;
+        }
+      }
+    }
+
+    function resetSandboxAttempt() {
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      if (state.sandboxDrafts && prompt) {
+        delete state.sandboxDrafts[prompt.id];
+        saveState();
+      }
+      initSandboxPrompt(prompt);
+      renderWorkspace();
+      showToast('Draft reset.');
+    }
+
+    function submitSandboxAnswer() {
+      const ta = document.getElementById('sb-textarea');
+      if (!ta || !ta.value.trim()) {
+        showToast('Write a short response first before analyzing.');
+        return;
+      }
+      stopSandboxTimer();
+      sandboxSubmitted = true;
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      renderSandboxAnalysis(prompt);
+      document.getElementById('sb-analysis-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSandboxAnalysis(prompt) {
+      const panel = document.getElementById('sb-analysis-panel');
+      const text = document.getElementById('sb-textarea')?.value || '';
+      const lower = text.toLowerCase();
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+      // Telemetry metrics
+      const latencySec = telemetry.firstKeystrokeAt ? Math.max(1, Math.round((telemetry.firstKeystrokeAt - telemetry.promptOpenedAt) / 1000)) : 0;
+      const activeSec = Math.max(1, telemetry.activeSeconds);
+      const totalWritingWindow = Math.max(1, activeSec + telemetry.pauseSeconds);
+      const activeWpm = Math.round((words / activeSec) * 60);
+      const overallWpm = Math.round((words / totalWritingWindow) * 60);
+
+      // Plain-English rhythm insight
+      let insight = 'Steady writing rhythm with minimal hesitation — great exam composure.';
+      if (latencySec > 60 && telemetry.pauseCount <= 2) {
+        insight = 'You took extra time upfront to organize your thoughts, then wrote smoothly once you started.';
+      } else if (telemetry.pauseCount >= 3 || telemetry.longestFreezeSeconds >= 12) {
+        insight = 'You paused several times mid-answer — usually a sign of searching for a specific term or statutory detail. Turning missed anchors into flashcards will smooth this out.';
+      }
+
+      // Anchor scan
+      const anchorResults = prompt.anchors.map(a => ({
+        ...a,
+        hit: a.keywords.some(k => lower.includes(k.toLowerCase()))
+      }));
+      const hitCount = anchorResults.filter(a => a.hit).length;
+      const missedAnchors = anchorResults.filter(a => !a.hit);
+
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <!-- 1. Writing Flow Summary -->
+        <div class="card p-6 space-y-4">
+          <h3 class="text-lg font-semibold">1. Writing Flow &amp; Pacing</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            ${renderStatTile('Initial Read Time', formatSecShort(latencySec))}
+            ${renderStatTile('Active Writing', formatSecShort(activeSec))}
+            ${renderStatTile('Pauses (>4s)', `${telemetry.pauseCount}`)}
+            ${renderStatTile('Longest Pause', formatSecShort(telemetry.longestFreezeSeconds))}
+            ${renderStatTile('Active / Overall', `${activeWpm} / ${overallWpm} wpm`)}
+          </div>
+          <p class="text-sm p-3.5 rounded-xl" style="background-color: var(--surface-subtle); color: var(--text-muted);">${insight}</p>
+        </div>
+
+        <!-- 2. Key Exam Concepts Covered -->
+        <div class="card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold">2. Key Exam Concepts Covered (${hitCount}/${anchorResults.length})</h3>
+            ${missedAnchors.length ? `
+              <button onclick="sendMissedAnchorsToFlashcards()" class="btn-soft px-3.5 py-2 text-xs">
+                + Send ${missedAnchors.length} Missed Concept(s) to Flashcards
+              </button>
+            ` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${anchorResults.map(a => `
+              <span class="text-xs font-medium px-3 py-1.5 rounded-full border"
+                style="background-color: ${a.hit ? 'var(--ok-bg)' : 'var(--warn-bg)'}; color: ${a.hit ? 'var(--ok-text)' : 'var(--warn-text)'}; border-color: ${a.hit ? 'var(--ok-border)' : 'var(--warn-border)'};">
+                ${a.hit ? '✓' : '○'} ${a.label}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 3. Self-Grading Rubric + Copy for AI Grader -->
+        <div class="card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-semibold">3. Model Marking Scheme</h3>
+              <p class="text-xs" style="color: var(--text-muted);">Tick the points you clearly covered to record this attempt into your Exam Readiness Index.</p>
+            </div>
+            <button onclick="copyForAiGrader()" class="btn-secondary px-4 py-2 text-xs sm:text-sm">
+              📋 Copy for AI Grader
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${prompt.rubric.map((pt, i) => `
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer text-sm" style="background-color: var(--bg); border-color: var(--border);">
+                <input type="checkbox" ${sandboxCheckedRubric[i] ? 'checked' : ''} onchange="toggleRubricPoint(${i}, this.checked)" class="mt-1 rounded" />
+                <span>${pt}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border);">
+            <span id="rubric-score-label" class="text-sm font-semibold" style="color: var(--accent);">Rubric Score: ${computeRubricPct(prompt)}%</span>
+            <button onclick="saveSandboxScore()" class="btn-primary px-5 py-2.5 text-sm">Record Score to Readiness</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStatTile(label, val) {
+      return `
+        <div class="p-3 rounded-xl border text-center" style="background-color: var(--bg); border-color: var(--border);">
+          <div class="text-base font-bold font-editorial">${val}</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">${label}</div>
+        </div>
+      `;
+    }
+
+    function toggleRubricPoint(idx, checked) {
+      sandboxCheckedRubric[idx] = checked;
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      const lbl = document.getElementById('rubric-score-label');
+      if (lbl) lbl.textContent = `Rubric Score: ${computeRubricPct(prompt)}%`;
+    }
+
+    function computeRubricPct(prompt) {
+      const total = prompt.rubric.length || 1;
+      const ticked = Object.values(sandboxCheckedRubric).filter(Boolean).length;
+      return Math.round((ticked / total) * 100);
+    }
+
+    function saveSandboxScore() {
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      const pct = computeRubricPct(prompt);
+      const latencySec = telemetry.firstKeystrokeAt ? Math.round((telemetry.firstKeystrokeAt - telemetry.promptOpenedAt) / 1000) : 0;
+      state.sandboxScores[prompt.id] = {
+        pct,
+        latencySec,
+        activeSec: telemetry.activeSeconds,
+        pauseCount: telemetry.pauseCount,
+        longestFreezeSec: telemetry.longestFreezeSeconds,
+        date: new Date().toISOString()
+      };
+      saveState();
+      renderShell();
+      showToast(`Recorded ${pct}% into your Exam Readiness Index.`);
+    }
+
+    function sendMissedAnchorsToFlashcards() {
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      const lower = (document.getElementById('sb-textarea')?.value || '').toLowerCase();
+      const missed = prompt.anchors.filter(a => !a.keywords.some(k => lower.includes(k.toLowerCase())));
+      missed.forEach(m => {
+        addCustomFlashcard(
+          `In "${prompt.title}", why must you include: ${m.label}?`,
+          `Required exam anchor for ${prompt.title}. Review keywords: ${m.keywords.join(', ')}.`,
+          cart.title
+        );
+      });
+      showToast(`Added ${missed.length} flashcard(s) to your ${cart.title} deck.`);
+    }
+
+    function copyForAiGrader() {
+      const cart = getCurrentCartridge();
+      const prompt = cart.sandbox.find(p => p.id === activeSandboxId);
+      const answer = document.getElementById('sb-textarea')?.value || '';
+      const latencySec = telemetry.firstKeystrokeAt ? Math.round((telemetry.firstKeystrokeAt - telemetry.promptOpenedAt) / 1000) : 0;
+
+      const payload = [
+        `Act as a Malaysian Patent Agent Examination (MyIPO) examiner. Grade the following practice answer calmly, clearly, and constructively (no jokes).`,
+        ``,
+        `SUBJECT: ${cart.title}`,
+        `QUESTION: ${prompt.prompt}`,
+        ``,
+        `EXPECTED RUBRIC POINTS:`,
+        ...prompt.rubric.map((r, i) => `${i + 1}. ${r}`),
+        ``,
+        `CANDIDATE'S WRITTEN ANSWER:`,
+        answer,
+        ``,
+        `WRITING TELEMETRY: Thinking Latency ${latencySec}s | Active Writing ${telemetry.activeSeconds}s | Pauses (>4s): ${telemetry.pauseCount} | Longest Freeze: ${telemetry.longestFreezeSeconds}s`,
+        ``,
+        `Please give: (1) Estimated score out of 10, (2) What was done well, (3) Specific missing points or phrasing improvements.`
+      ].join('\n');
+
+      copyTextToClipboard(payload);
+      showToast('Copied! Paste into Gemini or Claude for detailed feedback.');
+    }
+
+    /* =========================================================================
+       15. MODULE 6: STANDALONE EXAM TIMER (WITH HANDWRITING BUFFER & LAPS)
+       ========================================================================= */
+    function renderStandaloneTimer(ws) {
+      const presets = [15, 30, 45, 60, 180];
+      const effectiveMins = examBufferEnabled ? Math.max(5, Math.round(examPresetMinutes * 0.65)) : examPresetMinutes;
+
+      ws.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6 animate-fade">
+          <div class="card p-7 sm:p-9 text-center space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-widest font-semibold mb-1" style="color: var(--accent);">Standalone Exam Timer</p>
+              <h2 class="text-2xl font-semibold">Past-Year Paper Pacing</h2>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Run this beside physical past papers and log a lap after each question.</p>
+            </div>
+
+            <!-- Presets -->
+            <div class="flex flex-wrap justify-center gap-2">
+              ${presets.map(m => `
+                <button onclick="setExamPreset(${m})" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border"
+                  style="border-color: ${examPresetMinutes === m ? 'var(--accent)' : 'var(--border)'}; background-color: ${examPresetMinutes === m ? 'var(--accent-soft)' : 'var(--surface)'}; color: ${examPresetMinutes === m ? 'var(--accent)' : 'var(--text)'};">
+                  ${m}m
+                </button>
+              `).join('')}
+              <div class="inline-flex items-center gap-1.5 px-2.5 rounded-xl border" style="border-color: var(--border); background-color: var(--surface);">
+                <input id="custom-exam-min" type="number" min="1" max="300" placeholder="Custom" class="w-16 py-1.5 text-xs bg-transparent border-0" style="color: var(--text);" />
+                <button onclick="applyCustomExamMin()" class="text-xs font-semibold" style="color: var(--accent);">Set</button>
+              </div>
+            </div>
+
+            <!-- Handwriting Buffer Toggle -->
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none px-4 py-2 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">
+              <input type="checkbox" ${examBufferEnabled ? 'checked' : ''} onchange="toggleExamBuffer(this.checked)" />
+              <span>Handwriting Pacing Buffer (-35%): <strong>${effectiveMins} min</strong> adjusted target</span>
+            </label>
+
+            <!-- Large Calm Countdown -->
+            <div id="exam-timer-display" class="text-5xl sm:text-6xl font-bold font-editorial tabular-nums py-2" style="color: var(--accent);">
+              ${formatHMS(examSecondsLeft)}
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="toggleExamTimer()" id="exam-start-btn" class="btn-primary px-7 py-3 text-sm">
+                ${examTimerRunning ? 'Pause Timer' : 'Start Timer'}
+              </button>
+              <button onclick="recordExamLap()" class="btn-soft px-5 py-3 text-sm">Record Question Lap</button>
+              <button onclick="resetExamTimer()" class="btn-secondary px-5 py-3 text-sm">Reset</button>
+            </div>
+          </div>
+
+          <!-- Laps List -->
+          <div class="card p-6">
+            <h3 class="text-base font-semibold mb-3">Question Split Times</h3>
+            ${examLaps.length ? `
+              <div class="space-y-2">
+                ${examLaps.map(l => `
+                  <div class="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm" style="background-color: var(--surface-subtle);">
+                    <span class="font-medium">Question ${l.num}</span>
+                    <div class="flex items-center gap-4 text-xs tabular-nums">
+                      <span style="color: var(--text-muted);">Elapsed: ${formatHMS(l.elapsed)}</span>
+                      <span class="font-semibold" style="color: var(--accent);">Split: ${formatHMS(l.split)}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <p class="text-sm" style="color: var(--text-muted);">No laps recorded yet. Click "Record Question Lap" as you finish each question.</p>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExamPreset(mins) {
+      examPresetMinutes = mins;
+      resetExamTimer();
+    }
+
+    function applyCustomExamMin() {
+      const val = parseInt(document.getElementById('custom-exam-min')?.value, 10);
+      if (val && val > 0 && val <= 360) setExamPreset(val);
+    }
+
+    function toggleExamBuffer(checked) {
+      examBufferEnabled = checked;
+      resetExamTimer();
+    }
+
+    function toggleExamTimer() {
+      if (examTimerRunning) {
+        examTimerRunning = false;
+        clearInterval(examInterval);
+      } else {
+        examTimerRunning = true;
+        examInterval = setInterval(() => {
+          if (examSecondsLeft > 0) {
+            examSecondsLeft--;
+            const el = document.getElementById('exam-timer-display');
+            if (el) el.textContent = formatHMS(examSecondsLeft);
+          } else {
+            examTimerRunning = false;
+            clearInterval(examInterval);
+            showToast('Exam timer complete.');
+          }
+        }, 1000);
+      }
+      renderWorkspace();
+    }
+
+    function resetExamTimer() {
+      examTimerRunning = false;
+      clearInterval(examInterval);
+      const mins = examBufferEnabled ? Math.max(5, Math.round(examPresetMinutes * 0.65)) : examPresetMinutes;
+      examSecondsTotal = mins * 60;
+      examSecondsLeft = examSecondsTotal;
+      examLaps = [];
+      lastLapElapsed = 0;
+      renderWorkspace();
+    }
+
+    function recordExamLap() {
+      const elapsed = examSecondsTotal - examSecondsLeft;
+      const split = Math.max(0, elapsed - lastLapElapsed);
+      lastLapElapsed = elapsed;
+      examLaps.push({ num: examLaps.length + 1, elapsed, split });
+      renderWorkspace();
+    }
+
+    /* =========================================================================
+       16. HANDBOOK & FORMS SLIDE-OUT DRAWER
+       ========================================================================= */
+    function openHandbookDrawer() {
+      document.getElementById('handbook-backdrop').classList.remove('hidden');
+      document.getElementById('handbook-drawer').classList.remove('translate-x-full');
+      renderHandbookContent();
+    }
+
+    function closeHandbookDrawer() {
+      document.getElementById('handbook-backdrop').classList.add('hidden');
+      document.getElementById('handbook-drawer').classList.add('translate-x-full');
+    }
+
+    function setHandbookTab(tab) {
+      handbookTab = tab;
+      renderHandbookContent();
+    }
+
+    function toggleHandbookLang() {
+      handbookPlain = !handbookPlain;
+      document.getElementById('hb-lang-toggle').textContent = handbookPlain ? 'View: Plain English' : 'View: Lawbook';
+      renderHandbookContent();
+    }
+
+    function renderHandbookContent() {
+      ['references', 'forms', 'glossary'].forEach(t => {
+        const b = document.getElementById(`hb-tab-${t}`);
+        if (!b) return;
+        const active = handbookTab === t;
+        b.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
+        b.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+      });
+
+      const q = (document.getElementById('handbook-search')?.value || '').trim().toLowerCase();
+      const body = document.getElementById('handbook-body');
+
+      if (handbookTab === 'references') {
+        const items = HANDBOOK_REFERENCES.filter(r =>
+          !q || r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.lawbook.toLowerCase().includes(q) || r.plain.toLowerCase().includes(q)
+        );
+        body.innerHTML = items.map(r => `
+          <div class="card-subtle p-4 space-y-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">${r.category}</span>
+            <h4 class="text-sm font-semibold">${r.title}</h4>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">${handbookPlain ? r.plain : r.lawbook}</p>
+          </div>
+        `).join('') || `<p class="text-sm text-center py-6" style="color: var(--text-muted);">No matching references found.</p>`;
+      } else if (handbookTab === 'forms') {
+        const items = MYIPO_FORMS.filter(f =>
+          !q || f.form.toLowerCase().includes(q) || f.title.toLowerCase().includes(q) || f.deadline.toLowerCase().includes(q)
+        );
+        body.innerHTML = items.map(f => `
+          <div class="card-subtle p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent);">${f.form}</span>
+            </div>
+            <div class="text-sm font-semibold mt-0.5">${f.title}</div>
+            <div class="text-xs" style="color: var(--text-muted);">Deadline: ${f.deadline}</div>
+          </div>
+        `).join('') || `<p class="text-sm text-center py-6" style="color: var(--text-muted);">No matching forms found.</p>`;
+      } else {
+        const items = Object.values(getMergedGlossary(true)).filter(g =>
+          !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+        );
+        body.innerHTML = items.map(g => `
+          <div class="card-subtle p-4 space-y-1">
+            <div class="text-sm font-semibold">${g.term}</div>
+            <p class="text-xs leading-relaxed">${g.def}</p>
+            <p class="text-xs" style="color: var(--text-muted);"><em>Example:</em> ${g.example}</p>
+          </div>
+        `).join('') || `<p class="text-sm text-center py-6" style="color: var(--text-muted);">No matching terms found.</p>`;
+      }
+    }
+
+    /* =========================================================================
+       17. INLINE CLICK-TO-UNBLOCK GLOSSARY POPOVER
+       ========================================================================= */
+    function formatWithGlossary(text) {
+      if (!text) return '';
+      return escapeHtml(text).replace(/\[\[([^\]]+)\]\]/g, (_, rawTerm) => {
+        const key = rawTerm.toLowerCase();
+        return `<span tabindex="0" role="button" class="glossary-term" onclick="openGlossaryPopover(event, '${escapeQuotes(key)}')">${rawTerm}</span>`;
+      });
+    }
+
+    function openGlossaryPopover(ev, termKey) {
+      ev.stopPropagation();
+      const entry = getMergedGlossary(true)[termKey.toLowerCase()];
+      if (!entry) return;
+      const pop = document.getElementById('glossary-popover');
+      document.getElementById('gp-term').textContent = entry.term;
+      document.getElementById('gp-def').textContent = entry.def;
+      document.getElementById('gp-example').textContent = entry.example;
+
+      pop.classList.remove('hidden');
+      const rect = ev.target.getBoundingClientRect();
+      const popW = Math.min(340, window.innerWidth - 24);
+      let left = Math.max(12, Math.min(rect.left, window.innerWidth - popW - 12));
+      let top = rect.bottom + 10;
+      if (top + 190 > window.innerHeight) top = Math.max(12, rect.top - 185);
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    }
+
+    function closeGlossaryPopover() {
+      document.getElementById('glossary-popover')?.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       18. BACKUP, RESTORE & LOCAL CARTRIDGE UPLOAD
+       ========================================================================= */
+    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); }
+    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
+
+    function downloadBackupFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sarah_study_desk_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded.');
+    }
+
+    function restoreBackupFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+          saveState();
+          applyAppearance();
+          closeBackupModal();
+          renderShell();
+          renderWorkspace();
+          showToast('Progress restored successfully.');
+        } catch (e) {
+          showToast('That file does not look like a valid backup.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyProgressCode() {
+      try {
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        copyTextToClipboard(code);
+        showToast('Progress Code copied! Paste it on your other device.');
+      } catch (e) {
+        showToast('Could not generate Progress Code.');
+      }
+    }
+
+    function applyProgressCode() {
+      const code = document.getElementById('progress-code-input')?.value.trim();
+      if (!code) return;
+      try {
+        const json = decodeURIComponent(escape(atob(code)));
+        const parsed = JSON.parse(json);
+        state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+        saveState();
+        applyAppearance();
+        closeBackupModal();
+        renderShell();
+        renderWorkspace();
+        showToast('Progress restored from code.');
+      } catch (e) {
+        showToast('Invalid Progress Code. Please check and try again.');
+      }
+    }
+
+    function loadLocalCartridgeFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const cart = JSON.parse(reader.result);
+          const id = cart.id || state.activeSubject;
+          loadedCartridges[id] = cart;
+          cartridgeSources[id] = 'Uploaded Cartridge';
+          if (!state.customCartridges) state.customCartridges = {};
+          state.customCartridges[id] = cart;
+          state.activeSubject = id;
+          saveState();
+          closeBackupModal();
+          renderShell();
+          renderWorkspace();
+          showToast(`Loaded cartridge: ${cart.title || id}`);
+        } catch (e) {
+          showToast('Could not read that cartridge .json file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       19. WELCOME GUIDED TOUR & UTILITIES
+       ========================================================================= */
+    function openWelcomeTour(slideIdx = 0) {
+      welcomeSlideIndex = slideIdx;
+      document.getElementById('welcome-modal').classList.remove('hidden');
+      renderWelcomeSlide();
+    }
+
+    function closeWelcomeTour() {
+      document.getElementById('welcome-modal').classList.add('hidden');
+    }
+
+    function toggleWelcomeOnStart(checked) {
+      state.showWelcomeOnStart = checked;
+      saveState();
+    }
+
+    function stepWelcomeTour(delta) {
+      const next = welcomeSlideIndex + delta;
+      if (next < 0) return;
+      if (next >= WELCOME_SLIDES.length) {
+        closeWelcomeTour();
+        return;
+      }
+      welcomeSlideIndex = next;
+      renderWelcomeSlide();
+    }
+
+    function renderWelcomeSlide() {
+      const slide = WELCOME_SLIDES[welcomeSlideIndex];
+      const body = document.getElementById('welcome-step-body');
+      const dots = document.getElementById('welcome-dots');
+      const prevBtn = document.getElementById('welcome-prev-btn');
+      const nextBtn = document.getElementById('welcome-next-btn');
+      const chk = document.getElementById('welcome-show-next');
+
+      if (chk) chk.checked = !!state.showWelcomeOnStart;
+
+      body.innerHTML = `
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--accent);">${slide.badge}</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold leading-snug">${slide.title}</h2>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">${slide.body}</p>
+        <ul class="space-y-2.5 pt-1">
+          ${slide.bullets.map(b => `
+            <li class="flex items-start gap-2.5 text-sm p-3 rounded-xl" style="background-color: var(--surface-subtle);">
+              <span class="font-bold mt-0.5" style="color: var(--accent);">✓</span>
+              <span>${b}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+
+      dots.innerHTML = WELCOME_SLIDES.map((_, i) => `
+        <button onclick="openWelcomeTour(${i})" class="h-2 rounded-full transition-all"
+          style="width: ${i === welcomeSlideIndex ? '22px' : '8px'}; background-color: ${i === welcomeSlideIndex ? 'var(--accent)' : 'var(--border)'};"
+          aria-label="Slide ${i + 1}"></button>
+      `).join('');
+
+      prevBtn.style.visibility = welcomeSlideIndex === 0 ? 'hidden' : 'visible';
+      nextBtn.textContent = welcomeSlideIndex === WELCOME_SLIDES.length - 1 ? 'Start Studying →' : 'Next →';
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-sidebar-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function toggleMenuPopover(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function closeAllPopovers() {
+      document.getElementById('appearance-popover')?.classList.add('hidden');
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatHMS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatSecShort(sec) {
+      if (sec < 60) return `${sec}s`;
+      return `${Math.floor(sec / 60)}m ${sec % 60}s`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeQuotes(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    function capitalizeWords(str) {
+      return String(str).replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('glossary-popover');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.classList.contains('glossary-term')) {
+        closeGlossaryPopover();
+      }
+      const appWrap = document.getElementById('appearance-menu-wrap');
+      const appPop = document.getElementById('appearance-popover');
+      if (appPop && !appPop.classList.contains('hidden') && appWrap && !appWrap.contains(e.target)) {
+        closeAllPopovers();
+      }
+    });
+
+    window.addEventListener('beforeunload', flushSaveState);
+
+    /* =========================================================================
+       20. INITIALIZE APP
+       ========================================================================= */
+    window.addEventListener('load', async () => {
+      applyAppearance();
+      // Pre-load built-in/external cartridges for the 3 active tracks so Overview metrics calculate cleanly
+      await Promise.all(['A_Technology', 'B1_Patent_Law', 'B2_Patent_Drafting'].map(loadCartridge));
+      await loadCartridge(state.activeSubject);
+      renderShell();
+      renderWorkspace();
+      if (state.showWelcomeOnStart) {
+        openWelcomeTour(0);
+      }
+    });
+  </script>
+</body>
+</html>

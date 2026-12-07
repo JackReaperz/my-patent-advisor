@@ -1,0 +1,876 @@
+{
+  "id": "A_Technology",
+  "title": "A – Technology",
+  "viewLabels": {
+    "exam": "Exam Answer",
+    "plain": "Plain English",
+    "analogy": "Everyday Analogy"
+  },
+  "glossary": {
+    "orifice": {
+      "term": "Orifice",
+      "def": "The precision water inlet opening in a sprinkler head that connects to the pressurized pipe network and releases water once the plug unseats.",
+      "example": "Think of the orifice as the nozzle mouth held shut by a stopper until heat triggers the sprinkler."
+    },
+    "glycerin bulb": {
+      "term": "Frangible Glycerin Glass Bulb",
+      "def": "A small sealed glass capsule filled with heat-expanding liquid (usually glycerin-based) that holds the water plug shut until heat bursts the glass.",
+      "example": "Standard red bulbs burst at 68°C (within the typical 57°C–75°C activation range), instantly releasing the water seal."
+    },
+    "fusible link": {
+      "term": "Fusible Metal Link",
+      "def": "A two-piece metal lever joined by a low-melting-point solder alloy that melts at a rated temperature to release the sprinkler plug.",
+      "example": "Used as an alternative heat trigger to the glass bulb in commercial or industrial fire sprinklers."
+    },
+    "deflector": {
+      "term": "Deflector Plate",
+      "def": "A shaped metal disc with teeth mounted at the outlet of a sprinkler head that breaks a solid water jet into a wide, uniform umbrella of droplets.",
+      "example": "Without the deflector, pressurized water would shoot straight down in one narrow stream instead of covering the room."
+    },
+    "viscous ink": {
+      "term": "Viscous Oil-Based Ink",
+      "def": "Thick, paste-like ink formulated with oil solvents so it flows slowly, resists leaking, and dries almost instantly on paper.",
+      "example": "Unlike watery fountain pen ink, viscous ballpoint ink does not soak through thin paper or smudge easily."
+    },
+    "ball-and-socket": {
+      "term": "Ball-and-Socket Seat",
+      "def": "A precision-machined metal housing that holds a tiny sphere loosely enough to rotate freely, yet tightly enough to stop ink from leaking around the sides.",
+      "example": "The brass or stainless-steel tip cone at the front of a ballpoint pen."
+    },
+    "tungsten carbide": {
+      "term": "Tungsten Carbide",
+      "def": "An extremely hard, wear-resistant metal alloy used for precision balls and cutting tips so they keep their round shape under heavy pressure.",
+      "example": "Modern ballpoint spheres are made of tungsten carbide so they do not flatten or scratch even on rough paper."
+    },
+    "capillary action": {
+      "term": "Capillary Action",
+      "def": "The ability of a liquid to flow inside very narrow spaces without needing external pumping, driven by surface tension and attraction to the tube walls.",
+      "example": "Ink stays suspended inside a narrow ballpoint pen tube instead of dripping straight out."
+    },
+    "rolling friction": {
+      "term": "Rolling Friction",
+      "def": "The resistive force created when a round object rolls across a surface, providing enough grip to make the ball spin rather than slide.",
+      "example": "As you drag a ballpoint pen across paper, rolling friction turns the tiny metal ball so it picks up fresh ink."
+    },
+    "near-seal": {
+      "term": "Near-Seal",
+      "def": "A microscopic clearance fit between the ball and its socket that blocks air from drying the ink inside while still letting a thin film pass when rolling.",
+      "example": "A ballpoint pen can sit uncapped on a desk for weeks and still write immediately."
+    },
+    "power control unit": {
+      "term": "Power Control Unit (PCU)",
+      "def": "The electronic brain of a hybrid vehicle that decides when to run on the electric motor, the petrol engine, or both, and converts AC/DC power.",
+      "example": "In slow Kuala Lumpur traffic, the PCU keeps the petrol engine off and runs the car purely on battery power."
+    },
+    "e-cvt": {
+      "term": "Electronically Controlled CVT (e-CVT)",
+      "def": "A power-split transmission in hybrid cars that seamlessly blends mechanical power from the petrol engine and electric motor without traditional gear shifts.",
+      "example": "Allows the engine and electric motor to drive the wheels together smoothly during highway overtaking."
+    },
+    "regenerative braking": {
+      "term": "Regenerative Braking",
+      "def": "An energy-recovery process where the electric drive motor runs in reverse as a generator during braking, turning vehicle motion back into stored battery electricity.",
+      "example": "Slowing down for a traffic light recharges the high-voltage battery while also reducing wear on brake pads."
+    },
+    "magnetron": {
+      "term": "Magnetron",
+      "def": "A high-voltage vacuum tube inside a microwave oven that uses a heated cathode and a magnetic field to convert electricity into 2.45 GHz microwaves.",
+      "example": "The core microwave-generating component fed by the oven's high-voltage transformer."
+    },
+    "waveguide": {
+      "term": "Waveguide",
+      "def": "A hollow rectangular metal channel that guides electromagnetic microwaves safely from the magnetron antenna into the cooking cavity.",
+      "example": "Usually covered by a thin mica sheet inside the right-hand wall of a microwave oven."
+    },
+    "polar water molecules": {
+      "term": "Polar Water Molecules",
+      "def": "Water molecules (H2O) that have a slight positive charge on one end and a slight negative charge on the other, causing them to twist back and forth in an alternating microwave field.",
+      "example": "As water molecules flip billions of times per second at 2.45 GHz, molecular friction generates heat throughout the food."
+    },
+    "rfid transponder": {
+      "term": "RFID Transponder (Tag)",
+      "def": "A tiny microchip attached to a coiled antenna that stores digital identification data and transmits it via radio waves when energized by a reader.",
+      "example": "The sticker on a car windscreen for Touch 'n Go RFID highway tolls."
+    },
+    "electromagnetic induction": {
+      "term": "Electromagnetic Induction",
+      "def": "The generation of an electric current in a wire coil whenever a magnetic field around it changes or moves.",
+      "example": "Used both in wind turbine generators (spinning magnets past copper coils) and passive RFID tags (reader waves inducing power in the tag antenna)."
+    },
+    "p-n junction": {
+      "term": "p-n Junction",
+      "def": "The boundary interface where negatively doped (n-type) silicon meets positively doped (p-type) silicon, creating a built-in electric field.",
+      "example": "Acts like a one-way slope inside a solar cell that separates freed electrons from holes so current flows in one direction."
+    },
+    "depletion layer": {
+      "term": "Depletion Layer",
+      "def": "The narrow zone right at the p-n junction where mobile charge carriers have diffused across, leaving behind a permanent electric field.",
+      "example": "When sunlight photons strike this zone, they knock loose electron-hole pairs that the electric field immediately sweeps apart."
+    },
+    "doping": {
+      "term": "Semiconductor Doping",
+      "def": "Adding tiny, controlled amounts of impurity atoms to pure silicon to alter its electrical properties (phosphorus for extra electrons in n-type; boron for extra holes in p-type).",
+      "example": "Pure silicon is a poor conductor; doping turns it into the active layers of a solar cell."
+    },
+    "photovoltaic effect": {
+      "term": "Photovoltaic Effect",
+      "def": "The direct conversion of light energy (photons) into electrical voltage and current inside a semiconductor material without moving parts.",
+      "example": "Powers rooftop solar panels and pocket calculators directly from sunlight."
+    },
+    "partial vacuum": {
+      "term": "Partial Vacuum",
+      "def": "An enclosed zone where air pressure has been lowered below surrounding atmospheric pressure, causing outside air to rush inward.",
+      "example": "A vacuum cleaner fan expels air out the back, dropping internal pressure so room air rushes into the floor nozzle carrying dust."
+    },
+    "impeller": {
+      "term": "Centrifugal Fan (Impeller)",
+      "def": "A high-speed rotating wheel with curved blades driven by the motor to fling air outward toward the exhaust port, creating suction behind it.",
+      "example": "The spinning fan blade assembly inside a vacuum cleaner."
+    },
+    "nacelle": {
+      "term": "Nacelle",
+      "def": "The streamlined protective housing perched atop a wind turbine tower that encloses the drive shaft, gearbox, generator, and yaw controls.",
+      "example": "The box-like cabin behind the rotor blades at the top of a wind turbine."
+    },
+    "hermetically sealed": {
+      "term": "Hermetically Sealed",
+      "def": "Completely airtight and sealed against the passage of air or gases.",
+      "example": "The evacuated gap between the inner and outer glass walls of a vacuum flask is hermetically sealed so air cannot leak back in."
+    },
+    "infrared radiation": {
+      "term": "Infrared (Thermal) Radiation",
+      "def": "Invisible electromagnetic waves emitted by warm objects that transfer heat across empty space without needing air or contact.",
+      "example": "The reflective silver lining inside a vacuum flask bounces infrared heat waves back into hot coffee."
+    },
+    "light scattering": {
+      "term": "Light Scattering",
+      "def": "The deflection of a straight beam of light in multiple directions when it strikes airborne particles like smoke or mist.",
+      "example": "In a photoelectric smoke detector, smoke particles scatter an infrared LED beam onto an off-axis sensor."
+    },
+    "photodiode": {
+      "term": "Photodiode (Light Sensor)",
+      "def": "An electronic optical sensor that converts incoming light into a proportional electrical current.",
+      "example": "Placed at a 90-degree angle inside a smoke detector so it only receives light when smoke scatters the beam."
+    },
+    "ionization": {
+      "term": "Air Ionization",
+      "def": "Knocking electrons off air molecules to create positively and negatively charged ions that allow a tiny electric current to flow across a sensing chamber.",
+      "example": "Ionization smoke detectors detect when invisible combustion particles attach to ions and disrupt that steady current."
+    },
+    "crankshaft": {
+      "term": "Crankshaft",
+      "def": "An offset rotating shaft at the bottom of an engine that converts the straight up-and-down motion of the pistons into circular rotational torque.",
+      "example": "Works on the exact same mechanical principle as bicycle pedals turning a chainwheel."
+    },
+    "reciprocating motion": {
+      "term": "Reciprocating Motion",
+      "def": "Repetitive straight-line back-and-forth (or up-and-down) movement inside a fixed guide.",
+      "example": "A piston sliding up and down inside an engine cylinder."
+    }
+  },
+  "topics": [
+    {
+      "id": "tech_fire_sprinkler",
+      "title": "Fire Sprinkler",
+      "frequency": "High Yield · 5/7 yrs",
+      "categoryLabel": "Most Tested Device · 2019, 2022–2025",
+      "subtitle": "Heat-triggered automatic water discharge using a frangible glycerin glass bulb and deflector.",
+      "prerequisites": ["orifice", "glycerin bulb", "deflector"],
+      "steps": [
+        {
+          "label": "Function & Super-System",
+          "exam": "An automatic safety apparatus configured to discharge water to control or extinguish a developing fire, limiting fire growth to permit occupant evacuation and fire brigade arrival. It is normally integrated as a terminal node within a building's pressurized water pipe network supplied by storage tanks and pumps.",
+          "plain": "Its job is to automatically spray water directly over a starting fire before it spreads out of control — without waiting for someone to pull an alarm.",
+          "analogy": "Think of a pressurized garden hose capped by a tiny glass stopper that automatically shatters the moment the room gets dangerously hot.",
+          "example": "In Paper A, always mention the super-system: the sprinkler head does not store its own water; it sits connected to a pressurized water pipe network."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A standard automatic fire sprinkler comprises: (1) a metal Sprinkler Head frame (e.g., brass) threaded to a pressurized water pipe; (2) an [[orifice]] inlet opening; (3) a Sealing Assembly (cap/plug) blocking the orifice; (4) a heat-sensitive element — either a [[glycerin bulb]] or a [[fusible link]] — holding the cap in place; and (5) a toothed metal [[deflector]] plate at the outlet.",
+          "plain": "Five core parts: the brass frame screwed into the ceiling pipe, the water inlet hole (orifice), a rubber/metal plug blocking that hole, a heat-sensitive glass bulb wedged beneath the plug, and a spoked metal disc (deflector) at the bottom.",
+          "analogy": "Picture a miniature metal arch holding a glass vial like a pillar; as long as the glass pillar stands, it props a cork firmly against the water pipe.",
+          "example": "Key exam detail: mention both common heat triggers — the liquid-filled glass bulb (most common) and the fusible metal solder link."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "Under normal conditions, pressurized water fills the pipe up to the sealed [[orifice]], held shut by the cap braced against the [[glycerin bulb]]. During a fire, hot gases rise and heat the bulb. At its rated activation temperature (typically 57°C to 75°C), the glycerin-based liquid expands and shatters the glass bulb. The unbraced cap is forced out by water pressure, allowing pressurized water to jet through the orifice and strike the [[deflector]], dispersing a uniform droplet spray over the fire zone.",
+          "plain": "Normally, water pushes against the plug, but the glass bulb holds it tight. When a fire heats the air to around 57°C–75°C, the liquid inside the bulb expands and snaps the glass. With nothing holding the plug back, pressurized water blasts out, hits the deflector plate, and showers the room.",
+          "analogy": "Like shaking a warm soda bottle and popping the cap — once the physical brace breaks, built-in pressure immediately forces the liquid out against a splash plate.",
+          "example": "High-mark exam tip: state the activation temperature range (57°C to 75°C) and explain why the air bubble inside the glycerin bulb disappears as the liquid expands and fractures the glass."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Only sprinkler heads directly exposed to high heat activate individually, minimizing unnecessary water damage in unaffected rooms while providing immediate localized suppression without human intervention or external electrical power.",
+          "plain": "Unlike movie scenes where every sprinkler in a building goes off at once, only the head right above the fire bursts — saving the rest of the building from water damage and working even during a power blackout.",
+          "analogy": "Targeted spot-watering rather than flooding the entire garden.",
+          "example": "Exam Sketch Checklist (top-to-bottom): Pressurized Pipe → Threaded Brass Frame → Orifice & Plug Cap → Glass Bulb (wedged in frame) → Toothed Deflector Plate at the bottom."
+        }
+      ]
+    },
+    {
+      "id": "tech_ballpoint_pen",
+      "title": "Ballpoint Pen",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Mechanics & Fluid Control · 2021, 2022, 2024, 2025",
+      "subtitle": "Controlled ink transfer via rolling friction and a precision near-seal ball-and-socket.",
+      "prerequisites": ["capillary action", "rolling friction", "near-seal"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "A handheld writing instrument that uses a rotating metal sphere at its tip to transfer quick-drying [[viscous ink]] from an internal reservoir onto paper. It resolves the leakage, blotting, and nib-drying limitations of older water-based fountain pens.",
+          "plain": "Its job is to lay down a clean, instant-dry line of ink only when pressed against paper — without leaking in a pocket or drying out when left uncapped.",
+          "analogy": "Works just like a roll-on deodorant bottle: thick liquid stays safely inside until friction against a surface spins the ball to coat it.",
+          "example": "If asked why ballpoint pens replaced fountain pens, highlight two fixes: thick oil-based ink stops smudging/blotting, and the tight ball socket stops air-drying."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A standard ballpoint pen comprises: (1) an open-ended narrow ink reservoir tube holding [[viscous ink]]; (2) a precision-machined tip housing forming a [[ball-and-socket]] seat; (3) a tiny rotating sphere (0.5–1.2 mm) of brass, steel, or [[tungsten carbide]]; and (4) an outer protective barrel (e.g., polypropylene or metal) with an optional spring-loaded retractable mechanism.",
+          "plain": "Four core parts: a narrow plastic ink tube filled with thick paste-like ink, a metal cone tip, a microscopic hard metal ball trapped loosely inside that cone, and the outer barrel you hold.",
+          "analogy": "Picture a narrow straw filled with thick honey, capped at the bottom by a tiny marble sitting snugly inside a metal funnel.",
+          "example": "Make sure to name the ball material (tungsten carbide or hardened steel) and note that the ink reservoir is open at the back end to equalize air pressure as ink drains."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "In the idle state, [[viscous ink]] rests above the ball. When pressed against paper, gravity and [[capillary action]] feed ink down to the inner surface of the ball. Moving the pen creates [[rolling friction]] between the paper and the ball, causing it to rotate within the [[ball-and-socket]] and wipe a uniform thin film of ink onto the paper. When lifted, the ball forms a [[near-seal]] against the socket, preventing leakage and air-induced drying.",
+          "plain": "Gravity and narrow-tube suction bring thick ink down onto the top of the ball. Dragging the pen across paper creates friction that spins the ball, rolling the wet top half down onto the page. When you stop writing, the ball plugs the tip tightly enough to keep air out and ink in.",
+          "analogy": "Like painting a wall with a paint roller — the roller only transfers paint when friction against the wall makes it spin.",
+          "example": "Common follow-up question: Why won't a regular ballpoint pen write upside down on a ceiling? Because gravity can no longer pull the thick ink downward onto the top of the ball."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Oil-based [[viscous ink]] dries rapidly on contact with paper to prevent smudging, the [[near-seal]] provides long shelf life, the [[tungsten carbide]] sphere resists wear on rough surfaces, and simple parts allow low-cost mass production.",
+          "plain": "Cheap to mass-produce, lasts months without drying out, resists smudging, and has a tough metal tip that handles firm writing pressure.",
+          "analogy": "A sealed, grab-and-go tool that needs zero maintenance compared to a delicate fountain pen.",
+          "example": "Exam Sketch Checklist: Cross-section of tip cone showing (1) Ink Reservoir Tube, (2) Brass/Steel Socket Seat, (3) Rotating Tungsten Carbide Ball with tiny ink clearance gap, and (4) Paper Surface."
+        }
+      ]
+    },
+    {
+      "id": "tech_hybrid_car",
+      "title": "Hybrid Car",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Automotive & Energy · 2021, 2022, 2024, 2025",
+      "subtitle": "Coordinating an internal combustion engine and electric motor via a Power Control Unit.",
+      "prerequisites": ["power control unit", "regenerative braking", "e-cvt"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "A vehicle combining a conventional Internal Combustion Engine (ICE) with an electric traction motor to propel the wheels. It reduces fuel consumption and tailpipe emissions through electric-only low-speed propulsion, automatic engine idle shut-off, and energy recovery via [[regenerative braking]].",
+          "plain": "A hybrid car pairs a petrol engine with an electric motor so each works where it is strongest: the electric motor handles stop-and-go city traffic efficiently, while the petrol engine handles steady highway cruising.",
+          "analogy": "Like riding a tandem bicycle where an electric helper handles the tiring starts from every red light, and your legs take over once you are cruising smoothly.",
+          "example": "In Paper A, state BOTH ways a hybrid saves fuel: (1) shutting off the petrol engine during idle/low speed, and (2) recapturing braking energy."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A typical hybrid vehicle includes: (1) an Internal Combustion Engine (ICE) and Fuel System; (2) an Electric Traction Motor/Generator; (3) a high-voltage Traction Battery Pack (e.g., lithium-ion, 200V–400V); (4) a [[power control unit]] (PCU); (5) an electronically controlled Continuously Variable Transmission ([[e-cvt]]); and (6) a [[regenerative braking]] and thermal cooling system.",
+          "plain": "Six key parts: a standard petrol engine with fuel tank, an electric motor that can also act as a generator, a large high-voltage battery pack, the Power Control Unit (the electronic brain), a smart transmission (e-CVT), and regenerative brakes.",
+          "analogy": "Two engines sharing one gearbox, directed by an onboard computer that switches or blends their power automatically.",
+          "example": "Always highlight the dual role of the Electric Traction Motor: it consumes electricity to drive the wheels, and reverses into a generator during braking."
+        },
+        {
+          "label": "Operation Principle (3 Driving Modes)",
+          "exam": "Managed by the [[power control unit]] (PCU): (a) Low-Speed/Start: The PCU draws high-voltage DC power from the Traction Battery Pack to drive the Electric Motor via the [[e-cvt]], keeping the ICE off. (b) Cruising/Heavy Acceleration: The PCU starts the ICE to drive the wheels and recharge the battery, or combines both ICE and Electric Motor torque simultaneously during hard acceleration. (c) Braking/Deceleration: The Electric Motor reverses into a generator under [[regenerative braking]], converting kinetic energy into electricity stored back in the battery.",
+          "plain": "The PCU runs three smooth phases: (1) Starting & slow traffic — battery powers the electric motor alone while the petrol engine sleeps. (2) Cruising & overtaking — petrol engine kicks in, and both motors push together if you floor the pedal. (3) Slowing down — the electric motor runs backward as a dynamo to recharge the battery.",
+          "analogy": "A smart energy manager that spends battery power in traffic, uses petrol on the highway, and banks free electricity every time you coast or brake.",
+          "example": "Organizing your exam answer into these exact 3 phases — (a) Electric Mode, (b) Hybrid/Acceleration Mode, (c) Regenerative Mode — makes it effortless for the examiner to award full marks."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Delivers higher fuel economy in urban stop-and-go driving, lower carbon emissions, extended brake pad life due to regenerative drag, and zero range anxiety since the ICE refuels at standard petrol stations.",
+          "plain": "Uses far less petrol in city traffic, wears out brake pads more slowly, and never leaves you stranded looking for a charger.",
+          "analogy": "Gives you electric-car efficiency in traffic with conventional-car convenience on long road trips.",
+          "example": "Exam Sketch Checklist: Draw two parallel power paths feeding into the Transmission (e-CVT) → Wheels: [Fuel Tank → ICE] and [Traction Battery ↔ Power Control Unit ↔ Electric Motor/Generator]."
+        }
+      ]
+    },
+    {
+      "id": "tech_microwave_oven",
+      "title": "Microwave Oven",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Electromagnetic Heating · 2019, 2022, 2023, 2025",
+      "subtitle": "Generating 2.45 GHz microwaves in a magnetron to agitate polar water molecules.",
+      "prerequisites": ["magnetron", "waveguide", "polar water molecules"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "A kitchen appliance that uses high-frequency electromagnetic radiation (2.45 GHz) to rapidly heat or cook food by directly exciting water, fat, and sugar molecules inside the food rather than heating surrounding air first.",
+          "plain": "Instead of slowly heating a metal box of air like a conventional oven, a microwave shoots invisible radio-like waves straight into the water inside your food so it heats from within in seconds.",
+          "analogy": "Like rubbing your hands together rapidly to warm them up — microwaves make water molecules inside food twist and rub against each other billions of times per second.",
+          "example": "Key distinction to state in Paper A: a conventional oven heats from the outside in via convection/conduction, whereas microwaves penetrate 1–5 cm directly into food."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A microwave oven comprises: (1) a High-Voltage Power Supply (step-up transformer, capacitor, and diode); (2) a [[magnetron]] vacuum tube with antenna; (3) a hollow metal [[waveguide]]; (4) a reflective metal Cooking Chamber with a rotating Turntable (or stirrer fan); (5) a Door with perforated metal mesh (choke) and safety interlock switches; and (6) a Control Panel.",
+          "plain": "Six essential parts: a high-voltage transformer that boosts wall electricity, the magnetron tube that creates microwaves, a metal tunnel (waveguide), the reflective metal cooking box with a spinning glass plate, a shielded mesh door with safety cut-off switches, and the timer keypad.",
+          "analogy": "A tiny shielded radio transmitter (magnetron) aimed down a metal chute (waveguide) into a mirror-lined metal box.",
+          "example": "Do not forget the safety features: the metal screen on the door has holes smaller than the 12 cm wavelength of 2.45 GHz microwaves so light escapes (you can see inside) while microwaves stay trapped."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "Household AC electricity is stepped up by the transformer and converted to pulsed high-voltage DC to power the [[magnetron]]. Inside the magnetron, electrons emitted from a heated cathode spiral in a magnetic field past resonant cavities, generating 2.45 GHz microwaves that travel through the [[waveguide]] into the reflective chamber. Absorbed up to 1–5 cm deep, the alternating field forces [[polar water molecules]] to oscillate rapidly, creating dielectric frictional heat while the turntable ensures uniform exposure.",
+          "plain": "Wall power is boosted to thousands of volts and fed into the magnetron, which turns electricity into 2.45 GHz microwaves. The waveguide channels those waves into the metal box, where they bounce off the walls and enter the food. Water molecules inside twist back and forth 2.45 billion times a second, creating friction heat while the turntable avoids cold spots.",
+          "analogy": "Imagine holding tiny magnets near a spinning compass needle — flipping the magnetic field rapidly makes the needle whip back and forth and warm up from friction.",
+          "example": "Exam buzzwords that earn top marks: '2.45 GHz frequency', 'dielectric heating / molecular friction of polar water molecules', '1–5 cm penetration depth', and 'conduction transfers heat deeper into the center'."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Rapid heating speed, high energy efficiency (heating food directly without preheating air or oven walls), preservation of water-soluble nutrients, and immediate shut-off when the door interlock opens.",
+          "plain": "Cooks and reheats in a fraction of the time, wastes far less electricity than heating a full oven, and stops radiation the instant the door latch opens.",
+          "analogy": "Heating just the water in your mug instead of boiling a whole cauldron around it.",
+          "example": "Exam Sketch Checklist: [Wall Power → High-Voltage Transformer → Magnetron & Antenna → Waveguide → Reflective Metal Cavity + Turntable + Mesh Door]."
+        }
+      ]
+    },
+    {
+      "id": "tech_rfid",
+      "title": "Radio Frequency Identification (RFID)",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Wireless Identification · 2021, 2022, 2023, 2025",
+      "subtitle": "Contactless data exchange between an RF reader and a microchip transponder tag.",
+      "prerequisites": ["rfid transponder", "electromagnetic induction"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "A wireless automatic identification system that uses radio frequency (RF) electromagnetic fields to read and track digital data stored on tags attached to objects, animals, or cards without requiring physical contact or direct optical line-of-sight (overcoming barcode limitations).",
+          "plain": "RFID lets a scanner read a tiny hidden microchip wirelessly through plastic, cardboard, or a car windscreen — without needing to aim a laser beam directly at a printed barcode.",
+          "analogy": "Think of a barcode as a name tag you have to walk up and read with your eyes, whereas an RFID tag is like a walkie-talkie that answers automatically when you call its frequency.",
+          "example": "In Paper A, always contrast RFID with optical barcodes: RFID needs no line-of-sight, reads multiple tags simultaneously, and can rewrite stored data."
+        },
+        {
+          "label": "Main Components",
+          "exam": "An RFID system comprises three main elements: (1) an [[rfid transponder]] (tag) containing a silicon microchip (storing a unique ID) coupled to a coiled antenna; (2) an RFID Reader (interrogator) equipped with an RF transceiver and antenna; and (3) a Host Computer/Database that processes the decoded tag identity.",
+          "plain": "Three parts: the tag itself (a tiny memory chip wired to a flat metal antenna coil), the reader/scanner box that broadcasts radio waves, and the backend computer system that looks up what that ID belongs to.",
+          "analogy": "A lighthouse (the reader) sending out a beam, a reflector vest (the tag) bouncing back a unique pattern, and a control tower (the computer) logging who passed by.",
+          "example": "Note the two tag types: Passive tags have NO battery (powered wirelessly by the reader), while Active tags carry an onboard battery for longer read range."
+        },
+        {
+          "label": "Operation Principle (Passive RFID)",
+          "exam": "The RFID reader emits a continuous radio frequency electromagnetic wave through its antenna. When a passive [[rfid transponder]] enters this interrogation zone, [[electromagnetic induction]] (or RF coupling) induces a small electrical current in the tag's antenna coil, powering up its microchip. The chip modulates the incoming radio signal with its stored binary ID (via load modulation or backscatter) and radiates it back to the reader, which demodulates and forwards the data to the host database.",
+          "plain": "The reader broadcasts radio waves. When a battery-free tag enters range, its antenna picks up energy from those waves — just enough to wake up the tiny microchip. The chip then sends its stored ID number back to the reader on the reflected radio wave, and the computer verifies it.",
+          "analogy": "Like tapping a wireless charger — the scanner beams out invisible energy that wakes up the chip for a split second so it can whisper its serial number back.",
+          "example": "Everyday Malaysian exam examples: Touch 'n Go / MyKad contactless cards, highway RFID toll stickers, and library book security tags."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Enables non-line-of-sight reading through non-metallic materials, high-speed bulk scanning of dozens of items simultaneously, high durability in harsh environments, and cryptographic read/write security.",
+          "plain": "Works in the dark or inside closed boxes, scans an entire pallet of goods in one second, and cannot be scratched off like a paper barcode.",
+          "analogy": "Instant roll-call for an entire room at once instead of checking ID cards one by one at the door.",
+          "example": "Exam Sketch Checklist: Draw [Host Database ↔ RFID Reader + Antenna] ~~~(RF Waves)~~~> [RFID Tag: Coiled Antenna + Microchip]."
+        }
+      ]
+    },
+    {
+      "id": "tech_solar_cell",
+      "title": "Solar Cell (Photovoltaic Cell)",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Renewable Energy · 2021, 2022, 2024, 2025",
+      "subtitle": "Direct conversion of sunlight photons into DC electricity across a doped silicon p-n junction.",
+      "prerequisites": ["p-n junction", "depletion layer", "doping"],
+      "steps": [
+        {
+          "label": "Function & Super-System",
+          "exam": "A semiconductor device (photovoltaic/PV cell) that directly converts light energy (sunlight photons) into direct current (DC) electrical energy via the [[photovoltaic effect]], generating clean power without moving parts or carbon emissions. Cells are wired into solar panels for residential roofs, satellites, and standalone devices.",
+          "plain": "A solar cell turns sunlight straight into electricity using specially treated silicon wafers — with no spinning turbines, no fuel, and no smoke.",
+          "analogy": "Think of a solar cell as a light-powered water pump: sunlight pushes electrons uphill across a silicon boundary so they flow down through an external wire to power a bulb.",
+          "example": "Remember: a single silicon cell produces only ~0.5–0.6V DC, so many cells are connected in series inside a solar module/panel."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A crystalline silicon solar cell comprises (top to bottom): (1) a transparent Glass Protective Layer; (2) an Anti-Reflective Coating; (3) a conductive metallic Top Electrode (front grid contact); (4) an [[doping|n-type]] silicon layer (doped with Group 5 phosphorus for extra electrons); (5) a [[p-n junction]] ([[depletion layer]]); (6) a p-type silicon layer (doped with Group 3 boron for extra positive holes); and (7) a solid metallic Bottom Electrode connected to an external circuit.",
+          "plain": "Stacked like a sandwich from top to bottom: protective glass, an anti-glare coating so sunlight doesn't bounce away, thin metal grid lines on top, an electron-rich silicon layer (n-type), the middle junction barrier, a hole-rich silicon layer (p-type), and a solid metal back plate.",
+          "analogy": "A layered sandwich where the top bread has extra negative electrons (phosphorus-doped) and the bottom bread has empty seats called holes (boron-doped).",
+          "example": "Easy memory trick for doping: Phosphorus is Group 5 (5 valence electrons = 1 extra negative electron → n-type); Boron is Group 3 (3 valence electrons = 1 missing electron/hole → p-type)."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "Photons pass through the protective glass and anti-reflective coating into the silicon layers. When absorbed near the [[p-n junction]], photon energy knocks electrons loose from silicon atoms, creating free electron-hole pairs in the [[depletion layer]]. The built-in electric field at the junction sweeps freed electrons toward the n-type layer and holes toward the p-type layer. Electrons exit via the top electrode through the external load (generating useful DC current) and return to the bottom electrode to recombine with holes.",
+          "plain": "Sunlight hits the silicon and knocks electrons free. The built-in electric field at the p-n junction pushes those loose electrons up to the top metal grid. Because the middle barrier blocks them from going straight back down, the electrons are forced to travel out through the external wire — powering your device — before returning to the bottom plate.",
+          "analogy": "Like a one-way turnstile: sunlight lifts electrons onto an upper walkway, and the only way back downstairs is through the external electrical wire.",
+          "example": "Trace the loop clearly in your exam answer: Photons → Electron-hole pairs detached at p-n junction → Electric field separates them → Electrons flow out Top Contact → External Load → Bottom Contact."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Zero greenhouse gas emissions during operation, silent solid-state reliability with no moving parts, minimal maintenance, and modular scalability from calculators to utility solar farms.",
+          "plain": "Clean, silent, lasts 25+ years with no moving parts to wear out, and works anywhere sunlight reaches.",
+          "analogy": "A silent, zero-fuel power plant built into a flat sheet of glass and silicon.",
+          "example": "Exam Sketch Checklist: Draw a cross-section stack (top to bottom): Glass → Anti-Reflective Layer → Front Metal Grid → n-type Si → p-n Junction → p-type Si → Back Metal Contact, with an external wire & bulb connecting Front Grid to Back Contact."
+        }
+      ]
+    },
+    {
+      "id": "tech_vacuum_cleaner",
+      "title": "Vacuum Cleaner",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Fluid Pressure & Filtration · 2019, 2022, 2024, 2025",
+      "subtitle": "Creating an internal low-pressure zone with a motor-driven impeller so atmospheric pressure pushes dirt inside.",
+      "prerequisites": ["partial vacuum", "impeller"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "An electromechanical cleaning appliance that removes dust, grit, and airborne allergens from floors and upholstery by creating an internal [[partial vacuum]], harnessing external atmospheric pressure to drive debris-laden air into a filtration chamber.",
+          "plain": "A vacuum cleaner does not actually 'pull' dirt like a magnet — it uses a fast spinning fan to push air out the back, dropping the air pressure inside so normal room air rushes in through the nozzle and carries dust along with it.",
+          "analogy": "Exactly like drinking through a straw: when you remove air from the top of the straw, outside air pressure pushes the drink up into your mouth.",
+          "example": "Examiners love seeing the correct physics phrase: 'atmospheric pressure outside pushes air into the low-pressure partial vacuum zone inside'."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A standard vacuum cleaner comprises: (1) an Intake Port (suction nozzle); (2) an optional Rotating Agitator Brush; (3) a high-speed Electric Motor; (4) a centrifugal Fan ([[impeller]]); (5) a porous Dust Bag (or cyclonic separator); (6) a fine secondary Filter (e.g., HEPA); and (7) an Exhaust Port.",
+          "plain": "Seven core parts: the floor nozzle (intake), a spinning brush bar to loosen carpet grit, an electric motor, a fast centrifugal fan (impeller), a porous dust bag/bin to catch big dirt, a fine filter for microscopic dust, and the exhaust vents at the back.",
+          "analogy": "A high-speed air pump placed behind a two-stage coffee filter.",
+          "example": "Notice the airflow order in a clean-air system: Intake Nozzle → Dust Bag → Fine Filter → Motor/Fan → Exhaust Port (filtering before the motor protects the fan blades from grit)."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "When energized, the electric motor rotates the [[impeller]] at high speed, expelling air out of the exhaust port and reducing internal air density to form a [[partial vacuum]]. Higher external atmospheric pressure forces ambient air rapidly into the intake port, entraining surface debris loosened by the rotating brush. The airstream passes through the porous dust bag (trapping coarse debris) and fine filter (capturing microscopic particles) before clean air exits the exhaust.",
+          "plain": "Switching on the motor spins the impeller fan, blowing air out the exhaust and creating a low-pressure zone inside. Higher room air pressure immediately rushes into the intake nozzle, sweeping up dust loosened by the spinning brush. The porous bag traps heavy dirt, the fine filter catches tiny dust, and clean air blows out the back.",
+          "analogy": "Opening a window on a windy day: air naturally rushes from the high-pressure room into the low-pressure zone, carrying loose leaves along with it.",
+          "example": "Explain why suction drops when the dust bag is full: clogged pores restrict airflow through the bag, preventing the fan from maintaining a strong pressure drop at the nozzle."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Captures and contains fine dust and allergens rather than sweeping them back into indoor air, cleans carpets and crevices rapidly, and improves indoor air hygiene.",
+          "plain": "Traps dust inside a sealed bag instead of kicking it back into the air like a broom.",
+          "analogy": "Capturing dust in a sealed net rather than chasing it across the floor.",
+          "example": "Exam Sketch Checklist: Draw [Intake Nozzle + Rotating Brush] → [Porous Dust Bag] → [Fine Filter] → [Motor + Spinning Impeller Fan] → [Exhaust Port], with arrows showing airflow direction."
+        }
+      ]
+    },
+    {
+      "id": "tech_wind_turbine",
+      "title": "Wind Turbine",
+      "frequency": "High Yield · 4/7 yrs",
+      "categoryLabel": "Renewable Power Train · 2021, 2022, 2024, 2025",
+      "subtitle": "Converting wind kinetic energy into electricity via aerodynamic blades, gearbox, and generator.",
+      "prerequisites": ["nacelle", "electromagnetic induction"],
+      "steps": [
+        {
+          "label": "Function & Super-System",
+          "exam": "An energy-conversion apparatus that captures the kinetic energy of moving air (wind) and converts it into mechanical rotational energy and subsequently into electrical energy. Horizontal-axis wind turbines are integrated into commercial wind farms and regional power grids.",
+          "plain": "A wind turbine is the exact opposite of a household fan: instead of using electricity to spin blades and make wind, it uses natural wind to spin giant blades and generate electricity.",
+          "analogy": "A giant modern windmill connected to an electrical dynamo instead of a grain millstone.",
+          "example": "State the complete two-stage energy conversion: Wind Kinetic Energy → Mechanical Rotational Energy → Electrical Energy."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A standard horizontal-axis wind turbine comprises: (1) a tall tubular Tower anchored to a foundation; (2) aerodynamically profiled Rotor Blades mounted to a central Hub; (3) a low-speed Main Drive Shaft; (4) a step-up Gearbox; (5) an electrical Generator; and (6) a protective [[nacelle]] housing enclosing the drive train atop the tower.",
+          "plain": "Six essential parts: the tall support tower, three curved rotor blades bolted to a central nose hub, the slow main shaft, a step-up gearbox, an electric generator, and the protective cabin (nacelle) sitting on top of the tower.",
+          "analogy": "Like a bicycle gear system mounted on a pole: big slow pedals (the rotor blades) drive a gear set (gearbox) that spins a small wheel (the generator) super fast.",
+          "example": "Memorize the exact mechanical power-train order from Sarah's notes: Blades → Hub → Low-Speed Shaft → Gearbox → High-Speed Shaft → Generator → Tower Power Cables."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "Uneven solar heating of the atmosphere creates pressure differences that generate wind. Moving air flowing over the airfoil-shaped rotor blades creates aerodynamic lift and drag, spinning the rotor and hub. The hub turns the low-speed drive shaft connected to the gearbox, which steps up the slow rotation to high RPM. The high-speed output shaft spins magnets relative to copper coils inside the generator, producing electric current via [[electromagnetic induction]].",
+          "plain": "Wind flows over the curved blades (shaped like airplane wings), creating lift that makes the rotor and hub spin slowly. That slow shaft enters the gearbox, which multiplies the spinning speed. The fast output shaft spins magnets inside copper wire coils in the generator, producing electricity that travels down cables inside the tower.",
+          "analogy": "Just like a bicycle wheel dynamo: spinning a magnet near coiled copper wire pushes electric current through the wire.",
+          "example": "Why is the gearbox needed? Giant rotor blades turn slowly (around 15–20 RPM) so blade tips don't shatter, whereas a standard generator needs ~1,500 RPM to generate electricity efficiently."
+        },
+        {
+          "label": "Exam Sketch Checklist (From Sarah's Notes)",
+          "exam": "Key operational advantages include renewable zero-emission electricity generation, minimal ground footprint allowing farming around tower bases, and scalable offshore or onshore deployment.",
+          "plain": "Produces clean renewable power with zero fuel cost, and land beneath the tower can still be used for farming.",
+          "analogy": "Harvesting energy from moving air just as a waterwheel harvests energy from a flowing river.",
+          "example": "Exam Sketch Assembly: (1) Ground Base + Vertical Tower → (2) Box-like Nacelle on top → (3) Nose Hub + Rotor Blades at front → (4) Shaft from Hub into Gearbox → (5) High-Speed Shaft from Gearbox into Generator → (6) Power Line down through Tower."
+        }
+      ]
+    },
+    {
+      "id": "tech_vacuum_flask",
+      "title": "Vacuum Flask (Thermos)",
+      "frequency": "Frequent · 3/7 yrs",
+      "categoryLabel": "Thermal Insulation · 2021, 2023, 2024",
+      "subtitle": "Blocking conduction, convection, and infrared radiation simultaneously.",
+      "prerequisites": ["hermetically sealed", "infrared radiation"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "A thermal storage vessel configured to maintain the temperature of hot or cold liquids over extended periods by simultaneously suppressing all three modes of heat transfer: conduction, convection, and thermal radiation.",
+          "plain": "A vacuum flask keeps hot coffee hot and iced water cold by blocking every possible escape route that heat uses to travel in or out.",
+          "analogy": "Think of a thermos as a bottle inside a bottle with empty space between them and mirrors on the walls — heat cannot walk across empty space and bounces off the mirrors.",
+          "example": "The golden rule for any Paper A Vacuum Flask answer: explicitly name all 3 heat transfer modes (Conduction, Convection, Radiation) and explain which component blocks each one."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A vacuum flask comprises: (1) a rigid Outer Casing (stainless steel or plastic) with a shock-absorbing Base Cushion; (2) concentric Inner and Outer Glass Walls fused at the neck rim; (3) an evacuated, [[hermetically sealed]] Vacuum Gap between the glass walls; (4) a metallic Reflective Coating (silver/aluminum) on the facing glass surfaces; and (5) an insulating Stopper plug at the mouth.",
+          "plain": "Five key parts: a tough outer protective shell with a rubber shock pad at the bottom, a double-walled glass bottle inside, an airless vacuum gap between those two glass walls, a shiny mirror coating inside the gap, and a tight insulating stopper cap.",
+          "analogy": "A fragile mirrored glass double-bottle suspended on a rubber cushion inside a protective outer armor shell.",
+          "example": "Why does a glass vacuum flask have a rubber pad at the base? To absorb shocks and hold the inner glass bottle centered without rigid metal bridges that would conduct heat."
+        },
+        {
+          "label": "Operation Principle (Blocking All 3 Heat Paths)",
+          "exam": "When liquid is sealed inside: (1) Conduction is suppressed by the low thermal conductivity of glass, the insulating stopper, and the absence of matter across the gap. (2) Convection is eliminated inside the [[hermetically sealed]] vacuum gap (since no air molecules exist to circulate) and at the mouth by the stopper. (3) Thermal [[infrared radiation]] is reflected back into hot liquid (or away from cold liquid) by the metallic mirror coatings lining the vacuum walls.",
+          "plain": "Each part blocks a specific heat escape: (1) Glass and the plastic/cork stopper are poor conductors, stopping heat from creeping through the walls or lid. (2) The airless vacuum gap has no air molecules to carry heat across by conduction or convection currents. (3) The shiny silver mirror lining bounces invisible infrared heat rays right back inside.",
+          "analogy": "Three locks on one door: glass/stopper stops heat from crawling through solids, the empty vacuum stops air currents from carrying heat across, and the silver mirror bounces radiant heat waves back.",
+          "example": "If asked 'Why does a vacuum flask keep cold drinks cold too?', use the exact same explanation in reverse: the vacuum blocks outside heat from conducting/convecting in, and the outer mirror coating reflects outside infrared heat away."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Maintains beverage, food, or cryogenic laboratory liquid temperatures for hours without external electrical heating or refrigeration.",
+          "plain": "Keeps drinks piping hot or ice-cold all day with zero batteries or electricity.",
+          "analogy": "Passive thermal armor powered purely by physics.",
+          "example": "Exam Sketch Checklist: Cross-section showing Outer Casing → Rubber Base Cushion → Outer Glass Wall → Vacuum Space (labeled 'Vacuum') → Silver Reflective Lining → Inner Glass Wall → Insulating Stopper."
+        }
+      ]
+    },
+    {
+      "id": "tech_smoke_detector",
+      "title": "Smoke Detector",
+      "frequency": "Frequent · 3/7 yrs",
+      "categoryLabel": "Optical & Ionization Sensing · 2019, 2021, 2023",
+      "subtitle": "Detecting airborne combustion particles via 90-degree infrared light scattering (or air ionization).",
+      "prerequisites": ["light scattering", "photodiode", "ionization"],
+      "steps": [
+        {
+          "label": "Function & Two Main Types",
+          "exam": "An early-warning safety device that detects airborne combustion particles (smoke) and triggers an audible or electrical alarm before a fire spreads. The two principal types are: (1) Photoelectric Smoke Detectors (optical [[light scattering]], best for slow smoldering fires with large smoke particles); and (2) Ionization Smoke Detectors (radioactive [[ionization]] chamber, sensitive to fast-flaming fires with tiny invisible particles).",
+          "plain": "A smoke detector senses invisible or visible smoke particles in the air and sounds a loud buzzer early. Photoelectric types shine a light beam and watch for smoke scattering it; Ionization types sense when tiny flame particles disrupt a tiny electric current in air.",
+          "analogy": "Photoelectric detectors work like seeing dust motes light up when a sunbeam crosses a dark room; Ionization detectors work like noticing static electricity drop when smoke enters the air.",
+          "example": "Exam comparison favorite: Photoelectric = best for smoldering furniture/bedding fires (large visible smoke particles); Ionization = best for fast flaming fires (tiny invisible particles)."
+        },
+        {
+          "label": "Main Components (Photoelectric Type)",
+          "exam": "A photoelectric smoke detector comprises: (1) a slotted Enclosure Cover and fine Insect Screen; (2) a dark, light-trapping Sensing Chamber; (3) an Infrared LED Light Source; (4) a [[photodiode]] Light Sensor positioned at a 90-degree offset angle out of direct line-of-sight; (5) a Signal Processing Control Unit; and (6) a Piezoelectric Alarm Horn powered by a 9V battery or DC supply.",
+          "plain": "Six core parts: a vented plastic cover with a fine bug mesh, a pitch-black inner chamber, an infrared LED light emitter, a light sensor placed around a 90-degree corner so the light normally misses it, a microchip controller, and a loud piezo buzzer powered by a 9V battery.",
+          "analogy": "A dark L-shaped hallway with a flashlight pointing straight down one hall and a light sensor hiding around the corner — in clean air, the sensor sees total darkness.",
+          "example": "Why is the photodiode placed at 90 degrees (around a corner) rather than facing the LED? Because if it faced the LED, light would hit it constantly in clean air; offset at 90 degrees, it only sees light when smoke bounces the beam around the corner."
+        },
+        {
+          "label": "Operation Principle",
+          "exam": "In clean air, the infrared LED pulses a beam straight across the dark sensing chamber into a light trap without striking the offset [[photodiode]]. When smoke enters through the cover vents and insect screen, airborne particles cause [[light scattering]], deflecting infrared light onto the 90-degree [[photodiode]]. The photodiode converts this light into an electrical current; once it exceeds the control unit's threshold, the piezo horn emits a continuous high-decibel alarm.",
+          "plain": "Normally, the LED shines straight across the dark chamber and misses the sensor completely. When smoke drifts inside, the smoke particles scatter the light beam sideways onto the sensor. The sensor turns that light into an electrical signal, and once it crosses the alarm limit, the microchip triggers the loud horn.",
+          "analogy": "Shining a laser pointer across a dark room: you don't see the beam until someone blows chalk dust into its path and scatters the light toward your eyes.",
+          "example": "Also mention why an insect screen is included: a tiny spider or dust bunny inside the chamber would scatter the LED beam just like smoke and trigger false alarms."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Provides crucial early warning during slow smoldering fires before lethal toxic gases accumulate, resists false alarms from cooking steam compared to ionization units, and contains no radioactive source.",
+          "plain": "Gives earlier warning on smoldering household fires, triggers fewer false cooking alarms, and uses no radioactive material.",
+          "analogy": "An optical watchman that spots smoke long before flames break out.",
+          "example": "Exam Sketch Checklist: Draw a dark L-shaped or baffled Sensing Chamber with Vents + Insect Screen, Infrared LED pointing straight into a Light Trap, Photodiode placed at 90° offset, connected to Control Chip → Piezo Horn + Battery."
+        }
+      ]
+    },
+    {
+      "id": "tech_4stroke_engine",
+      "title": "4-Stroke Internal Combustion Engine",
+      "frequency": "Core · 1/7 yrs",
+      "categoryLabel": "Thermodynamics & Mechanics · 2023 (2-Stroke in 2024)",
+      "subtitle": "Converting fuel combustion into rotational torque through Intake, Compression, Power, and Exhaust.",
+      "prerequisites": ["crankshaft", "reciprocating motion"],
+      "steps": [
+        {
+          "label": "Function & Problem Solved",
+          "exam": "An internal combustion apparatus that converts chemical energy from fuel into mechanical rotational torque via four distinct piston strokes — Intake, Compression, Power, and Exhaust — across two full revolutions (720°) of the [[crankshaft]]. Widely used in motorcars and motorcycles for high torque and fuel efficiency.",
+          "plain": "A 4-stroke engine burns air and fuel inside a sealed metal cylinder to push a piston down, turning a crankshaft that spins the car's wheels — repeating a four-step cycle: Suck, Squeeze, Bang, Blow.",
+          "analogy": "Think of a bicycle rider's leg pushing a pedal down once every two full spins of the chainwheel — one strong downward push keeps the wheel spinning smoothly through the other three steps.",
+          "example": "Crucial exam number: 1 complete 4-stroke cycle = 4 piston strokes = 2 full crankshaft revolutions (720 degrees), and ONLY 1 stroke (the Power stroke) produces useful work."
+        },
+        {
+          "label": "Main Components",
+          "exam": "A standard 4-stroke cylinder assembly comprises: (1) a heat-resistant Cylinder chamber; (2) a sliding cylindrical Piston; (3) a Connecting Rod linking the piston to (4) an offset [[crankshaft]]; (5) an Intake Valve and an Exhaust Valve; and (6) a Spark Plug mounted at the cylinder head.",
+          "plain": "Seven essential parts: a strong metal cylinder tube, a tight-fitting sliding piston inside it, a connecting rod, an offset crankshaft at the bottom, two timed gates at the top (intake valve and exhaust valve), and a spark plug.",
+          "analogy": "A heavy-duty metal syringe (cylinder and piston) linked to a bicycle crank arm (connecting rod and crankshaft) with two trapdoors and a lighter at the top.",
+          "example": "Note the difference for diesel 4-stroke engines if asked: diesel engines have no spark plug — they compress air so tightly that high temperature spontaneously ignites injected fuel."
+        },
+        {
+          "label": "Operation Principle (The 4 Strokes)",
+          "exam": "1. Intake Stroke: Piston moves down; intake valve opens (exhaust closed), drawing in air-fuel mixture. 2. Compression Stroke: Both valves close; piston moves up, compressing the mixture to raise pressure and temperature. 3. Power Stroke: Spark plug ignites the compressed mixture; expanding gases force the piston downward (the sole power-producing stroke). 4. Exhaust Stroke: Exhaust valve opens (intake closed); piston moves up to expel burnt gases.",
+          "plain": "Step 1 (Intake): Piston drops, intake valve opens, and fresh air-fuel mixture is drawn in. Step 2 (Compression): Both valves shut and the piston rises, squeezing the mixture tight. Step 3 (Power): Spark plug fires a spark; the explosion blasts the piston down to turn the crankshaft. Step 4 (Exhaust): Exhaust valve opens and the rising piston pushes burnt fumes out.",
+          "analogy": "Easy memory hook — 'Suck, Squeeze, Bang, Blow': breathe air-fuel in, squeeze it tight, ignite it for power, and breathe exhaust out.",
+          "example": "For every stroke in an exam answer, state 3 things clearly: (a) piston direction (up/down), (b) which valve is open or closed, and (c) what happens to the gas."
+        },
+        {
+          "label": "Practical Advantages & Exam Sketch",
+          "exam": "Compared to 2-stroke engines, a 4-stroke engine provides superior fuel efficiency, cleaner exhaust emissions (no oil mixed into fuel), higher low-end torque, and greater durability.",
+          "plain": "Burns fuel much more cleanly and efficiently than a 2-stroke engine, lasts longer, and produces stronger pulling torque.",
+          "analogy": "A dedicated, clean-burning workhorse compared to a smoky, high-revving 2-stroke moped.",
+          "example": "Exam Sketch Checklist: Draw Cylinder walls, Spark Plug at top center, Intake Valve (left) & Exhaust Valve (right), Piston with Piston Rings, Connecting Rod, and Crankshaft at bottom."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc_tech_fs1",
+      "front": "At what typical temperature range does a standard fire sprinkler glass bulb burst?",
+      "back": "57°C to 75°C (expanding glycerin-based liquid fractures the glass bulb and releases the orifice plug).",
+      "cite": "Paper A · Fire Sprinkler",
+      "frequency": "5/7 yrs"
+    },
+    {
+      "id": "fc_tech_fs2",
+      "front": "What is the function of the toothed deflector plate at the bottom of a fire sprinkler?",
+      "back": "It breaks the pressurized water stream into a wide, uniform spray of droplets over the fire area.",
+      "cite": "Paper A · Fire Sprinkler",
+      "frequency": "5/7 yrs"
+    },
+    {
+      "id": "fc_tech_bp1",
+      "front": "What physical force causes the tiny ball of a ballpoint pen to rotate when writing?",
+      "back": "Rolling friction between the ball and the paper surface.",
+      "cite": "Paper A · Ballpoint Pen",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_bp2",
+      "front": "How does a ballpoint pen prevent ink from leaking or drying out when idle?",
+      "back": "It uses thick viscous oil-based ink and a precision near-seal between the ball and socket that blocks air entry.",
+      "cite": "Paper A · Ballpoint Pen",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_hc1",
+      "front": "What component acts as the electronic 'brain' of a hybrid car?",
+      "back": "The Power Control Unit (PCU), which manages energy flow between the traction battery, electric motor, and ICE.",
+      "cite": "Paper A · Hybrid Car",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_hc2",
+      "front": "How does regenerative braking recharge a hybrid car's traction battery?",
+      "back": "During deceleration or braking, the electric traction motor reverses into a generator, converting kinetic energy into electricity.",
+      "cite": "Paper A · Hybrid Car",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_mw1",
+      "front": "What component generates microwaves in a microwave oven, and at what standard frequency?",
+      "back": "The magnetron, generating electromagnetic waves at 2.45 GHz.",
+      "cite": "Paper A · Microwave Oven",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_mw2",
+      "front": "How do 2.45 GHz microwaves actually generate heat inside food?",
+      "back": "They cause polar water molecules to twist/oscillate rapidly in the alternating field, creating molecular friction heat (1–5 cm deep).",
+      "cite": "Paper A · Microwave Oven",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_rfid1",
+      "front": "How is a passive RFID tag powered without an internal battery?",
+      "back": "Radio waves emitted by the RFID reader induce an electric current in the tag's coiled antenna via electromagnetic induction.",
+      "cite": "Paper A · RFID",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_rfid2",
+      "front": "Name two key advantages of RFID over traditional printed optical barcodes.",
+      "back": "No direct optical line-of-sight is required (reads through packaging), and multiple tags can be scanned simultaneously.",
+      "cite": "Paper A · RFID",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_sc1",
+      "front": "In a silicon solar cell, what elements are used to dope the n-type and p-type layers?",
+      "back": "n-type: Phosphorus (Group 5, extra electrons). p-type: Boron (Group 3, extra positive holes).",
+      "cite": "Paper A · Solar Cell",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_sc2",
+      "front": "What separates freed electrons from holes inside a solar cell when sunlight strikes?",
+      "back": "The built-in electric field across the depletion layer at the p-n junction.",
+      "cite": "Paper A · Solar Cell",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_vc1",
+      "front": "How does a vacuum cleaner draw dust into its intake nozzle?",
+      "back": "A motor-driven impeller expels air out the exhaust to create an internal partial vacuum; higher outside atmospheric pressure pushes air and dust in.",
+      "cite": "Paper A · Vacuum Cleaner",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_vc2",
+      "front": "What is the role of the porous dust bag vs. the fine filter in a vacuum cleaner?",
+      "back": "The porous dust bag acts as primary separator for heavier debris, while the fine filter traps microscopic dust and allergens before exhaust.",
+      "cite": "Paper A · Vacuum Cleaner",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_wt1",
+      "front": "List the mechanical power-train sequence inside a wind turbine from wind to electricity.",
+      "back": "Rotor Blades → Hub → Low-Speed Shaft → Step-Up Gearbox → High-Speed Shaft → Generator.",
+      "cite": "Paper A · Wind Turbine",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_wt2",
+      "front": "Why does a horizontal-axis wind turbine require a gearbox between the rotor shaft and generator?",
+      "back": "To step up the slow rotational speed of the large rotor blades to the high RPM required by the generator for efficient electromagnetic induction.",
+      "cite": "Paper A · Wind Turbine",
+      "frequency": "4/7 yrs"
+    },
+    {
+      "id": "fc_tech_vf1",
+      "front": "How does a vacuum flask block all three modes of heat transfer?",
+      "back": "Conduction: glass walls & stopper. Convection: airless evacuated vacuum gap. Radiation: reflective silver mirror coatings on the glass walls.",
+      "cite": "Paper A · Vacuum Flask",
+      "frequency": "3/7 yrs"
+    },
+    {
+      "id": "fc_tech_vf2",
+      "front": "Why is a rubber cushion placed between the outer casing and inner glass liner of a vacuum flask?",
+      "back": "To absorb mechanical shocks and hold the double-walled glass liner centered without creating a heat-conducting bridge.",
+      "cite": "Paper A · Vacuum Flask",
+      "frequency": "3/7 yrs"
+    },
+    {
+      "id": "fc_tech_sd1",
+      "front": "Why is the photodiode placed at a 90-degree offset angle inside a photoelectric smoke detector?",
+      "back": "So the infrared LED beam misses it in clean air; light only strikes the photodiode when smoke particles enter and scatter the beam.",
+      "cite": "Paper A · Smoke Detector",
+      "frequency": "3/7 yrs"
+    },
+    {
+      "id": "fc_tech_sd2",
+      "front": "Which type of fire is best detected by a photoelectric smoke detector vs. an ionization detector?",
+      "back": "Photoelectric: slow smoldering fires (large visible particles). Ionization: fast-flaming fires (small invisible particles).",
+      "cite": "Paper A · Smoke Detector",
+      "frequency": "3/7 yrs"
+    },
+    {
+      "id": "fc_tech_4s1",
+      "front": "Name the 4 strokes of a 4-stroke engine in order, and identify which stroke produces useful power.",
+      "back": "1. Intake, 2. Compression, 3. Power, 4. Exhaust. Only the Power stroke produces useful mechanical work.",
+      "cite": "Paper A · 4-Stroke Engine",
+      "frequency": "1/7 yrs"
+    },
+    {
+      "id": "fc_tech_4s2",
+      "front": "How many degrees does the crankshaft rotate during one complete 4-stroke engine cycle?",
+      "back": "720 degrees (two complete revolutions of the crankshaft).",
+      "cite": "Paper A · 4-Stroke Engine",
+      "frequency": "1/7 yrs"
+    }
+  ],
+  "redpen": [],
+  "sandbox": [
+    {
+      "id": "sb_tech_sprinkler",
+      "title": "Fire Sprinkler — Components & Activation Mechanism",
+      "frequency": "High Yield · 5/7 yrs",
+      "targetMinutes": 12,
+      "prompt": "Describe the main components and operating principle of an automatic fire sprinkler head. Explain how it remains sealed under normal conditions and how it activates during a fire.",
+      "anchors": [
+        { "label": "Pressurized water pipe / orifice", "keywords": ["orifice", "pressurised", "pressurized", "pipe"] },
+        { "label": "Sealing cap / plug assembly", "keywords": ["cap", "plug", "sealing"] },
+        { "label": "Glass bulb (glycerin) / fusible link", "keywords": ["bulb", "glycerin", "glycerine", "fusible"] },
+        { "label": "Activation temp (57°C–75°C)", "keywords": ["57", "68", "75", "expand", "shatter", "break", "melt"] },
+        { "label": "Deflector spray pattern", "keywords": ["deflector", "spray", "droplet"] }
+      ],
+      "rubric": [
+        "Identifies the super-system (connected to a pressurized water pipe network) and main components: frame, orifice, sealing cap/plug, heat-sensitive element, and deflector.",
+        "Explains that under normal conditions the sealing cap is held tightly against the orifice by the glass bulb or fusible link.",
+        "Explains that rising heat from a fire raises the bulb temperature to ~57°C–75°C, expanding the glycerin liquid and fracturing the glass bulb.",
+        "Explains that releasing the cap allows pressurized water to discharge through the orifice and strike the deflector plate.",
+        "Notes that the deflector disperses water into a uniform droplet spray over the fire zone while leaving unheated sprinklers closed."
+      ]
+    },
+    {
+      "id": "sb_tech_ballpoint",
+      "title": "Ballpoint Pen — Ink Delivery & Near-Seal Mechanism",
+      "frequency": "High Yield · 4/7 yrs",
+      "targetMinutes": 12,
+      "prompt": "Explain the main components and operation principle of a ballpoint pen. In your answer, describe how ink is transferred onto paper and how the design prevents ink leakage and drying.",
+      "anchors": [
+        { "label": "Ink reservoir / tube", "keywords": ["reservoir", "tube", "cartridge"] },
+        { "label": "Viscous / oil-based ink", "keywords": ["viscous", "oil-based", "oil based", "thick ink"] },
+        { "label": "Ball-and-socket / tungsten carbide", "keywords": ["socket", "tungsten", "metal ball", "rotating ball", "sphere"] },
+        { "label": "Gravity & capillary action", "keywords": ["gravity", "capillary"] },
+        { "label": "Rolling friction", "keywords": ["friction", "rotat", "spin"] },
+        { "label": "Near-seal (prevents drying/leaking)", "keywords": ["seal", "air", "leak", "dry"] }
+      ],
+      "rubric": [
+        "Identifies the core components: narrow ink reservoir, viscous oil-based ink, metal tip housing (socket), and tiny hard rotating ball (e.g. tungsten carbide).",
+        "Explains how gravity and capillary action feed ink downward to the inner surface of the ball.",
+        "Explains that rolling friction against paper rotates the ball, transferring a thin uniform ink film onto the paper.",
+        "Explains that the ball forms a near-seal against the socket when idle, blocking air to prevent drying and stopping ink leakage.",
+        "Mentions at least one key practical advantage (instant drying / smudge resistance / low-cost mass production / durability)."
+      ]
+    },
+    {
+      "id": "sb_tech_microwave",
+      "title": "Microwave Oven — Wave Generation & Dielectric Heating",
+      "frequency": "High Yield · 4/7 yrs",
+      "targetMinutes": 15,
+      "prompt": "With reference to its main components, explain how a microwave oven generates microwaves and heats food rapidly. Include key safety features in your answer.",
+      "anchors": [
+        { "label": "High-voltage transformer / power supply", "keywords": ["transformer", "high-voltage", "high voltage", "step up"] },
+        { "label": "Magnetron (2.45 GHz)", "keywords": ["magnetron", "2.45"] },
+        { "label": "Waveguide & reflective chamber", "keywords": ["waveguide", "chamber", "cavity", "reflect"] },
+        { "label": "Polar water molecules / friction", "keywords": ["water molecule", "polar", "friction", "rotat", "oscillat"] },
+        { "label": "Turntable & door interlock/mesh", "keywords": ["turntable", "interlock", "mesh", "choke"] }
+      ],
+      "rubric": [
+        "Identifies main components: high-voltage power supply, magnetron, waveguide, reflective cooking chamber, turntable, and door with mesh choke and safety interlock.",
+        "Explains that the step-up transformer powers the magnetron to emit microwaves at 2.45 GHz.",
+        "Explains that the waveguide channels microwaves into the reflective metal cavity where they penetrate food (1–5 cm).",
+        "Explains that microwaves cause polar water molecules to oscillate rapidly, generating frictional heat (with deeper heat moving by conduction).",
+        "Mentions uniform heating via the turntable and radiation containment via the perforated metal door screen and safety interlock switch."
+      ]
+    },
+    {
+      "id": "sb_tech_solar",
+      "title": "Solar Cell — Photovoltaic Conversion Across a p-n Junction",
+      "frequency": "High Yield · 4/7 yrs",
+      "targetMinutes": 15,
+      "prompt": "Describe the layered structure of a crystalline silicon solar cell and explain how it converts sunlight into direct current (DC) electricity.",
+      "anchors": [
+        { "label": "Glass & anti-reflective coating", "keywords": ["glass", "anti-reflective", "anti reflective"] },
+        { "label": "n-type & p-type doped silicon", "keywords": ["n-type", "p-type", "phosphorus", "boron", "doping", "doped"] },
+        { "label": "p-n junction / depletion layer", "keywords": ["p-n", "pn junction", "depletion", "electric field"] },
+        { "label": "Photons & electron-hole pairs", "keywords": ["photon", "electron-hole", "electron hole", "detach", "knock"] },
+        { "label": "Top & bottom electrodes / external circuit", "keywords": ["electrode", "contact", "external", "circuit"] }
+      ],
+      "rubric": [
+        "Lists the structural layers: protective glass, anti-reflective coating, top metal grid electrode, n-type silicon (phosphorus-doped), p-n junction, p-type silicon (boron-doped), and bottom electrode.",
+        "Explains that sunlight photons pass through the glass and anti-reflective layer into the silicon.",
+        "Explains that photon energy detaches electron-hole pairs in the depletion layer at the p-n junction.",
+        "Explains that the built-in electric field drives free electrons toward the n-type layer and holes toward the p-type layer.",
+        "Traces the completed circuit: electrons flow out the top electrode through the external load and return to the bottom electrode."
+      ]
+    },
+    {
+      "id": "sb_tech_hybrid",
+      "title": "Hybrid Car — Dual Power Coordination & Regenerative Braking",
+      "frequency": "High Yield · 4/7 yrs",
+      "targetMinutes": 15,
+      "prompt": "Explain the key components of a hybrid car and describe how it operates across low-speed driving, heavy acceleration, and braking to reduce fuel consumption.",
+      "anchors": [
+        { "label": "ICE & Electric Traction Motor", "keywords": ["internal combustion", "ice", "electric motor", "traction motor"] },
+        { "label": "Traction Battery Pack", "keywords": ["battery", "lithium"] },
+        { "label": "Power Control Unit (PCU)", "keywords": ["power control unit", "pcu"] },
+        { "label": "Transmission (e-CVT)", "keywords": ["transmission", "cvt", "e-cvt"] },
+        { "label": "Regenerative braking / generator", "keywords": ["regenerative", "generator", "kinetic"] }
+      ],
+      "rubric": [
+        "Identifies core components: Internal Combustion Engine (ICE), Electric Traction Motor/Generator, Traction Battery Pack, Power Control Unit (PCU), and Transmission (e-CVT).",
+        "Explains Electric Mode (starting/low speed): PCU powers the electric motor from the battery while keeping the ICE off.",
+        "Explains Hybrid/Acceleration Mode: PCU starts the ICE for cruising/recharging and combines both ICE and electric motor torque during heavy acceleration.",
+        "Explains Regenerative Braking Mode: during deceleration, the electric motor reverses as a generator to convert kinetic energy into battery electricity.",
+        "Notes fuel-saving and brake-wear reduction benefits."
+      ]
+    },
+    {
+      "id": "sb_tech_wind",
+      "title": "Wind Turbine — Aerodynamic Capture & Power Train",
+      "frequency": "High Yield · 4/7 yrs",
+      "targetMinutes": 12,
+      "prompt": "Describe the main components of a horizontal-axis wind turbine and trace the energy conversion steps from moving wind to electrical output.",
+      "anchors": [
+        { "label": "Tower & Nacelle", "keywords": ["tower", "nacelle"] },
+        { "label": "Rotor blades & Hub", "keywords": ["blade", "hub", "lift", "aerodynamic"] },
+        { "label": "Drive shaft & Step-up Gearbox", "keywords": ["shaft", "gearbox", "step up", "step-up", "rpm"] },
+        { "label": "Generator & Electromagnetic induction", "keywords": ["generator", "induction", "coil", "magnet"] }
+      ],
+      "rubric": [
+        "Identifies the main components in sequence: Tower, Nacelle, Rotor Blades, Hub, Low-Speed Drive Shaft, Step-Up Gearbox, and Generator.",
+        "Explains that wind flowing over the airfoil rotor blades creates aerodynamic lift and drag, rotating the blades and hub.",
+        "Explains that the hub turns the low-speed shaft into the gearbox, which steps up the rotational speed (RPM).",
+        "Explains that the high-speed shaft spins magnets relative to copper coils inside the generator, inducing electrical current via electromagnetic induction.",
+        "States the complete energy chain: kinetic energy of wind → mechanical rotational energy → electrical energy."
+      ]
+    }
+  ]
+}
