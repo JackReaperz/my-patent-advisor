@@ -1,0 +1,861 @@
+{
+"id": "D_Foreign_IP",
+"title": "D – Foreign IP",
+"viewLabels": {
+"exam": "Lawbook",
+"plain": "Plain English",
+"analogy": "Practical Analogy"
+},
+"glossary": {
+"office of origin": {
+"term": "Office of Origin",
+"def": "The national or regional trademark office (such as MyIPO for Malaysia) where the applicant holds their basic mark and through which an international Madrid application must be filed.",
+"example": "A Malaysian business files its MM2 international application through MyIPO, which certifies and forwards it to WIPO."
+},
+"central attack": {
+"term": "Central Attack (5-Year Dependency)",
+"def": "Under Article 6(3) of the Madrid Protocol, if the home basic application or registration ceases to have effect within 5 years, the entire International Registration is cancelled in all designated countries.",
+"example": "If a competitor successfully invalidates your basic Malaysian trademark in Year 3, your Madrid designations in Japan, EU, and Australia all fall together."
+},
+"transformation": {
+"term": "Transformation (3-Month Safeguard)",
+"def": "A safety mechanism under Article 9quinquies of the Madrid Protocol allowing the owner of a centrally attacked International Registration to convert it into direct national applications within 3 months while keeping the original filing/priority date.",
+"example": "After a central attack cancels your IR, you file direct national applications in key countries within 3 months so you do not lose your original priority date."
+},
+"receiving office": {
+"term": "Receiving Office (RO)",
+"def": "The national/regional patent office (e.g., MyIPO) or WIPO International Bureau where a PCT international application is initially filed for formality checks.",
+"example": "A Malaysian applicant files a single PCT application at MyIPO acting as the Receiving Office."
+},
+"international search report": {
+"term": "International Search Report (ISR) & Written Opinion",
+"def": "A prior-art search report and preliminary non-binding patentability opinion (WO-ISA) issued by the International Searching Authority around Month 16 from the priority date.",
+"example": "Reviewing the ISR at Month 16 helps a client decide whether an invention is strong enough to justify paying national phase fees at Month 30."
+},
+"article 19 amendments": {
+"term": "Article 19 Amendments (PCT Chapter I)",
+"def": "A one-time opportunity after receiving the ISR to amend only the patent claims centrally during the PCT international phase without filing a Chapter II Demand.",
+"example": "Narrowing Claim 1 under Article 19 before Month 18 publication to distinguish over a prior-art document cited in the ISR."
+},
+"euro-pct": {
+"term": "Euro-PCT Regional Phase",
+"def": "Entering the European Patent Office (EPO) regional phase from a PCT application under Rule 159 EPC within 31 months from the earliest priority date.",
+"example": "A granted European patent is not automatically a single unitary right everywhere; post-grant validation and translation steps apply in chosen EPC states."
+},
+"national treatment": {
+"term": "National Treatment (Paris Art. 2)",
+"def": "A core treaty rule requiring each member country to grant foreign nationals of other member states the exact same IP protection and legal remedies as its own citizens.",
+"example": "A Malaysian inventor filing in Germany cannot be charged discriminatory rules or forced to maintain a German domicile just to hold a patent."
+},
+"right of priority": {
+"term": "Right of Priority (Paris Art. 4)",
+"def": "Allows an applicant who files a regular first national application in a Paris member state to file in other member states within 12 months (patents) or 6 months (trademarks/designs) and backdate those filings to the first filing date.",
+"example": "Intervening competitor publications or sales during the 12-month window cannot destroy the novelty of your later foreign filings."
+},
+"independence of rights": {
+"term": "Independence of Patents & Trademarks",
+"def": "Under Paris Art. 4bis (patents) and Art. 6(3) (trademarks), IP rights granted in different countries are legally independent — invalidation or expiry in one country does not automatically terminate rights in another.",
+"example": "If your patent is invalidated by a court in Country A, your corresponding patent in Country B remains valid unless separately challenged there."
+},
+"must-fit": {
+"term": "Must-Fit & Must-Match Exclusions (UK UDR)",
+"def": "Statutory exclusions under the UK CDPA 1988 barring Unregistered Design Right protection for features shaped purely to connect to another article (must-fit) or visually match a larger product (must-match, like spare car panels).",
+"example": "The plug prongs of a charger (must-fit) or a replacement car door panel (must-match) cannot be monopolized under UK UDR."
+},
+"individual character": {
+"term": "Individual Character (UK/EU Designs)",
+"def": "A design eligibility requirement met when the overall impression produced on an informed user differs from the overall impression of any earlier publicly available design.",
+"example": "Even if a new lamp shares individual components with older lamps, it has individual character if its overall visual look stands out to a design-aware buyer."
+},
+"alice two-step test": {
+"term": "Alice Two-Step Test (US Subject Matter Eligibility)",
+"def": "The US Supreme Court framework for business method and software claims: Step 1 asks whether the claim is directed to an abstract idea; Step 2 asks whether the remaining elements add an 'inventive concept' significantly beyond the abstract idea.",
+"example": "Simply saying 'do a known accounting method on a generic computer' fails Alice, whereas improving how computer memory or encryption operates can pass."
+},
+"technical contribution": {
+"term": "Technical Contribution Approach (SG / CN)",
+"def": "An examination standard asking whether a computer-implemented or business-related invention solves a genuine technical problem using technical means to produce a technical effect.",
+"example": "A faster cryptographic payment security protocol qualifies as a technical contribution, whereas a pure loyalty-points discount rule does not."
+},
+"wipo singapore office": {
+"term": "WIPO Singapore Regional Office (WSRO)",
+"def": "WIPO's regional hub established in 2005 in Singapore to serve ASEAN and Asia-Pacific through regional cooperation, technical assistance, IP awareness, capacity building, and promoting PCT/Madrid/Hague.",
+"example": "Works directly with MyIPO and other ASEAN IP offices on examiner training and global filing outreach."
+},
+"budapest treaty": {
+"term": "Budapest Treaty (1977)",
+"def": "A WIPO patent treaty allowing a single deposit of a biological microorganism with an International Depositary Authority (IDA) to satisfy patent disclosure rules across all member states.",
+"example": "Instead of shipping a novel yeast strain to 20 different patent offices, an inventor deposits it once at an approved IDA."
+},
+"pph mottainai": {
+"term": "PPH MOTTAINAI",
+"def": "An upgraded Patent Prosecution Highway model that allows an applicant to request accelerated examination based on a positive work product from ANY participating office, regardless of which office was filed first.",
+"example": "Even if Malaysia was the Office of First Filing, you can use a faster US or Japan allowance to accelerate your Malaysian application under PPH MOTTAINAI."
+},
+"aspec": {
+"term": "ASPEC (ASEAN Patent Examination Co-operation)",
+"def": "A regional patent work-sharing programme across 9 participating ASEAN IP offices using English-language search and examination reports to accelerate local examination without sacrificing national independence.",
+"example": "Submitting a favourable Singapore search/examination report and a claim correspondence table to MyIPO to speed up Malaysian examination."
+},
+"purposive construction": {
+"term": "Catnic Purposive Construction (UK / SG)",
+"def": "Interpreting patent claims as a Person Having Ordinary Skill in the Art (PHOSITA) would read them in light of the description and drawings, distinguishing essential from non-essential integers rather than reading words strictly literally.",
+"example": "Adopted by the Singapore Court of Appeal in Lee Tat Cheng, which rejected a standalone US-style Doctrine of Equivalents."
+},
+"doctrine of equivalents": {
+"term": "Doctrine of Equivalents (US Graver Tank)",
+"def": "A US infringement doctrine holding an accused product liable even without literal infringement if a substituted element performs substantially the same Function, in substantially the same Way, to achieve substantially the same Result (Triple Identity Test).",
+"example": "Prevents copycats from escaping patent infringement merely by making an insubstantial swap of one mechanical part."
+},
+"prosecution history estoppel": {
+"term": "Prosecution History Estoppel (Festo)",
+"def": "A legal limit on the US Doctrine of Equivalents preventing a patentee from recapturing claim scope that was narrowed during prosecution to overcome patentability rejections (subject to Festo's 3 rebuttal grounds).",
+"example": "If you narrowed a claim from 'metal' to 'aluminium' to overcome prior art, you generally cannot later argue that 'steel' infringes as an equivalent."
+},
+"locarno classification": {
+"term": "Locarno Classification",
+"def": "The international WIPO classification system organizing industrial designs by product class (e.g., Class 06 for furnishings, Class 14 for electronics). Under the Hague System, up to 100 designs in the same Locarno class can be filed together.",
+"example": "Filing 12 variations of a chair design in one Hague application because all fall within the same Locarno class."
+},
+"most-favoured-nation": {
+"term": "Most-Favoured-Nation (MFN) Treatment (TRIPS Art. 4)",
+"def": "A WTO TRIPS rule requiring that any IP advantage, favour, or immunity granted by a Member to nationals of one country must be extended immediately and unconditionally to nationals of all other WTO Members.",
+"example": "Prevents bilateral favouritism in IP protection between WTO member states (subject to narrow pre-existing treaty exceptions)."
+},
+"plain packaging": {
+"term": "Australian Tobacco Plain Packaging Dispute",
+"def": "Landmark WTO ruling confirming that trademark rights under TRIPS Art. 16 are negative rights to exclude others (not an affirmative right to use), and that public-health packaging restrictions were justified under Art. 8 and Art. 20.",
+"example": "Frequently tested in Paper D to contrast trademark exclusivity with a government's sovereign right to protect public health."
+},
+"provisional patent application": {
+"term": "US Provisional Patent Application (PPA)",
+"def": "A lower-cost temporary USPTO filing that locks in an early filing date and 'Patent Pending' status without requiring formal patent claims or examination — but must be converted to a non-provisional application within 12 months.",
+"example": "A startup files a PPA before pitching to investors, securing a priority date without starting the 20-year patent term clock."
+},
+"mpia": {
+"term": "Multi-Party Interim Appeal Arbitration Arrangement (MPIA)",
+"def": "An alternative WTO appeal mechanism joined by participating members (including Malaysia) to preserve binding appellate review while the WTO Appellate Body remains vacant.",
+"example": "Mentioning the Appellate Body vacancy and MPIA in a TRIPS enforcement question shows up-to-date practical awareness."
+}
+},
+"topics": \[
+{
+"id": "fip_madrid",
+"title": "01. Madrid System & Protocol (Trademarks)",
+"frequency": "High Yield · Core",
+"categoryLabel": "International Trademarks · WIPO",
+"subtitle": "Centralized multi-country filing, the 5-year Central Attack trap, and 3-month Transformation.",
+"prerequisites": \["office of origin", "central attack", "transformation"\],
+"steps": \[
+{
+"label": "Eligibility, Basic Mark & Filing Process",
+"exam": "Governed by the Madrid Agreement (1891) and Madrid Protocol (1989) administered by WIPO, the Madrid System allows an applicant who is a national, domiciled, or has a real and effective industrial/commercial establishment in a Contracting Party to file a single international application (Form MM2) through their \[\[office of origin\]\] (e.g., MyIPO) based on a home basic application or registration. One language and centralized fees (CHF) are paid to WIPO's International Bureau (IB), which conducts formality examination before each designated office conducts independent substantive examination (18-month provisional refusal window for Malaysia).",
+"plain": "Instead of hiring lawyers in 10 different countries upfront, you start with a home trademark application in Malaysia (your basic mark), then submit one form through MyIPO to WIPO listing the countries you want. WIPO checks formalities, and each chosen country then examines the mark under its own local law.",
+"analogy": "Like checking in your luggage once at KLIA for a multi-country trip: one central counter handles the paperwork, though immigration at each destination still decides whether to stamp you in.",
+"example": "Exam sequence to state clearly: (1) Basic application/registration at Office of Origin → (2) File MM2 through Office of Origin → (3) Office of Origin certifies & forwards to WIPO IB (within 2 months to keep receipt date) → (4) WIPO formality check & International Registration → (5) Substantive exam by each designated country."
+},
+{
+"label": "Central Attack (5-Year Dependency Rule)",
+"exam": "Under Article 6(3) of the Madrid Protocol, an International Registration (IR) remains legally dependent on its home basic application or registration for five (5) years from the IR date. If the basic mark ceases to have effect wholly or partially within those 5 years — through refusal, withdrawal, abandonment, cancellation, invalidation, or revocation — the IR is cancelled by WIPO to the corresponding extent across all designated Contracting Parties (\[\[central attack\]\]). Under Article 6(3)–(4), if attack proceedings commence before Year 5 expires, the IR is still cancelled even if the final decision issues after Year 5.",
+"plain": "For the first 5 years, your international trademark is chained to your home Malaysian trademark. If your home mark fails or gets cancelled during those 5 years, your entire international registration collapses everywhere at once — even if proceedings only finish after Year 5.",
+"analogy": "A house of cards resting on one foundation card: pull out the home trademark during the first 5 years and every foreign designation tumbles with it.",
+"example": "Important nuance for full marks: if the basic mark is only refused for Class 25 (clothing) while surviving in Class 35 (retail), the IR is only cancelled for Class 25 — not completely wiped out."
+},
+{
+"label": "Transformation (3-Month Safeguard)",
+"exam": "To mitigate \[\[central attack\]\], Article 9quinquies provides \[\[transformation\]\]: where an IR is cancelled at the request of the \[\[office of origin\]\] under Article 6(4), the holder may convert the cancelled IR into direct national or regional applications in the designated jurisdictions within three (3) months from the date of cancellation. Transformed applications must cover the same or narrower goods/services and satisfy local filing requirements and fees, but legally retain the original IR date and priority date.",
+"plain": "If a Central Attack kills your international registration, you have a strict 3-month rescue window to re-file directly in each country you still care about. You have to pay local filing fees again, but you keep your original filing and priority date.",
+"analogy": "Emergency lifeboats on a ship: you lose the convenience of one big vessel and pay for separate boats, but you save your original place in line.",
+"example": "Watch the exam trap: Transformation is NOT automatic or free — it only applies to cancellation triggered by the Office of Origin (Art. 6(4)), must be filed within 3 months, and requires paying national fees."
+},
+{
+"label": "Advantages vs. Disadvantages Summary",
+"exam": "Advantages: single application via one \[\[office of origin\]\], one language, one centralized fee payment in CHF, simplified centralized renewals/assignments/name changes, and cost efficiency across multiple Contracting Parties. Disadvantages: 5-year dependency vulnerability to \[\[central attack\]\], independent national examination and provisional refusals (requiring local agents to respond), and scope rigidly restricted to the basic mark.",
+"plain": "Big wins: faster, cheaper upfront, and one dashboard for renewals and address updates. Big catches: the 5-year Central Attack risk, needing local lawyers anyway if a country objects, and you can never claim broader goods than your home basic mark.",
+"analogy": "A bundled travel pass that saves time and money upfront, but if a local border flags an issue, you still need a local guide to clear it.",
+"example": "When advising a Malaysian client with a well-known brand expanding abroad, always weigh Madrid's centralized cost savings against the 5-year dependency risk if their Malaysian basic mark faces opposition."
+}
+\]
+},
+{
+"id": "fip_pct",
+"title": "02. PCT & International Patent Routes",
+"frequency": "High Yield · Core",
+"categoryLabel": "International Patents · WIPO & EPO",
+"subtitle": "Paris vs. PCT timelines, 0–30/31 month milestones, novelty databases, and Euro-PCT entry.",
+"prerequisites": \["receiving office", "international search report", "euro-pct"\],
+"steps": \[
+{
+"label": "Paris Route vs. PCT Route Comparison",
+"exam": "Applicants seeking foreign patent protection choose primarily between the direct Paris Convention route (separate national filings claiming priority strictly within 12 months from the earliest priority date; immediate translation and national fees; no international search) and the PCT (1970) route (a single international application filed within 12 months that defers national/regional phase entry, translations, and local fees until 30 or 31 months from priority, while providing an \[\[international search report\]\] and Written Opinion).",
+"plain": "Use the direct Paris route if you already know the exact 2–3 countries you want and have the budget ready at Month 12. Use the PCT route if you want to buy an extra 18 months (until Month 30/31) to test the market, raise funding, and see a prior-art search report before paying heavy foreign fees.",
+"analogy": "Paris is buying non-refundable plane tickets to each country right away; PCT is paying a modest reservation fee to hold seats in 150+ countries for an extra 18 months while checking the weather forecast.",
+"example": "Always remind the examiner of one golden rule: the PCT does NOT grant an 'international patent'. Actual patent grants are still issued individually by national or regional offices after national phase entry."
+},
+{
+"label": "PCT Procedural Timeline & Art. 19 Amendments",
+"exam": "Key PCT milestones from priority date: Month 0 (first national filing establishes priority) → Month 12 (PCT filing deadline at \[\[receiving office\]\] or WIPO IB) → \~Month 16 (ISA issues \[\[international search report\]\] and Written Opinion, WO-ISA) → Month 18 (WIPO international publication) → Optional Chapter II Demand (IPEA issues International Preliminary Report on Patentability, IPRP) → Month 30/31 (national/regional phase entry). Under \[\[article 19 amendments\]\] (Chapter I), after receiving the ISR the applicant has one opportunity to amend claims only (with a brief statement) without filing a Chapter II Demand.",
+"plain": "Memorize the clock: Month 0 (first filing) → Month 12 (file PCT) → Month 16 (get prior-art search report & opinion) → Month 18 (published globally) → Month 30/31 (enter chosen countries). After Month 16, Article 19 lets you tweak your claims once centrally before publication.",
+"analogy": "A 30-month runway with a midpoint health check at Month 16 — letting you fix weak claims before landing in individual countries.",
+"example": "Contrast Article 19 vs. Article 34: Article 19 (Chapter I) amends CLAIMS ONLY with no Chapter II demand; Article 34 (Chapter II) lets you amend description, claims, and drawings during International Preliminary Examination."
+},
+{
+"label": "Novelty Search Databases & Strategy",
+"exam": "Major publicly available prior-art search databases include: (1) PATENTSCOPE (WIPO — published PCT applications and participating national offices), (2) Espacenet (EPO — worldwide patents, IPC/CPC classification search, and patent families), (3) Google Patents (fast full-text and family searching), (4) USPTO Patent Public Search (US grants and publications), and (5) The Lens (combined patent and scholarly literature). A thorough search identifies essential technical features, tests synonyms, applies IPC/CPC classifications, checks patent families and non-patent literature, verifies publication dates, and reviews claims.",
+"plain": "Before spending money filing globally, search free databases like PATENTSCOPE, Espacenet, Google Patents, USPTO Public Search, and The Lens using both technical keywords and IPC/CPC classification codes — plus academic papers (non-patent literature).",
+"analogy": "Checking both the title and the library shelf code (IPC/CPC) so you don't miss an earlier invention just because the author used a different word for the same gadget.",
+"example": "If asked for a cost-efficient multi-country filing strategy: (1) Run a free prior-art search first → (2) File a home priority application → (3) File PCT at Month 12 → (4) Evaluate ISR at Month 16 → (5) Enter national phase at Month 30/31 only in commercially viable markets."
+},
+{
+"label": "Euro-PCT Regional Phase (EPO)",
+"exam": "To pursue European patent protection via PCT (\[\[euro-pct\]\]), the applicant designates the EPO in the PCT filing and completes EPO regional phase entry under Rule 159 EPC within 31 months from the priority date (filing translation if needed, application documents, filing fee, designation fee, supplementary European search fee, examination request + fee, and 3rd-year renewal fee). Upon EPO substantive grant, a European patent is NOT automatically a single unitary right across every country — post-grant national validation, translation, and renewal steps must still be completed in chosen states.",
+"plain": "Entering Europe from a PCT gives you 31 months (one extra month compared to 30-month countries like Malaysia/US/China). The EPO examines the patent once centrally, but once granted you still validate it in the specific European countries you want.",
+"analogy": "Passing one central European driving test (EPO grant), then registering your licence plate in the specific member countries where you plan to drive.",
+"example": "Checklist of Euro-PCT 31-month requirements for Paper D: (1) Translation (EN/FR/DE), (2) Filing fee, (3) Designation fee, (4) Supplementary EU search fee (if applicable), (5) Examination request & fee, and (6) 3rd-year renewal fee."
+}
+\]
+},
+{
+"id": "fip_paris",
+"title": "03. Paris Convention & Berne Design Overlap",
+"frequency": "High Yield · Core",
+"categoryLabel": "Foundational IP Treaties · WIPO",
+"subtitle": "National Treatment, 12-month Priority Right, Independence of Rights, and Paris vs. Berne for designs.",
+"prerequisites": \["national treatment", "right of priority", "independence of rights"\],
+"steps": \[
+{
+"label": "Pillar 1: National Treatment (Art. 2 & Art. 3)",
+"exam": "Adopted in 1883 to establish a common international framework for industrial property, the Paris Convention rests on three pillars. Under Article 2 (\[\[national treatment\]\]), nationals of any member state enjoy the exact same IP protection, advantages, and legal remedies as domestic nationals, without being required to maintain a domicile or establishment in that country. Under Article 3, nationals of non-member states enjoy the same treatment if they are domiciled or have a real and effective industrial or commercial establishment in a member state.",
+"plain": "Every Paris member country must treat foreign inventors and brand owners from other member countries equally to its own citizens — no unfair extra hoops or local residency demands.",
+"analogy": "Playing on a level pitch: visiting players follow the same rulebook and get the exact same referee protection as home players.",
+"example": "Remember Article 3 for bonus marks: even a citizen of a non-Paris country can claim Paris benefits if they live or run a genuine business inside a Paris member country."
+},
+{
+"label": "Pillar 2: Right of Priority (Art. 4)",
+"exam": "Under Article 4 (\[\[right of priority\]\]), an applicant who files a regular first national application in a Paris member state may file subsequent applications in other member states within 12 months (patents and utility models) or 6 months (industrial designs and trademarks), declaring the original country and filing date. The subsequent filing is treated as if filed on the first filing date, so intervening disclosures, sales, uses, or competitor filings cannot invalidate it — though third-party rights acquired BEFORE the priority date are preserved. Certified copies and translations may be required within 3 months.",
+"plain": "Once you file in one Paris country, you get a 12-month window (patents) or 6-month window (trademarks/designs) to file abroad and backdate those applications to Day 1. Anything published or sold by competitors during that window cannot ruin your application.",
+"analogy": "Planting a timestamped flag on Day 1 that holds your place across all 170+ Paris countries for up to a year.",
+"example": "Exam distinction: Priority protects against events AFTER your priority date, but never wipes out prior-user rights that a third party lawfully acquired BEFORE your first filing date."
+},
+{
+"label": "Pillar 3: Independence of Rights (Art. 4bis & Art. 6(3))",
+"exam": "Reflecting territoriality, \[\[independence of rights\]\] governs both patents and trademarks. Under Article 4bis, patents applied for in different member states are independent as to grounds for nullity, forfeiture, and duration — invalidation or expiry in one country does not automatically invalidate the patent elsewhere. Under Article 6(3), each country sets its own trademark registration rules; a mark cannot be refused or invalidated solely because it was not filed, registered, or renewed in its country of origin.",
+"plain": "IP rights are strictly territorial. Losing a patent court case in the UK does not automatically cancel your Malaysian patent, and letting a trademark lapse in one country does not cancel your independent national registrations elsewhere.",
+"analogy": "Separate watertight compartments in a ship: a leak in one country's registration does not flood your independent registrations in other countries.",
+"example": "Contrast this directly with Madrid Protocol's 5-year Central Attack: direct Paris national filings are independent from Day 1, whereas Madrid IRs remain dependent on the home mark for 5 years."
+},
+{
+"label": "Design Protection: Paris Art. 5quinquies vs. Berne Art. 2(7)",
+"exam": "Both Paris and Berne address industrial designs from different angles. Paris Convention Article 5quinquies expressly obligates all member states to protect industrial designs, leaving exact mechanisms to domestic industrial design statutes. Berne Convention Article 2(7) covers works of applied art and industrial designs within the copyright framework: each country decides its own extent of protection, and if a work is protected solely as an industrial design in its country of origin, another Berne country generally provides only special design protection — unless it has no special design law, in which case it must protect the work as an artistic copyright work.",
+"plain": "Paris forces every member country to protect industrial designs under design law. Berne handles overlapping 'applied art' (artistic objects like designer lamps) through copyright law, using a reciprocity rule so countries decide whether to give design protection, copyright, or both.",
+"analogy": "Paris is the industrial-design doorway; Berne is the copyright doorway — and Article 2(7) acts as the traffic controller where artistic design crosses both thresholds.",
+"example": "Quick exam table: Paris (Art. 5quinquies) = Industrial property framework, mandatory ID protection via national design law. Berne (Art. 2(7)) = Copyright framework, discretionary overlap between special design law and artistic copyright."
+}
+\]
+},
+{
+"id": "fip_uk_eu_id",
+"title": "04. UK & EU Industrial Design Regimes",
+"frequency": "High Yield · Core",
+"categoryLabel": "Comparative Design Law · UK & EU",
+"subtitle": "UK Registered Design, UK UDR vs. Copyright, EU RCD vs. UCD, and applied product scenarios.",
+"prerequisites": \["must-fit", "individual character"\],
+"steps": \[
+{
+"label": "UK Registered Design vs. UK UDR",
+"exam": "Under the Registered Designs Act 1949, a UK Registered Design (filed at UKIPO) protects the 2D or 3D appearance of a product (shape, configuration, lines, contours, ornamentation, texture, materials) provided it has novelty and \[\[individual character\]\], lasting up to 25 years (5-year renewable blocks). By contrast, UK Unregistered Design Right (UK UDR) under the Copyright, Designs and Patents Act 1988 (CDPA) arises automatically without registration to protect original 3D shape/configuration only — expressly excluding 2D surface decoration, \[\[must-fit\]\], and must-match features — lasting 15 years from creation or 10 years from first commercial sale (whichever ends earlier).",
+"plain": "UK Registered Design requires registration, covers both 2D patterns and 3D shapes, and lasts up to 25 years. UK Unregistered Design Right is free and automatic, but ONLY covers 3D shapes (no 2D wallpaper patterns, no mechanical connector parts), and lasts 10 to 15 years.",
+"analogy": "Registered Design is a formal 25-year deed covering both the sculpture and its painted pattern; UK UDR is an automatic 10–15 year shield covering only the 3D sculpture itself.",
+"example": "Watch the exact UK UDR duration rule: 15 years from the end of the calendar year first recorded/made, OR if sold/hired within the first 5 years, 10 years from the end of the calendar year of first sale."
+},
+{
+"label": "UK UDR vs. UK Copyright",
+"exam": "While both UK UDR and UK Copyright under the CDPA 1988 arise automatically without registration and protect primarily against copying, they differ sharply in scope and duration. UK Copyright protects qualifying original 2D and 3D artistic works (including 2D surface patterns) for the author's life plus 70 years. UK UDR protects original 3D shape/configuration only (excluding 2D surface decoration, \[\[must-fit\]\], and must-match features) for a much shorter 10/15-year term.",
+"plain": "Copyright lasts life + 70 years and covers 2D artwork/patterns. UK UDR lasts only 10–15 years, covers 3D product shapes, and refuses to protect 2D surface patterns or spare-part shapes.",
+"analogy": "Copyright is for the artist's long-term painting on the wall; UK UDR is for the industrial product's 3D physical shell.",
+"example": "Never say UK UDR protects 2D patterns — examiners specifically test whether you spot that 2D surface decoration is excluded from UK UDR and falls under Copyright or Registered Design instead."
+},
+{
+"label": "EU Registered (RCD) vs. Unregistered (UCD)",
+"exam": "Under the EU Community Design Regulation, both Registered Community Designs (RCD / Registered EU Design) and Unregistered Community Designs (UCD) cover 2D and 3D product appearance across all EU Member States and require novelty plus \[\[individual character\]\]. An RCD (filed with EUIPO with Locarno classification) lasts up to 25 years (5-year renewals) and grants an exclusive monopoly right even against independent creation. A UCD arises automatically upon first qualifying public disclosure in the EU, lasts a non-renewable 3 years, and protects strictly against intentional copying.",
+"plain": "EU RCD = register with EUIPO, lasts up to 25 years, stops even coincidental copycats. EU UCD = automatic upon launching in the EU, lasts only 3 years (no renewal), and only stops deliberate copying — popular for fast-fashion seasons.",
+"analogy": "RCD is a 25-year iron lock across all EU countries; UCD is a 3-year temporary anti-copying badge ideal for short-lived seasonal fashion.",
+"example": "Key distinction between UK UDR and EU UCD: UK UDR covers 3D only for 10/15 years; EU UCD covers BOTH 2D and 3D, but only for 3 years from first EU public disclosure."
+},
+{
+"label": "Applied Exam Scenarios (Vase, Wallpaper, Store Layout)",
+"exam": "Applying UK/EU design law to classic past-year scenarios: (a) Glass Vase: 3D product shape — protected automatically by UK UDR (10/15 yrs) and registrable as a UK Registered Design or EU RCD (up to 25 yrs if novel and of \[\[individual character\]\]). (b) Wallpaper: 2D surface decoration — expressly EXCLUDED from UK UDR, but protected automatically by Copyright (life + 70 yrs) and UCD (3 yrs in EU), and registrable as a UK Registered Design or EU RCD. (c) Apple Store Layout: spatial/interior arrangement — eligible as a Registered Design (UK RD / EU RCD) where clearly represented and possessing \[\[individual character\]\].",
+"plain": "Quick exam cheat-sheet: Glass Vase = 3D shape (UK UDR + Registered Design). Wallpaper = 2D pattern (NO UK UDR — use Copyright or Registered Design). Apple Store Layout = Registered Design (and potentially 3D trade mark).",
+"analogy": "Sort every exam item by one fast question first: 'Is it a 3D shape, a 2D surface pattern, or a spatial layout?' That instantly tells you whether UK UDR applies.",
+"example": "In a 10-mark scenario question on these 3 items, dedicate a short structured paragraph to each item stating: (1) Nature of feature (2D vs 3D), (2) Applicable right(s), and (3) Any statutory exclusion."
+}
+\]
+},
+{
+"id": "fip_business_methods",
+"title": "05. Business Method Patentability (US, MY, SG, CN)",
+"frequency": "High Yield · Core",
+"categoryLabel": "Comparative Patentability · 4 Jurisdictions",
+"subtitle": "US Alice 2-step test vs. Malaysia s. 13(1)(c), China technical solution, and Singapore technical contribution.",
+"prerequisites": \["alice two-step test", "technical contribution"\],
+"steps": \[
+{
+"label": "United States: Permissive + Alice Two-Step Test",
+"exam": "The United States does not categorically exclude business methods from patentability. However, under the US Supreme Court's \[\[alice two-step test\]\] (Alice Corp. v. CLS Bank), claims face strict subject-matter eligibility scrutiny: Step 1 asks whether the claim is directed to an abstract idea (such as a fundamental economic practice or hedging method); Step 2 asks whether the additional claim elements supply an 'inventive concept' that transforms the nature of the claim into patent-eligible subject matter (e.g., a concrete improvement in computer functionality or an unconventional arrangement of technical components).",
+"plain": "The US allows business method patents in principle, but the Alice test blocks anything that is just a normal business idea slapped onto a generic computer. To pass, the claim must genuinely improve how the computer or technology itself works.",
+"analogy": "You cannot patent 'keeping a ledger on an iPad', but you may patent a clever new encryption architecture that makes the iPad process ledger transactions securely with half the memory.",
+"example": "Exam-ready US conclusion: Relatively permissive compared to Malaysia because there is no blanket statutory ban, yet practically strict after Alice against purely abstract commercial rules."
+},
+{
+"label": "Malaysia: Section 13(1)(c) Express Prohibition",
+"exam": "In Malaysia, Section 13(1)(c) of the Patents Act 1983 expressly excludes 'schemes, rules or methods for doing business, performing purely mental acts or playing games' from patentability. Nevertheless, a distinct technological invention that happens to be applied in a business context (such as a technical system improving cryptographic security during electronic payments) may still be patentable if the claimed subject matter is technical rather than the underlying commercial rule.",
+"plain": "Malaysia has a clear statutory 'No' to pure business methods under Section 13(1)(c). However, if the invention is actually a genuine technical device or security architecture used in business, it can still be patented.",
+"analogy": "You cannot patent a loyalty-discount rule, but you can patent a novel tamper-proof contactless card reader used to process it.",
+"example": "Always cite Section 13(1)(c) Patents Act 1983 explicitly when comparing Malaysia with the US."
+},
+{
+"label": "China & Singapore: Technical Character Standards",
+"exam": "China prohibits rules and methods for mental activities, defining a patentable invention as a technical solution to a technical problem. A business-method invention in China may qualify only if it incorporates genuine technical features using technical means to solve a technical problem and produce a technical effect. Singapore has no express statutory exclusion for business methods, but applies the \[\[technical contribution\]\] approach for computer-implemented inventions — requiring that the claimed invention solve a technical problem, produce a technical effect beyond a mere commercial arrangement, and satisfy novelty, inventive step, and industrial applicability.",
+"plain": "Both China and Singapore ask the same core question: 'Does this solve a real engineering/technical problem with a technical effect?' China excludes pure mental rules by statute; Singapore has no explicit ban but filters out pure business ideas via its technical-contribution test.",
+"analogy": "Both offices look past the business wrapper to see if there is genuine engineering machinery ticking inside.",
+"example": "4-Jurisdiction Quick Table: US = Alice 2-step test (no blanket ban); MY = s. 13(1)(c) express exclusion; CN = mental activity ban + technical solution test; SG = no express ban + technical-contribution approach."
+},
+{
+"label": "US Patent Filing Procedure (USPTO)",
+"exam": "To file a business-method or technical patent in the US, a Malaysian client follows these stages: (1) Conduct prior-art search; (2) Choose direct US filing (Paris priority within 12 months, or US Provisional Patent Application first) or PCT national phase entry (30 months); (3) Prepare specification, claims, abstract, drawings, and oath/declaration; (4) File with USPTO (ensuring Malaysian Section 23A foreign-filing security clearance if resident); (5) Formal examination and 18-month publication; (6) Substantive examination (including Alice eligibility); (7) Respond to Office Actions; and (8) Pay issue fee for grant.",
+"plain": "Search prior art → choose direct US or PCT route → get Malaysian Section 23A clearance if filing abroad first → file at USPTO → pass formality and Alice/substantive examination → reply to any Office Actions → pay issue fee for grant.",
+"analogy": "A standard 8-step licensing pipeline where the biggest extra checkpoint in the US is clearing the Alice eligibility gate during substantive exam.",
+"example": "Bonus practical point for a Malaysian client filing directly in the US: mention Section 23A Patents Act 1983 (Malaysian residents must file in Malaysia first and wait 2 months, OR obtain written security clearance from MyIPO before filing abroad)."
+}
+\]
+},
+{
+"id": "fip_wipo",
+"title": "06. WIPO Functions, Treaties & Singapore Office",
+"frequency": "Frequent · Core",
+"categoryLabel": "Global IP Governance · WIPO",
+"subtitle": "WIPO's 5 core functions, 3 treaty categories, 26 administered treaties, and the Singapore Regional Office.",
+"prerequisites": \["wipo singapore office", "budapest treaty"\],
+"steps": \[
+{
+"label": "WIPO Establishment & 5 Core Functions",
+"exam": "Established by the WIPO Convention 1967 and headquartered in Geneva, Switzerland, the World Intellectual Property Organization (WIPO) is a specialized UN agency dedicated to promoting IP protection and harmonizing international IP standards worldwide. Its core functions are: (1) Administering 26 international IP treaties; (2) Operating centralized global filing systems (PCT, Madrid, Hague) to reduce administrative burden and cost; (3) Providing Alternative Dispute Resolution via the WIPO Arbitration & Mediation Center; (4) Maintaining global IP databases and information tools (e.g., PATENTSCOPE, Global Brand Database); and (5) Delivering technical assistance and capacity building.",
+"plain": "WIPO is the UN's global IP headquarters in Geneva (created in 1967). It runs 26 treaties, operates the big international filing systems (PCT, Madrid, Hague), hosts an IP arbitration/mediation center, maintains free global patent/trademark databases, and trains developing IP offices.",
+"analogy": "The global air-traffic control hub for intellectual property — coordinating shared rules, booking systems, dispute resolution, and training across 190+ countries.",
+"example": "Memorize the 5 core WIPO services in one list: Treaties · Global Filing Systems · ADR Center · Global Databases · Technical Assistance."
+},
+{
+"label": "Three Categories of WIPO-Administered Treaties",
+"exam": "WIPO's 26 treaties fall into three functional categories: (1) IP Protection Treaties — setting international minimum substantive standards (e.g., Paris Convention for industrial property; Berne Convention for copyright); (2) Global Protection System Treaties — providing centralized international filing mechanisms (e.g., PCT for patents; Madrid System for trademarks; Hague Agreement for designs; \[\[budapest treaty\]\] for microorganism deposits); and (3) Classification Treaties — organizing IP information systematically (e.g., Nice Classification for trademarks; Locarno Classification for designs; Strasbourg/IPC for patents).",
+"plain": "WIPO's 26 treaties split neatly into 3 buckets: (1) Rules of Protection (Paris, Berne), (2) One-Stop Filing Systems (PCT, Madrid, Hague, Budapest), and (3) Filing Cabinets / Classifications (Nice, Locarno, IPC).",
+"analogy": "Rulebooks (Protection), Express Post Offices (Global Systems), and Library Indexing Codes (Classifications).",
+"example": "If asked to 'list 2 main patent treaties administered by WIPO', pick any two from: PCT (international patent filing), Paris Convention (priority rights & national treatment), and Budapest Treaty (single microorganism deposit for patent disclosure)."
+},
+{
+"label": "WIPO Singapore Regional Office (WSRO)",
+"exam": "Established in 2005 to serve ASEAN and the wider Asia-Pacific region, the \[\[wipo singapore office\]\] performs five key roles: (1) Regional cooperation — strengthening links between WIPO, ASEAN governments, national IP offices, and stakeholders; (2) Technical assistance — modernizing local IP laws and office infrastructure; (3) IP awareness and promotion; (4) Promoting WIPO's global filing services (PCT, Madrid, Hague) to regional businesses; and (5) Capacity building — running training and examiner development programmes.",
+"plain": "Opened in 2005 in Singapore as WIPO's Asia-Pacific branch office. It bridges Geneva with ASEAN IP offices (including MyIPO) by running training workshops, helping modernize IP systems, and helping regional businesses use PCT, Madrid, and Hague.",
+"analogy": "WIPO's regional field branch in Southeast Asia so ASEAN countries get tailored support in the same time zone.",
+"example": "High-value exam detail from Sarah's revision table: always include the establishment year (2005) and the 5 pillars (Regional cooperation, Technical assistance, IP awareness, Promoting WIPO services, Capacity building)."
+},
+{
+"label": "Exam Blueprint: Explaining Any 1 WIPO Treaty",
+"exam": "When a Paper D question asks you to 'describe WIPO's services and the main features of any 1 WIPO treaty', select either the PCT (single international application, ISR + WO-ISA at 16 months, publication at 18 months, optional Ch. II IPE, national phase at 30/31 months) or the Paris Convention (National Treatment under Art. 2, Right of Priority under Art. 4, and Independence of Rights under Art. 4bis/Art. 6(3)) for maximum structured marks.",
+"plain": "Keep your answer structured in two clean halves: Half 1 covers WIPO's 5 services (and Singapore Office if asked); Half 2 gives a crisp bulleted breakdown of either PCT or Paris Convention.",
+"analogy": "Have one 'signature treaty' completely memorized so you can drop a full-mark explanation under exam time pressure.",
+"example": "Check the wording of the prompt carefully: if it specifically asks for '2 patent treaties', cite PCT + Paris Convention (or Budapest Treaty) — never Madrid or Hague!"
+}
+\]
+},
+{
+"id": "fip_pph_aspec",
+"title": "07. PPH & ASPEC Work-Sharing",
+"frequency": "High Yield · Core",
+"categoryLabel": "Accelerated Examination · Global & ASEAN",
+"subtitle": "Normal PPH, PPH MOTTAINAI, PCT-PPH, Global vs. IP5 PPH, and ASEAN's ASPEC.",
+"prerequisites": \["pph mottainai", "aspec"\],
+"steps": \[
+{
+"label": "What PPH Does & Why Offices Use It",
+"exam": "The Patent Prosecution Highway (PPH) is an international examination work-sharing framework enabling an applicant whose claims are found allowable/patentable by one participating patent office to request accelerated examination of a corresponding application at another participating office. Its core functions are accelerating grant timelines, avoiding duplication of prior-art search and examination work, and improving examination quality and efficiency.",
+"plain": "If one patent office already searched your invention and said 'these claims look good', PPH lets you show that positive report to a second patent office so your application jumps ahead in the examination queue.",
+"analogy": "An airport fast-track security lane for travellers who already cleared pre-screening at their departure airport — you still go through immigration, just much faster.",
+"example": "Crucial caveat to include in every PPH/ASPEC answer: work-sharing NEVER guarantees an automatic patent grant — each national office retains full independent authority under its own patent law."
+},
+{
+"label": "3 Main Variants: Normal, MOTTAINAI & PCT-PPH",
+"exam": "There are three operational PPH models: (1) Normal PPH — relies strictly on a positive examination result (at least 1 allowable claim) from the Office of First Filing (OFF) to request acceleration at the Office of Second Filing (OSF); (2) \[\[pph mottainai\]\] — relaxes the OFF restriction, allowing acceleration based on a positive work product from ANY participating office regardless of which office was filed first; and (3) PCT-PPH — uses a favourable PCT international-phase work product (WO-ISA, WO-IPEA, or IPER) to fast-track national/regional phase examination. In all cases, claims at the receiving office must sufficiently correspond to the allowable claims.",
+"plain": "Normal PPH = only the FIRST office you filed in can unlock the fast lane. PPH MOTTAINAI = ANY participating office that finishes first unlocks the fast lane. PCT-PPH = a positive PCT international search/exam report unlocks the fast lane when entering national phase.",
+"analogy": "Normal PPH requires a pass from your first school; MOTTAINAI accepts a pass from whichever partner school grades you first; PCT-PPH accepts your international pre-exam score.",
+"example": "For a question on 'how a client expedites grant after PCT using PCT-PPH': (1) File PCT → (2) Obtain positive WO-ISA / WO-IPEA / IPER → (3) Enter national phase in a participating country → (4) Submit PCT-PPH request + claim correspondence table."
+},
+{
+"label": "Global PPH vs. IP5 PPH",
+"exam": "Multilateral PPH networks expand work-sharing beyond one-to-one bilateral deals. Global PPH is a plurilateral network linking numerous participating national/regional offices worldwide under unified Normal, MOTTAINAI, and PCT-PPH rules. IP5 PPH is a specialized work-sharing arrangement exclusively among the world's five largest IP offices: CNIPA (China), EPO (Europe), JPO (Japan), KIPO (Korea), and USPTO (USA).",
+"plain": "Global PPH is the wide multilateral club open to dozens of participating patent offices. IP5 PPH is the heavyweight club linking just the world's top 5 patent offices (CNIPA, EPO, JPO, KIPO, USPTO).",
+"analogy": "Global PPH is a broad international airline alliance; IP5 PPH is a dedicated express shuttle connecting the world's 5 busiest mega-hubs.",
+"example": "Memorize the exact 5 IP5 offices: CNIPA · EPO · JPO · KIPO · USPTO."
+},
+{
+"label": "ASEAN Patent Examination Co-operation (ASPEC)",
+"exam": "\[\[aspec\]\] is ASEAN's regional patent work-sharing programme across 9 participating ASEAN IP offices (all ASEAN members except Myanmar). It allows one participating ASEAN office to reference the English-language search and examination (S&E) reports of another participating ASEAN office to expedite local examination. To request ASPEC, the application must correspond to the earlier ASEAN application, claims must sufficiently correspond (supported by a claim correspondence table), and the ASPEC request form plus S&E documents must be filed before a final grant/refusal decision. Examination remains independent with no automatic grant.",
+"plain": "ASPEC is Southeast Asia's own PPH-style fast track across 9 ASEAN countries (including Malaysia and Singapore). Everything is shared in English, you attach a claim correspondence table matching your claims to the earlier positive report, and MyIPO can examine faster while still making its own final decision.",
+"analogy": "A regional ASEAN fast-track lane where neighbouring patent offices share English search notes so they don't reinvent the wheel.",
+"example": "Key ASPEC exam hooks: 9 participating ASEAN IP offices · English-language reports · Claim correspondence table required · Filed before final grant/refusal · No automatic grant."
+}
+\]
+},
+{
+"id": "fip_claim_construction",
+"title": "08. Claim Construction & Infringement Standards",
+"frequency": "High Yield · Core",
+"categoryLabel": "Comparative Patent Litigation · UK, SG & US",
+"subtitle": "Catnic purposive approach, US Doctrine of Equivalents + Festo estoppel, and Singapore's Lee Tat Cheng.",
+"prerequisites": \["purposive construction", "doctrine of equivalents", "prosecution history estoppel"\],
+"steps": \[
+{
+"label": "UK Catnic Purposive Approach (Essential vs. Non-Essential)",
+"exam": "Under the UK House of Lords decision in Catnic Components v Hill & Smith, patent claims are given \[\[purposive construction\]\] — read as a Person Having Ordinary Skill in the Art (PHOSITA) would understand them in light of the description and drawings, rather than strictly literally. Courts apply 3 questions to decide if a variant still infringes: (1) Does the variant have a material effect on how the invention works? (If No...) (2) Would it have been obvious to the PHOSITA at publication that it made no material difference? (If Yes...) (3) Would the PHOSITA nonetheless understand that the patentee intended strict compliance with the literal wording? (If No → variant is non-essential and infringes).",
+"plain": "Catnic avoids silly literal loopholes (like tilting a 'vertical' steel beam by 6 degrees to dodge infringement). It asks how a skilled engineer reads the claim: if a tiny tweak changes nothing about how the invention works, was obviously immaterial, and strict wording wasn't clearly intended, it still infringes.",
+"analogy": "Reading a recipe with common sense rather than robotically: if 'vertical support' clearly just means load-bearing upright support, tilting it 5 degrees doesn't turn it into a different invention.",
+"example": "Sarah's memory shortcut for the 3 Catnic questions to find a variant non-essential (infringement): Q1 No (no material effect) · Q2 Yes (obvious to PHOSITA) · Q3 No (strict compliance not intended) → ❌ ✅ ❌."
+},
+{
+"label": "US Doctrine of Equivalents (Graver Tank)",
+"exam": "In the United States, even if an accused product does not literally fall within the claim wording, it may still infringe under the \[\[doctrine of equivalents\]\] (Graver Tank & Mfg. Co. v. Linde Air Products). Courts apply the Triple Identity Test (Function–Way–Result Test): infringement exists if the substituted element performs substantially the same Function, in substantially the same Way, to achieve substantially the same Result — preventing copycats from escaping liability via insubstantial modifications.",
+"plain": "The US uses a two-stage net: first check literal infringement; if it misses literally, check the Doctrine of Equivalents using the Function–Way–Result test to catch minor copycat swaps.",
+"analogy": "If a patent claims a bolt and a competitor swaps in a rivet that holds the same parts together (Function), by mechanical clamping (Way), achieving the same rigid joint (Result), it can still infringe.",
+"example": "Always cite Graver Tank and write out all three limbs of the Triple Identity Test: substantially same Function + substantially same Way + substantially same Result."
+},
+{
+"label": "Limitation on DOE: Prosecution History Estoppel (Festo)",
+"exam": "Under Festo Corp. v. Shoketsu Kinzoku Kogyo (2002), \[\[prosecution history estoppel\]\] (PHE) limits the US \[\[doctrine of equivalents\]\]: when a patentee narrows a claim during prosecution to satisfy a statutory patentability requirement, a rebuttable presumption arises that the patentee surrendered equivalents between the original and amended claims. The patentee may rebut this presumption only by showing that: (1) the equivalent was unforeseeable at the time of amendment; (2) the rationale for the amendment bore only a tangential relation to the equivalent; or (3) another reason existed why the patentee could not reasonably have been expected to describe it.",
+"plain": "You cannot eat your cake and have it too: if you narrowed your claim during examination to get the patent approved, you generally cannot stretch it back out later during a lawsuit to sue a competitor — unless you prove one of Festo's 3 narrow excuses.",
+"analogy": "If you gave up part of your backyard to settle a boundary dispute with the land office, you cannot later sue your neighbour for stepping on the strip you surrendered.",
+"example": "Memorize Festo's 3 rebuttal grounds: (1) Unforeseeable equivalent, (2) Tangential rationale, (3) Other reason why it could not reasonably be described."
+},
+{
+"label": "Singapore Position: Lee Tat Cheng Rejects DOE",
+"exam": "In Lee Tat Cheng v Maka GPS Technologies (in-vehicle camera dispute where 3 essential features were missing from the accused device), the Singapore Court of Appeal expressly rejected a standalone US-style \[\[doctrine of equivalents\]\] and affirmed strict adherence to \[\[purposive construction\]\] (Catnic). The Court held that DOE is inconsistent with the Singapore Patents Act, undermines legal certainty for third parties who rely on published claims, and upsets the fair balance between patentees and the public. Infringement follows a 2-step test: (1) Construe the claims purposively via PHOSITA; (2) Verify whether ALL essential elements are present.",
+"plain": "Singapore's top court in Lee Tat Cheng firmly rejected the US Doctrine of Equivalents. It sticks strictly to Catnic purposive construction so competitors have clear legal certainty: if even one essential claim element is missing, there is no infringement.",
+"analogy": "Singapore prefers one clear, predictable fence (purposive reading of the claim text) rather than an elastic secondary buffer zone outside the fence (US DOE).",
+"example": "Quick exam contrast: UK/SG = Catnic Purposive Construction (single step of reading claims via PHOSITA; SG expressly rejected DOE in Lee Tat Cheng). US = Literal + Graver Tank DOE (Function-Way-Result), capped by Festo Prosecution History Estoppel."
+}
+\]
+},
+{
+"id": "fip_hague",
+"title": "09. Hague System (International Designs)",
+"frequency": "Frequent · Core",
+"categoryLabel": "International Designs · WIPO",
+"subtitle": "Up to 100 designs in one filing, no prior national filing required, and workarounds for Malaysian clients.",
+"prerequisites": \["locarno classification"\],
+"steps": \[
+{
+"label": "Core Mechanics & Multiple Designs",
+"exam": "Administered by WIPO's International Bureau (IB), the Hague System enables eligible applicants to seek industrial design protection across multiple Contracting Parties via a single international application filed directly with WIPO IB in one language with one set of fees. Unlike the Madrid System for trademarks, NO prior national design application or registration is required (Hague can serve as a first filing). Up to 100 designs may be bundled into a single application provided all belong to the same \[\[locarno classification\]\] class and proper reproductions are filed (subject to domestic unity-of-design rules).",
+"plain": "The Hague System is the one-stop WIPO filing route for industrial designs. You file directly with WIPO without needing a home filing first, and you can pack up to 100 designs from the same Locarno product class into a single application.",
+"analogy": "A bulk shipping container for product designs: pack up to 100 related designs into one box and send it straight to WIPO for distribution to your chosen countries.",
+"example": "Huge contrast to remember vs. Madrid: Madrid REQUIRES a basic home trademark and has a 5-year Central Attack; Hague requires NO home filing first and has NO Central Attack."
+},
+{
+"label": "Filing Procedure & Refusal Deadlines",
+"exam": "Procedure: (1) Confirm applicant entitlement (nationality, domicile/habitual residence, or real and effective industrial/commercial establishment in a Contracting Party); (2) Submit international application and fees directly to WIPO IB; (3) WIPO conducts formality examination only and publishes the International Registration (with optional deferment of publication); (4) Each designated office conducts domestic substantive examination if applicable and may notify a refusal within 6 months from publication (or 12 months for Contracting Parties declaring an extended period).",
+"plain": "Check eligibility → file directly with WIPO IB → WIPO checks formalities and publishes (you can even delay publication until product launch!) → each designated country has 6 months (or 12 months for examining offices) to refuse; otherwise protection stands.",
+"analogy": "Posting a catalogue to partner offices: if a country doesn't raise an objection within 6 (or 12) months, your design is protected there.",
+"example": "Highlight the strategic commercial perk of Hague: deferment of publication lets a company keep a new gadget or car design secret until launch day while holding an early filing date."
+},
+{
+"label": "Key Strategic Advantages",
+"exam": "Primary advantages of the Hague System include: simplified single-language filing and single currency fee payment; substantial cost and administrative efficiency when filing up to 100 designs across multiple states; centralized portfolio management (renewals, assignments, and name changes via WIPO); flexible publication timing (including deferment); and selective renewal flexibility (allowing owners to renew only in commercially profitable jurisdictions).",
+"plain": "Saves money and paperwork (especially for product lines with many variants), lets you delay public reveal until launch, and lets you drop weak markets later by only renewing countries where the product sells well.",
+"analogy": "A modular subscription plan where you launch globally in one click, keep designs under wraps until launch, and only renew the markets that earn revenue.",
+"example": "When a question asks to 'identify international filing systems for Patents and Industrial Designs', pair PCT (Patents) with Hague System (Industrial Designs) and list 4 crisp advantages for each."
+},
+{
+"label": "How Malaysian Clients Can Use Hague (Exam Trap!)",
+"exam": "Critical Malaysian exam point: Malaysia is NOT yet a Contracting Party to the Hague Agreement, so a purely Malaysian applicant without foreign links does NOT qualify to file under Hague. However, a Malaysian client CAN still use the Hague System if they independently satisfy an entitlement link in a Hague Contracting Party (for example, through a subsidiary, branch, or real and effective industrial/commercial establishment, domicile, or nationality in Singapore, the EU, Japan, China, or the US). Otherwise, the client must file direct national/regional applications (claiming 6-month Paris Convention priority).",
+"plain": "Malaysia is not a Hague member yet, so a Malaysian company cannot file purely on Malaysian nationality. Workaround: if the client has a genuine operating branch/office or domicile in a member country like Singapore or the EU, they can qualify through that link. Otherwise, file direct national applications using 6-month Paris priority.",
+"analogy": "Malaysia doesn't have a direct membership card to the Hague club yet, so a Malaysian company either enters through its qualifying branch office in a member country (like Singapore) or buys individual country tickets via Paris Convention.",
+"example": "This exact question ('How can a Malaysian client use the Hague Agreement?') is a classic Paper D favourite — always state BOTH: (1) Malaysia is not yet a member, AND (2) the qualifying-establishment workaround + Paris 6-month fallback."
+}
+\]
+},
+{
+"id": "fip_trips",
+"title": "10. TRIPS Agreement & Plain Packaging",
+"frequency": "High Yield · Core",
+"categoryLabel": "WTO Trade & IP · Minimum Standards",
+"subtitle": "Core TRIPS principles, PT/TM/CR/ID minimum standards, WTO DSU + MPIA, and Plain Packaging.",
+"prerequisites": \["most-favoured-nation", "plain packaging", "mpia"\],
+"steps": \[
+{
+"label": "General Principles & Patent Minimum Standards",
+"exam": "Annex 1C to the WTO Agreement, TRIPS rests on four pillars: Minimum Standards, \[\[national treatment\]\], \[\[most-favoured-nation\]\] (MFN) treatment, and public-interest objectives (Art. 7–8). For Patents: available for products and processes in all fields of technology (novel, inventive, industrially applicable) without discrimination as to place of invention, technology field, or whether imported/locally produced; minimum 20-year term from filing; clear and complete disclosure; judicial review of revocation. Permissible exclusions: ordre public/morality; diagnostic, therapeutic, and surgical methods; plants/animals (except micro-organisms and non-biological/microbiological processes — plant varieties must get patent or sui generis protection). Compulsory licensing is permitted under strict Art. 31/31bis conditions.",
+"plain": "TRIPS sets the global floor of IP rules for every WTO country. For patents, every member must protect both products and processes across all tech fields for at least 20 years, while allowing narrow exclusions (morality, medical treatment methods, plants/animals except microbes) and regulated compulsory licences.",
+"analogy": "The WTO's universal building code for IP: every member country can build higher if it wants, but nobody is allowed to drop below the minimum floor.",
+"example": "Never mix up TRIPS minimum terms: Patents = min 20 yrs from filing; Trademarks = min 7 yrs (renewable indefinitely; non-use cancellation only after min 3 uninterrupted years); Copyright = life + min 50 yrs (software & databases as literary works); Industrial Designs = min 10 yrs."
+},
+{
+"label": "TM, Copyright, ID & Enforcement Standards",
+"exam": "Trademarks: signs capable of distinguishing; actual use cannot be a filing condition; no refusal solely for non-use before 3 years from application; publication required; exclusive right to prevent confusion; well-known marks protected (extending to dissimilar goods if connection + damage); min 7-year registration renewable indefinitely; min 3 years uninterrupted non-use before cancellation. Copyright: incorporates Berne; computer programs and data compilations protected as literary works; rental rights for films/software; min life + 50 years. Industrial Designs: new or original (excluding purely functional features); min 10-year term. Enforcement: fair, equitable civil/criminal procedures, injunctions, damages, and customs border measures.",
+"plain": "TRIPS also sets floors for Trademarks (min 7-year renewable terms, 3-year non-use rule, well-known mark protection), Copyright (life + 50 years, software counts as literary work), Industrial Designs (min 10 years, no purely functional designs), and real court/customs border enforcement.",
+"analogy": "Rules without referees are toothless — TRIPS was groundbreaking because it forced WTO members to provide actual court injunctions and customs seizures, not just laws on paper.",
+"example": "Easy exam trap: TRIPS sets the MINIMUM trademark term at 7 years (even though Malaysia and most countries grant 10 years) and MINIMUM ID term at 10 years."
+},
+{
+"label": "Non-Compliance: WTO DSU & MPIA",
+"exam": "Unlike older WIPO treaties, TRIPS is backed by binding WTO dispute settlement under the Dispute Settlement Understanding (DSU): (1) Consultations between complaining and non-compliant Members; (2) Establishment of a Dispute Panel by the Dispute Settlement Body (DSB); (3) Panel report and adoption; (4) Appeal to the WTO Appellate Body; (5) Implementation within a reasonable period; and (6) If still non-compliant, compensation or authorized suspension of trade concessions (trade retaliation / cross-retaliation). Note: because the WTO Appellate Body is currently vacant, participating members (including Malaysia) rely on the \[\[mpia\]\] for interim appeal arbitration.",
+"plain": "If a WTO country refuses to obey TRIPS, another country can take it through WTO Dispute Settlement: Talks → Independent Panel ruling → Appeal (now handled via MPIA by participating states including Malaysia since the Appellate Body is vacant) → Compliance deadline → Trade sanctions/tariffs if they still refuse.",
+"analogy": "Giving international IP rules real economic teeth: ignore the IP treaty, and the other country gets legal permission to slap tariffs on your exports.",
+"example": "Listing the 6 DSU stages in order AND adding one sentence on the Appellate Body vacancy / MPIA (which Malaysia joined) is a guaranteed stand-out exam answer."
+},
+{
+"label": "Australian Tobacco Plain Packaging Dispute",
+"exam": "In the landmark \[\[plain packaging\]\] dispute, WTO Members challenged Australia's standardized tobacco packaging laws (banning brand logos and decorative styling) as violating TRIPS. The WTO Panel and Appellate Body upheld Australia's measures on three key legal grounds: (1) Under Article 16, trademark rights are NEGATIVE rights to exclude unauthorized third-party use — not an affirmative right to use the mark free from government regulation; (2) Under Article 20, trademark use was not 'unjustifiably encumbered' because the restrictions were proportionate and genuinely contributed to legitimate public-health goals; and (3) Article 8 expressly permits Members to adopt measures necessary to protect public health.",
+"plain": "Tobacco companies argued plain packaging stole their trademarks. The WTO disagreed: a trademark only gives you a 'negative right' to stop copycats from using your logo — it does NOT guarantee you a right to plaster logos on cigarettes when a government passes valid public-health laws (Art. 8 & Art. 20).",
+"analogy": "Owning a car title stops strangers from driving your car (a negative right), but it does not stop the government from setting speed limits or safety rules on public roads.",
+"example": "Three mandatory citations for any Plain Packaging essay: Article 16 (negative right), Article 20 (not 'unjustifiably encumbered'), and Article 8 (public health principle)."
+}
+\]
+},
+{
+"id": "fip_national_procedures",
+"title": "11. National Procedures (US, CN, VN, ID, UK, HK)",
+"frequency": "High Yield · 2024 Exam",
+"categoryLabel": "Country-Specific Filing & Deadlines",
+"subtitle": "US PPA, China/Vietnam/Indonesia patent deadlines & grace periods, UK TM (1994), and HK Designs.",
+"prerequisites": \["provisional patent application", "right of priority"\],
+"steps": \[
+{
+"label": "US Provisional Patent Application (PPA)",
+"exam": "Under the US patent system, a \[\[provisional patent application\]\] (PPA) is a temporary, lower-cost USPTO filing that establishes an early filing date and begins the 12-month Paris priority year without requiring formal patent claims, oaths, or substantive examination. A PPA never matures into a granted patent on its own — it must be converted or followed by a non-provisional patent application within 12 months. Key benefits: lower upfront fees, immediate 'Patent Pending' status to deter competitors and attract investors, 12 months to refine the invention or test market viability, and it does NOT start the 20-year patent term clock.",
+"plain": "A US Provisional Application is a cheap 12-month placeholder at the USPTO. You don't need formal claims yet, you can put 'Patent Pending' on your product to impress investors, and your 20-year patent lifespan doesn't start ticking until you file the full non-provisional application within 12 months.",
+"analogy": "Reserving a plot of land with a low deposit for 12 months while you finalize the architectural blueprints and line up funding.",
+"example": "Directly tested in the 2024 Paper D exam! Be sure to mention: (1) Must file non-provisional within 12 months, (2) No formal claims/examination required, (3) 'Patent Pending' status, (4) Lower cost, and (5) Does NOT eat into the 20-year patent term."
+},
+{
+"label": "China, Vietnam & Indonesia: Patent Deadlines & Traps",
+"exam": "All three jurisdictions apply absolute novelty, inventive step, and industrial applicability, and accept either direct Paris filings (12 months) or PCT national phase entry. Memorize the country-specific traps: (1) PCT National Phase Entry — China: 30 months; Vietnam: 31 months; Indonesia: 31 months. (2) Novelty Grace Periods (specified disclosures only) — China: 6 months; Vietnam: 6 months; Indonesia: 12 months (extended); USA: 1 year (inventor-originated). (3) Substantive Examination Request Deadlines — Vietnam: 42 months from priority/filing date; Indonesia: 36 months from filing date.",
+"plain": "Don't lump Asian countries together — examiners love testing their exact deadline differences. PCT entry: China 30m, Vietnam 31m, Indonesia 31m. Grace periods: China & Vietnam 6m, Indonesia & US 12m. Substantive exam requests: Vietnam gives a generous 42 months; Indonesia gives 36 months.",
+"analogy": "Each country uses the same 3 patentability tests (novel, inventive, useful), but sets its own local stopwatch for entry, grace periods, and exam requests.",
+"example": "High-priority exam traps from Sarah's notes: NEVER confuse the 12-month Paris priority window with 30/31-month PCT entry, and NEVER claim that absolute novelty has zero exceptions."
+},
+{
+"label": "UK National Trademark Process (TMA 1994)",
+"exam": "Under the UK Trade Marks Act 1994 (tested in 2024 Paper D): (1) Conduct pre-filing clearance search and finalize mark/goods; (2) File national application at UKIPO under Section 32; (3) UKIPO conducts examination under Section 37 assessing Absolute Grounds (inherent registrability) and Relative Grounds (earlier conflicting marks — note UK notifies earlier owners rather than refusing on relative grounds automatically); (4) If accepted, published in the Trade Marks Journal for a 2-month opposition period (Section 38); (5) If unopposed or successfully defended, registered under Section 40 for 10 years from filing date, renewable indefinitely every 10 years.",
+"plain": "Filing a UK trademark mirrors Malaysia: Search → File at UKIPO (s. 32) → Examination on Absolute & Relative grounds (s. 37) → 2-month publication for opposition (s. 38) → Registration lasting 10 years, renewable forever (s. 40).",
+"analogy": "A 4-stage pipeline: File → Check → Publish (2 months) → Register (10-year renewable blocks).",
+"example": "Citing the 4 exact UK Trade Marks Act 1994 sections from Sarah's 2024 Draft Answers (s. 32 filing, s. 37 exam, s. 38 publication, s. 40 registration & 10-year renewal) makes the answer super crisp."
+},
+{
+"label": "Hong Kong Registered Design (RDO)",
+"exam": "Governed by Hong Kong's Registered Designs Ordinance (RDO) (tested in 2024 Paper D), 'Designs' cover features of shape, configuration, pattern, or ornament applied to an article by industrial process. Three eligibility requirements: (1) Worldwide novelty; (2) Appeal to the eye (aesthetic contribution); and (3) Not dictated solely by function. Procedure: File Form D1 with HKIPD (applicant/author details, representations, Statement of Novelty, Locarno class — s. 14 RDO). HKIPD conducts FORMALITY examination only (no substantive novelty search, though prima facie prohibited items like wall plaques/medals or immoral designs can be refused), giving 3 months to cure deficiencies. Once cleared, registered and published in the HK IP Journal (s. 25 RDO) for 5 years, renewable for four further 5-year periods (max 25 years).",
+"plain": "Hong Kong registers designs quickly because HKIPD only checks formalities (Form D1, Statement of Novelty, Locarno class) — no slow substantive novelty exam. A design must be worldwide-new, eye-appealing, and not purely functional, lasting up to 25 years (5 + 5×4).",
+"analogy": "A fast-track registry check: HKIPD verifies your paperwork is neat and not on the banned list, registers you quickly, and leaves novelty disputes to the courts if challenged.",
+"example": "Don't forget Hong Kong's unique formality quirks from Sarah's 2024 Draft Answers: Form D1 · Statement of Novelty · Formality exam only · 3 months to fix defects · Max 25 years (5-year blocks)."
+}
+\]
+}
+\],
+"flashcards": \[
+{
+"id": "fc_fip_m1",
+"front": "How long does Madrid Protocol's 'Central Attack' dependency period last, and under which Article?",
+"back": "5 years from the date of International Registration (Article 6(3) Madrid Protocol). Even if proceedings finish after Year 5, cancellation still applies if started within the 5 years.",
+"cite": "Madrid Protocol, Art. 6(3)–(4)",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_m2",
+"front": "What is 'Transformation' under the Madrid Protocol, and what is the strict deadline to file it?",
+"back": "Converting a centrally attacked International Registration into direct national/regional applications within 3 months of cancellation while keeping the original IR and priority date.",
+"cite": "Madrid Protocol, Art. 9quinquies",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_m3",
+"front": "What three connections give an applicant entitlement to file a Madrid International Application?",
+"back": "(1) Nationality, (2) Domicile, or (3) A real and effective industrial or commercial establishment in a Contracting Party (plus a home basic mark).",
+"cite": "Madrid Protocol",
+"frequency": "Core"
+},
+{
+"id": "fc_fip_p1",
+"front": "Compare the foreign filing deadline of the Paris Convention route vs. PCT national phase entry.",
+"back": "Paris route: strictly 12 months from earliest priority date. PCT route: defers national/regional phase entry to 30 or 31 months from earliest priority date.",
+"cite": "Paris Art. 4 vs. PCT",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_p2",
+"front": "What happens at Month 16 and Month 18 in the PCT International Phase?",
+"back": "\~Month 16: ISA issues the International Search Report (ISR) and Written Opinion (WO-ISA). Month 18: WIPO publishes the international application.",
+"cite": "PCT Timeline",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_p3",
+"front": "What is the key limitation of PCT Article 19 amendments (Chapter I)?",
+"back": "The applicant gets 1 opportunity after receiving the ISR to amend CLAIMS ONLY (with a brief statement), without filing a Chapter II Demand.",
+"cite": "PCT, Art. 19",
+"frequency": "Core"
+},
+{
+"id": "fc_fip_p4",
+"front": "What is the deadline for Euro-PCT regional phase entry at the EPO, and does an EPO grant automatically cover every EU state?",
+"back": "31 months from earliest priority date (Rule 159 EPC). No — post-grant validation, translation, and renewal steps must still be completed in chosen states.",
+"cite": "Euro-PCT · Rule 159 EPC",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_paris1",
+"front": "Name the 3 fundamental pillars of the Paris Convention and their Articles.",
+"back": "1. National Treatment (Art. 2–3), 2. Right of Priority (Art. 4 — 12m patents / 6m TM & ID), 3. Independence of Rights (Art. 4bis patents / Art. 6(3) trademarks).",
+"cite": "Paris Convention",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_paris2",
+"front": "How do Paris Convention (Art. 5quinquies) and Berne Convention (Art. 2(7)) differ on protecting industrial designs?",
+"back": "Paris Art. 5quinquies mandates ID protection under national industrial design law. Berne Art. 2(7) governs applied art/ID under copyright, letting countries choose special design law or artistic copyright.",
+"cite": "Paris Art. 5quinquies & Berne Art. 2(7)",
+"frequency": "Core"
+},
+{
+"id": "fc_fip_uk1",
+"front": "What subject matter does UK Unregistered Design Right (UK UDR) protect, and what 3 major things does it EXCLUDE?",
+"back": "Protects original 3D shape/configuration (15 yrs from creation / 10 yrs from first sale). Excludes: (1) 2D surface decoration, (2) Must-fit features, and (3) Must-match features.",
+"cite": "UK CDPA 1988",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_uk2",
+"front": "Compare EU Registered Community Design (RCD) vs. Unregistered Community Design (UCD).",
+"back": "Both cover 2D & 3D (novelty + individual character). RCD: registered at EUIPO, max 25 yrs (5-yr renewals), full monopoly. UCD: automatic on EU disclosure, 3 yrs non-renewable, protects only against copying.",
+"cite": "EU Community Design Regulation",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_uk3",
+"front": "Under UK law, how are (a) Glass Vase, (b) Wallpaper, and (c) Apple Store Layout protected?",
+"back": "Glass Vase: 3D shape (UK UDR + UK RD). Wallpaper: 2D surface decoration (NO UK UDR — protected by Copyright & UK RD). Store Layout: UK Registered Design (with individual character).",
+"cite": "UK Design Scenarios",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_bm1",
+"front": "State the two steps of the US Alice Test for business-method patent eligibility.",
+"back": "Step 1: Is the claim directed to an abstract idea? Step 2: If yes, do the remaining claim elements add an 'inventive concept' significantly beyond the abstract idea?",
+"cite": "US · Alice Corp. v. CLS Bank",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_bm2",
+"front": "Contrast business-method patentability in Malaysia, China, and Singapore.",
+"back": "MY: Expressly excluded under s. 13(1)(c). CN: Mental activities excluded; patentable only if technical means solve a technical problem. SG: No express ban; applies technical-contribution approach.",
+"cite": "Comparative Business Methods",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_wipo1",
+"front": "What are the 3 categories of WIPO's 26 treaties, and when was the WIPO Singapore Regional Office established?",
+"back": "3 Categories: (1) IP Protection (Paris/Berne), (2) Global Protection Systems (PCT/Madrid/Hague/Budapest), (3) Classification (Nice/Locarno). WIPO Singapore Office was established in 2005.",
+"cite": "WIPO Convention 1967",
+"frequency": "Core"
+},
+{
+"id": "fc_fip_pph1",
+"front": "Distinguish Normal PPH, PPH MOTTAINAI, and PCT-PPH.",
+"back": "Normal PPH: relies strictly on Office of First Filing (OFF). MOTTAINAI: relies on ANY participating office regardless of filing order. PCT-PPH: uses positive PCT international work products (WO-ISA/WO-IPEA/IPER).",
+"cite": "Global PPH",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_pph2",
+"front": "Who are the 5 IP5 PPH offices, and how many ASEAN offices participate in ASPEC?",
+"back": "IP5: CNIPA, EPO, JPO, KIPO, USPTO. ASPEC: 9 participating ASEAN IP offices sharing English search/examination reports (claim correspondence table required; no automatic grant).",
+"cite": "IP5 PPH & ASPEC",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_cc1",
+"front": "What is the US Triple Identity Test (Graver Tank), and what are Festo's 3 rebuttals to Prosecution History Estoppel?",
+"back": "Triple Identity: substantially same Function, Way, and Result. Festo rebuttals: (1) Unforeseeable equivalent, (2) Tangential rationale, (3) Other reason why patentee could not reasonably describe it.",
+"cite": "US · Graver Tank & Festo",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_cc2",
+"front": "What did the Singapore Court of Appeal decide in Lee Tat Cheng regarding the Doctrine of Equivalents?",
+"back": "It expressly rejected a standalone US-style Doctrine of Equivalents and affirmed Catnic purposive construction — all essential integers must be present for infringement.",
+"cite": "SG · Lee Tat Cheng",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_h1",
+"front": "How many designs can be filed in one Hague application, and how can a Malaysian client qualify despite Malaysia not being a member?",
+"back": "Up to 100 designs in the same Locarno class (no prior national filing needed). A Malaysian client can only use Hague if they independently hold nationality, domicile, or a real commercial establishment in a Hague member state.",
+"cite": "Hague Agreement",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_tr1",
+"front": "State the TRIPS minimum protection durations for Patents, Trademarks, Copyright, and Industrial Designs.",
+"back": "Patents: 20 yrs from filing. Trademarks: 7 yrs (renewable indefinitely; 3 yrs non-use). Copyright: Life + 50 yrs. Industrial Designs: 10 yrs.",
+"cite": "TRIPS Agreement",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_tr2",
+"front": "Why did the WTO uphold Australia's Tobacco Plain Packaging laws under TRIPS?",
+"back": "Art. 16 gives a NEGATIVE right to exclude others (not an affirmative right to use); restrictions were not 'unjustifiably encumbered' under Art. 20 and were justified for public health under Art. 8.",
+"cite": "TRIPS Art. 8, 16 & 20",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_nat1",
+"front": "Compare PCT national phase deadlines and novelty grace periods for China, Vietnam, and Indonesia.",
+"back": "PCT Entry: China 30m, Vietnam 31m, Indonesia 31m. Grace Period: China 6m, Vietnam 6m, Indonesia 12m. (SE Request traps: Vietnam 42m; Indonesia 36m.)",
+"cite": "National Patent Procedures",
+"frequency": "High Yield"
+},
+{
+"id": "fc_fip_nat2",
+"front": "What are 4 key benefits of filing a US Provisional Patent Application (PPA), and what is its strict deadline?",
+"back": "Early filing date, lower upfront fee, no formal claims/exam needed, 'Patent Pending' status, and does NOT start the 20-year term. Must file non-provisional within 12 months.",
+"cite": "US Patent System · 2024 Exam",
+"frequency": "High Yield"
+}
+\],
+"redpen": \[\],
+"sandbox": \[
+{
+"id": "sb_fip_madrid",
+"title": "Madrid Protocol — Filing, Central Attack & Transformation",
+"frequency": "High Yield · Core",
+"targetMinutes": 18,
+"prompt": "Your Malaysian client owns a growing brand and wants trademark protection across 8 foreign countries. Explain (a) how to file using the Madrid Protocol route from Malaysia, (b) what 'Central Attack' is and how it can cancel an International Registration, and (c) how 'Transformation' safeguards the client.",
+"anchors": \[
+{ "label": "Office of Origin (MyIPO) & Basic Mark", "keywords": \["office of origin", "myipo", "basic application", "basic registration", "basic mark"\] },
+{ "label": "Single MM2 / WIPO IB / CHF fees", "keywords": \["wipo", "international bureau", "mm2", "chf", "swiss franc", "single"\] },
+{ "label": "Central Attack & 5-Year Dependency (Art. 6(3))", "keywords": \["central attack", "5 year", "five year", "5-year", "6(3)", "dependent", "dependency"\] },
+{ "label": "Transformation & 3-Month Deadline", "keywords": \["transformation", "3 month", "three month", "3-month", "convert"\] },
+{ "label": "Retains Original Filing / Priority Date", "keywords": \["priority date", "original date", "same date", "filing date"\] }
+\],
+"rubric": \[
+"States entitlement criteria (nationality, domicile, or real commercial establishment) and prerequisite of a basic application/registration at the Office of Origin (MyIPO).",
+"Explains the single international application process (one language, CHF fees to WIPO IB, formality exam by IB, independent substantive exam by designated countries).",
+"Accurately defines Central Attack under Art. 6(3): 5-year dependency on the basic mark, grounds for ceasing of effect (refusal, cancellation, revocation, withdrawal), and collapse of IR in all designated states (even if proceedings end after Year 5).",
+"Explains Transformation safeguard: converting cancelled IR into direct national applications within 3 months of cancellation for the same or narrower goods/services.",
+"Notes the key legal effect (retaining original IR/priority date) and practical limitation (must satisfy national requirements and pay local fees)."
+\]
+},
+{
+"id": "sb_fip_pct_paris",
+"title": "Paris Route vs. PCT Route & Euro-PCT Regional Entry",
+"frequency": "High Yield · Core",
+"targetMinutes": 18,
+"prompt": "Compare the patent filing process and timelines under the Paris Convention route versus the PCT route. Then explain to a Malaysian client how to pursue regional European patent protection via the Euro-PCT route and what happens after EPO grant.",
+"anchors": \[
+{ "label": "Paris 12-month priority deadline", "keywords": \["12 month", "12-month", "twelve month", "paris"\] },
+{ "label": "PCT 30/31-month national phase deferral", "keywords": \["30 month", "31 month", "30/31", "defer", "postpone"\] },
+{ "label": "ISR & Written Opinion (\~16m) + Publication (18m)", "keywords": \["isr", "search report", "written opinion", "16 month", "18 month"\] },
+{ "label": "Article 19 / Chapter II amendments", "keywords": \["article 19", "art. 19", "chapter ii", "ipea", "iprp"\] },
+{ "label": "Euro-PCT 31-month entry (Rule 159 EPC)", "keywords": \["euro-pct", "epo", "31 month", "rule 159", "designation fee", "3rd-year", "third year"\] },
+{ "label": "Post-grant national validation in Europe", "keywords": \["validation", "validate", "not unitary", "translation"\] }
+\],
+"rubric": \[
+"Contrasts Paris (direct separate national filings strictly within 12 months; immediate fees/translations; no international search) with PCT (single international application deferring national phase to 30/31 months).",
+"Maps key PCT stages: Receiving Office filing (Month 12), ISR & WO-ISA (\~Month 16), International Publication (Month 18), optional Chapter II IPE, and National Phase (Month 30/31).",
+"Highlights strategic advantages of PCT: deferred cost, commercial evaluation time, preliminary patentability insight, and centralized claim amendment (Art. 19 / Art. 34).",
+"Explains Euro-PCT entry at the EPO within 31 months from priority (translation, filing fee, designation fee, supplementary search fee, exam request + fee, 3rd-year renewal).",
+"Clarifies that an EPO grant is not automatically a single unitary patent across every country — national validation and translation requirements still apply."
+\]
+},
+{
+"id": "sb_fip_uk_eu_id",
+"title": "UK & EU Design Protection — Glass Vase, Wallpaper & Store Layout",
+"frequency": "High Yield · Core",
+"targetMinutes": 18,
+"prompt": "Distinguish between UK Unregistered Design Right (UK UDR), UK Copyright, EU Registered Community Design (RCD), and Unregistered Community Design (UCD). Apply UK design law to advise on protection for: (a) a Glass Vase, (b) Wallpaper, and (c) an Apple Store Layout.",
+"anchors": \[
+{ "label": "UK UDR: 3D only, 10/15 yrs, CDPA 1988", "keywords": \["cdpa", "3d", "15 year", "10 year", "unregistered design right", "udr"\] },
+{ "label": "UK UDR exclusions (2D, must-fit, must-match)", "keywords": \["2d", "surface decoration", "must-fit", "must fit", "must-match", "must match"\] },
+{ "label": "Copyright: 2D/3D artistic works, life + 70", "keywords": \["copyright", "life + 70", "70 year", "artistic"\] },
+{ "label": "RCD (25 yrs, EUIPO) vs UCD (3 yrs, copying)", "keywords": \["rcd", "ucd", "25 year", "3 year", "three year", "individual character", "copying"\] },
+{ "label": "Applied scenarios (Vase, Wallpaper, Store Layout)", "keywords": \["vase", "wallpaper", "store layout", "registered design"\] }
+\],
+"rubric": \[
+"Accurately defines UK UDR under CDPA 1988: automatic, 3D shape/configuration only, 15 yrs from creation / 10 yrs from first sale, excluding 2D surface decoration, must-fit, and must-match.",
+"Contrasts UK UDR with UK Copyright (life + 70 years, covers 2D surface patterns and artistic works).",
+"Contrasts EU RCD (registered at EUIPO, 2D+3D, novelty + individual character, max 25 yrs, monopoly right) with EU UCD (automatic on EU disclosure, 2D+3D, 3 yrs non-renewable, against copying only).",
+"Correctly advises on Glass Vase (3D shape → UK UDR + Registered Design) and Wallpaper (2D surface decoration → excluded from UK UDR, protected by Copyright & Registered Design).",
+"Correctly advises on Apple Store Layout (registrable as a Registered Design where clearly represented and possessing individual character)."
+\]
+},
+{
+"id": "sb_fip_pph_aspec",
+"title": "Accelerating Examination via PPH Variants & ASPEC",
+"frequency": "High Yield · Core",
+"targetMinutes": 15,
+"prompt": "Explain the concept and functions of the Patent Prosecution Highway (PPH). Distinguish clearly between Normal PPH, PPH MOTTAINAI, and PCT-PPH, and explain how ASEAN Patent Examination Co-operation (ASPEC) operates to expedite examination in Southeast Asia.",
+"anchors": \[
+{ "label": "Work-sharing / accelerated examination", "keywords": \["work-sharing", "work sharing", "accelerat", "expedit", "duplication"\] },
+{ "label": "Normal PPH (OFF to OSF)", "keywords": \["normal pph", "office of first filing", "off", "osf"\] },
+{ "label": "PPH MOTTAINAI (any participating office)", "keywords": \["mottainai", "any participating", "regardless"\] },
+{ "label": "PCT-PPH (WO-ISA / WO-IPEA / IPER)", "keywords": \["pct-pph", "wo-isa", "iper", "international phase"\] },
+{ "label": "ASPEC (9 ASEAN offices, English, claim table)", "keywords": \["aspec", "9", "nine", "asean", "english", "correspondence table", "no automatic grant", "independent"\] }
+\],
+"rubric": \[
+"Explains PPH's purpose: international work-sharing to accelerate examination, reduce duplication, and improve efficiency using positive work products from another office.",
+"Correctly distinguishes Normal PPH (requires positive result strictly from OFF), PPH MOTTAINAI (accepts positive work from ANY participating office regardless of filing order), and PCT-PPH (uses positive WO-ISA/WO-IPEA/IPER).",
+"Notes claim-correspondence requirement across PPH variants.",
+"Explains ASPEC: 9 participating ASEAN IP offices sharing English search and examination reports, requiring an ASPEC request form and claim correspondence table before final decision.",
+"Explicitly states that both PPH and ASPEC preserve national examination independence — there is no automatic patent grant."
+\]
+},
+{
+"id": "sb_fip_claim_construction",
+"title": "Claim Construction — Catnic Purposive Approach vs. US DOE & Singapore",
+"frequency": "High Yield · Core",
+"targetMinutes": 18,
+"prompt": "The Singapore Court of Appeal in Lee Tat Cheng rejected the US Doctrine of Equivalents and affirmed the Catnic purposive approach. Explain both approaches, including the limitation of Prosecution History Estoppel in the US, and why Singapore rejected the Doctrine of Equivalents.",
+"anchors": \[
+{ "label": "Catnic purposive approach & PHOSITA", "keywords": \["catnic", "purposive", "phosita", "skilled", "essential", "non-essential"\] },
+{ "label": "Catnic 3-question test", "keywords": \["material effect", "obvious", "strict compliance"\] },
+{ "label": "US DOE & Triple Identity (Graver Tank)", "keywords": \["doctrine of equivalents", "graver tank", "triple identity", "function", "way", "result"\] },
+{ "label": "Prosecution History Estoppel (Festo + 3 rebuttals)", "keywords": \["estoppel", "festo", "surrender", "narrow", "unforeseeable", "tangential"\] },
+{ "label": "Singapore Lee Tat Cheng reasoning", "keywords": \["lee tat cheng", "reject", "certainty", "singapore patents act", "all essential"\] }
+\],
+"rubric": \[
+"Explains Catnic purposive construction: reading claims via PHOSITA in context of description/drawings, distinguishing essential vs. non-essential integers using the 3 Catnic questions.",
+"Explains US Doctrine of Equivalents (Graver Tank): prevents escaping liability via insubstantial swaps using the Triple Identity Test (substantially same Function, Way, Result).",
+"Explains Prosecution History Estoppel (Festo): narrowing amendments during prosecution create a rebuttable presumption surrendering equivalents, rebuttable on 3 grounds (unforeseeable, tangential, other reason).",
+"Explains Lee Tat Cheng (SG): rejected standalone DOE as inconsistent with the Singapore Patents Act, undermining legal certainty, and disrupting the balance of interests.",
+"States Singapore's 2-step infringement test: (1) purposively construe claims, (2) verify whether all essential elements are present."
+\]
+},
+{
+"id": "sb_fip_trips_plain",
+"title": "TRIPS Enforcement & Australian Plain Packaging Dispute",
+"frequency": "High Yield · Core",
+"targetMinutes": 16,
+"prompt": "(a) Describe the consequences and WTO dispute settlement procedure when a Member State fails to comply with its TRIPS Agreement obligations. (b) Explain why the WTO ruled that Australia's tobacco plain-packaging legislation did not violate the TRIPS Agreement.",
+"anchors": \[
+{ "label": "WTO DSU Stages (Consultations, Panel, Appeal)", "keywords": \["dsu", "consultation", "panel", "dsb", "appellate body"\] },
+{ "label": "Remedies: Compensation / Suspension of Concessions", "keywords": \["compensation", "suspension of concessions", "retaliation", "sanction"\] },
+{ "label": "Appellate Body Vacancy & MPIA", "keywords": \["mpia", "vacant", "arbitration"\] },
+{ "label": "Art. 16: Trademark as Negative Right", "keywords": \["article 16", "art. 16", "art 16", "negative right", "exclude"\] },
+{ "label": "Art. 20 & Art. 8: Public Health Justification", "keywords": \["article 20", "art. 20", "art 20", "unjustifiably encumbered", "article 8", "art. 8", "public health"\] }
+\],
+"rubric": \[
+"Outlines the WTO DSU stages accurately: Consultations → DSB Panel establishment & report → Appellate review → Implementation within reasonable time.",
+"Identifies non-compliance consequences: negotiated compensation or DSB-authorized suspension of concessions (trade retaliation).",
+"Notes the current Appellate Body vacancy and the alternative Multi-Party Interim Appeal Arbitration Arrangement (MPIA), which Malaysia has joined.",
+"Explains Article 16 in Plain Packaging: trademark rights are negative rights to exclude unauthorized third-party use, not an affirmative right to use free of health regulation.",
+"Applies Article 20 and Article 8: restrictions were not 'unjustifiably encumbered' given their legitimate, proportionate contribution to public health."
+\]
+}
+\]
+}
