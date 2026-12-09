@@ -3219,8 +3219,8 @@
        ========================================================================= */
     window.addEventListener('load', async () => {
       applyAppearance();
-      // Pre-load built-in/external cartridges for the 3 active tracks so Overview metrics calculate cleanly
-      await Promise.all(['A_Technology', 'B1_Patent_Law', 'B2_Patent_Drafting'].map(loadCartridge));
+      // Pre-load all 7 subject tracks so any cartridge added to ./cartridges/ lights up immediately on startup
+      await Promise.all(SUBJECTS.map(s => loadCartridge(s.id)));
       await loadCartridge(state.activeSubject);
       renderShell();
       renderWorkspace();
